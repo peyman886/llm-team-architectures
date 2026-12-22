@@ -17,7 +17,7 @@ export default function OverviewPage() {
         سه معماری با یک مدل، یک مشخصات و یک بودجه، یک صرافی کوچک را از صفر ساختند و بعد با تغییر نیازمندی روبه‌رو شدند. همهٔ
         عددهای این صفحه از فایل‌های اجرا خوانده می‌شوند.
       </PageTitle>
-      <div className="grid gap-5 lg:grid-cols-[3fr_2fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[3fr_2fr] *:min-w-0">
         <Section title="کیفیت در برابر هزینه" note="هر نقطه یک اجرای سناریوی ۱ یا ۲ است. محور عمودی، نرخ قبولی در تست‌های عمومی و پنهان با هم است.">
           <Scatter
             yMin={Math.min(0.8, ...runs.map((r) => Math.floor(quality(r) * 10) / 10))}

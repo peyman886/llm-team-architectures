@@ -17,9 +17,9 @@ export function Shell({ children }: { children: ReactNode }) {
       key={href}
       href={href}
       aria-current={isActive(pathname, href) ? "page" : undefined}
-      className="flex h-9 shrink-0 items-center gap-2.5 rounded-[8px] px-2.5 text-muted transition-colors hover:bg-active hover:text-ink aria-[current=page]:bg-active aria-[current=page]:font-medium aria-[current=page]:text-ink"
+      className="flex h-9 shrink-0 items-center gap-2.5 rounded-[8px] px-2 md:px-2.5 text-muted transition-colors hover:bg-active hover:text-ink aria-[current=page]:bg-active aria-[current=page]:font-medium aria-[current=page]:text-ink"
     >
-      <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
+      <Icon size={17} strokeWidth={1.7} aria-hidden="true" className="max-md:hidden" />
       {label}
     </Link>
   ));
@@ -43,7 +43,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </p>
         </div>
       </aside>
-      <header className="sticky top-0 z-10 flex items-center gap-1 overflow-x-auto border-b border-border bg-ground px-3 py-2 md:hidden">
+      <header className="sticky top-0 z-10 flex items-center justify-between gap-1 border-b border-border bg-ground px-3 py-2 md:hidden">
         {links}
         <ThemeToggle />
       </header>

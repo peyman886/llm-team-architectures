@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "modules": {
+    "mini_exchange/models.py": {
+      "owner": "engineer1",
+      "imports": [],
+      "exports": {
+        "Side": {
+          "fields": {
+            "BUY": "str",
+            "SELL": "str"
+          },
+          "methods": {}
+        },
+        "OrderType": {
+          "fields": {
+            "LIMIT": "str"
+          },
+          "methods": {}
+        },
+        "OrderStatus": {
+          "fields": {
+            "OPEN": "str",
+            "PARTIALLY_FILLED": "str",
+            "FILLED": "str",
+            "CANCELED": "str"
+          },
+          "methods": {}
+        },
+        "Account": {
+          "fields": {
+            "user_id": "str",
+            "cash": "int",
+            "locked_cash": "int",
+            "asset": "int",
+            "locked_asset": "int"
+          },
+          "methods": {
+            "to_dict": {
+              "parameters": [],
+              "return_type": "dict",
+              "behaviour": "Returns a deep copy dictionary representation of the account."
+            }
+          }
+        },
+        "Order": {
+          "fields": {
+            "order_id": "int",
+            "user_id": "str",
+            "side": "str",
+            "order_type": "str",
+            "price": "int",
+            "quantity": "int",
+            "filled_qty": "int",
+            "remaining_qty": "int",
+            "status": "str"
+          },
+          "methods": {
+            "to_dict": {
+              "parameters": [],
+              "return_type": "dict",
+              "behaviour": "Returns a deep copy dictionary representation of the order."
+            }
+          }
+        },
+        "Trade": {
+          "fields": {
+            "trade_id": "int",
+            "buy_order_id": "int",
+            "sell_order_id": "int",
+            "buyer_id": "str",
+            "seller_id": "str",
+            "price": "int",
+            "quantity": "int"
+          },
+          "methods": {
+            "to_dict": {
+              "parameters": [],
+              "return_type": "dict",
+              "behaviour": "Returns a deep copy dictionary representation of the trade."
+            }
+          }
+        }
+      }
+    },
+    "mini_exchange/orderbook.py": {
+      "owner": "engineer1",
+      "imports": ["mini_exchange.models"],
+      "exports": {
+        "OrderBook": {
+          "fields": {
+            "bids": "list[Order]",
+            "asks": "list[Order]"
+          },
+          "methods": {
+            "add_order": {
+              "parameters": ["order: Order"],
+              "return_type": "None",
+              "behaviour": "Adds an order to the order book maintaining price-time priority."
+            },
+            "remove_order": {
+              "parameters": ["order_id: int"],
+              "return_type": "Order",
+              "behaviour": "Removes and returns an order from the book by order_id."
+            },
+            "match": {
+              "parameters": ["incoming: Order"],
+              "return_type": "tuple[list[Trade], list[tuple[Order, int, int]]]",
+              "behaviour": "Matches incoming order against resting orders, returning generated trades and execution details for settlement."
+            },
+            "get_orderbook_dict": {
+              "parameters": [],
+              "return_type": "dict",
+              "behaviour": "Returns the formatted order book dictionary with bids and asks."
+            }
+          }
+        }
+      }
+    },
+    "mini_exchange/exchange.py": {
+      "owner": "engineer2",
+      "imports": ["mini_exchange.models", "mini_exchange.orderbook"],
+      "exports": {
+        "MiniExchange": {
+          "fields": {
+            "accounts": "dict[str, Account]",
+            "orders": "dict[int, Order]",
+            "trades": "list[Trade]",
+            "order_book": "OrderBook",
+            "next_order_id": "int",
+            "next_trade_id": "int"
+          },
+          "methods": {
+            "create_account": {
+              "parameters": ["user_id: str", "cash: int", "asset: int"],
+              "return_type": "dict",
+              "behaviour": "Creates a new account with validation and initial balances."
+            },
+            "place_order": {
+              "parameters": ["user_id: str", "side: str", "price: int", "quantity: int", "order_type: str"],
+              "return_type": "dict",
+              "behaviour": "Validates, locks funds, matches, settles balances, and records the order."
+            },
+            "cancel_order": {
+              "parameters": ["user_id: str", "order_id: int"],
+              "return_type": "dict",
+              "behaviour": "Cancels an open order, removes it from the book, and unlocks remaining funds."
+            },
+            "get_account": {
+              "parameters": ["user_id: str"],
+              "return_type": "dict",
+              "behaviour": "Returns account state dict for a given user_id."
+            },
+            "get_order": {
+              "parameters": ["order_id: int"],
+              "return_type": "dict",
+              "behaviour": "Returns order state dict for a given order_id."
+            },
+            "get_orderbook": {
+              "parameters": [],
+              "return_type": "dict",
+              "behaviour": "Returns the current bids and asks order book state."
+            },
+            "get_trades": {
+              "parameters": [],
+              "return_type": "list[dict]",
+              "behaviour": "Returns a list of all executed trades."
+            }
+          }
+        }
+      }
+    },
+    "mini_exchange/__init__.py": {
+      "owner": "engineer2",
+      "imports": ["mini_exchange.exchange"],
+      "exports": {
+        "MiniExchange": "class"
+      }
+    }
+  },
+  "error_mapping": [
+    {
+      "method": "create_account",
+      "order": 1,
+      "condition": "user_id not non-empty str, or duplicate user_id, or cash/asset not strict int or < 0",
+      "exception": "ValueError"
+    },
+    {
+      "method": "place_order",
+      "order": 1,
+      "condition": "unknown user_id",
+      "exception": "ValueError"
+    },
+    {
+      "method": "place_order",
+      "order": 2,
+      "condition": "invalid side or order_type",
+      "exception": "ValueError"
+    },
+    {
+      "method": "place_order",
+      "order": 3,
+      "condition": "price or quantity not strict int or <= 0",
+      "exception": "ValueError"
+    },
+    {
+      "method": "place_order",
+      "order": 4,
+      "condition": "insufficient free balance",
+      "exception": "ValueError"
+    },
+    {
+      "method": "cancel_order",
+      "order": 1,
+      "condition": "unknown/invalid user_id or order_id",
+      "exception": "ValueError"
+    },
+    {
+      "method": "cancel_order",
+      "order": 2,
+      "condition": "order not owned by user_id",
+      "exception": "PermissionError"
+    },
+    {
+      "method": "cancel_order",
+      "order": 3,
+      "condition": "order status not OPEN or PARTIALLY_FILLED",
+      "exception": "ValueError"
+    },
+    {
+      "method": "get_account",
+      "order": 1,
+      "condition": "unknown/invalid user_id",
+      "exception": "ValueError"
+    },
+    {
+      "method": "get_order",
+      "order": 1,
+      "condition": "unknown/invalid order_id",
+      "exception": "ValueError"
+    }
+  ],
+  "change_log": [
+    {
+      "version": 1,
+      "description": "Initial design contract for Mini Exchange Phase 1."
+    }
+  ]
+}

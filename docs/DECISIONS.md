@@ -1,0 +1,56 @@
+# Decisions
+
+One entry per decision that somebody could reasonably have made differently. Newest topics are at the end.
+
+## D1. LangGraph for the team structure, our own code for the agents
+
+A team architecture *is* a graph, so `build_graph()` can be read next to a drawing of the team. We use only
+the graph part. The ready-made agents and tool calls of LangChain would call the model directly and bypass
+`BudgetedLLMClient`, which the assignment requires for every call.
+
+## D2. One text protocol instead of native function calling
+
+Every architecture and every model uses the same format: one JSON line per action, file content in a fenced
+block after it. Function calling differs between servers and is unreliable in small models, and long files
+inside JSON strings break on escaping. A shared format keeps this variable constant.
+
+## D3. Equal conditions are enforced by the code
+
+`TeamContext` hands every team the same model gateway, workbench, trace and specification text. The definition
+of done (`Workbench.is_green`) is shared too: green tests that are not older than the last code change.
+
+## D4. QA in architecture C is partly code
+
+Running the tests is a fixed step of the procedure, so the orchestrator does it. The model only explains
+failures. Facts in `test_report.json` come from the tools and cannot be changed by the model.
+
+## D5. Extra hidden tests
+
+Agents see the public tests and repeat until they pass, so the public pass rate saturates. `tests_extra/`
+holds 21 additional tests in the format that `evaluate.py` expects for hidden tests. They contain no
+reference implementation: they check single rules of the specification and invariants over random orders.
+The official file `metrics_summary.json` uses the public tests only and stays reproducible with the course
+command; the stricter result is in `metrics_hidden.json`.
+
+## D6. Local model as the main model, a free API as the second set
+
+The assignment forbids paid APIs and rented GPUs. A local model has no quota and a real seed, and it cannot
+change during the experiment. The same ten runs are repeated with a model on a free tier to see whether the
+findings depend on the model. The two sets are never mixed: each has one model for all architectures.
+
+## D7. No Docker
+
+The project has one service, `llama-server`, and it runs natively because it needs the GPU, most of the RAM
+and memory-mapped files from a fast disk. The Python part is a command line tool and the website is a folder
+of static files. Containers would add a layer and solve no problem we have.
+
+## D8. A static website
+
+The site is generated from the result files once (`next build` with `output: "export"`). There is no backend
+and no database. Code in the documentation is read from the repository during the build, so it cannot drift
+away from the real code.
+
+## D9. Bonus parts reuse the core
+
+Contract Net is a new `Architecture`. The faulty peer is a subclass of the pipeline that changes one agent and
+one step. The trading fee is only a new experiment file with its own specification and tests.
