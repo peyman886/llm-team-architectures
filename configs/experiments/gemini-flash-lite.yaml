@@ -1,0 +1,19 @@
+# Second model set: the same ten runs with a hosted model on a free tier.
+title: Second model set, Gemini 3.5 Flash-Lite
+profile: gemini-flash-lite
+output_dir: experiments/gemini-flash-lite
+seeds: {1: 1405, 2: 1406}
+limits:                               # optional caps, equal for all architectures of a scenario
+  1: {max_calls: 30, max_total_tokens: 200000}
+  2: {max_calls: 20, max_total_tokens: 150000}
+run_order:                            # mirrored between the trials to spread any drift of the server
+  - s1_A_t1
+  - s1_B_t1
+  - s1_C_t1
+  - s1_C_t2
+  - s1_B_t2
+  - s1_A_t2
+  - s2_B_t1
+  - s2_C_t1
+  - s2_C_t2
+  - s2_B_t2

@@ -1,0 +1,11 @@
+# Main model of the assignment: open weights on the student's own GPU, no quota, no cost.
+# Server: scripts/serve_local.ps1 (llama.cpp b13638). Weights: scripts/fetch_model.py.
+model: qwen4-35b-a3b-ud-iq3_s        # unsloth/Qwen4-35B-A3B-GGUF, quantisation UD-IQ3_S
+provider: llama.cpp (local, RTX 2080 Max-Q 8 GB)
+base_url: http://127.0.0.1:8090/v1
+temperature: 0.2
+max_output_tokens: 8192
+max_input_tokens: 24000
+context_window: 32768
+supports_seed: true
+timeout: 900

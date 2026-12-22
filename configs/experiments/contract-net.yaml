@@ -1,0 +1,10 @@
+# Bonus 1: a fourth architecture with dynamic task allocation (Contract Net), compared with C of the
+# official runs. Model, seeds and limits are the same as in main.yaml.
+title: Bonus 1, Contract Net
+profile: qwen4-local
+output_dir: experiments/contract-net
+seeds: {1: 1405, 2: 1406}
+limits:
+  1: {max_calls: 30, max_total_tokens: 200000}
+  2: {max_calls: 20, max_total_tokens: 150000}
+run_order: [s1_D_t1, s1_D_t2, s2_D_t1, s2_D_t2]

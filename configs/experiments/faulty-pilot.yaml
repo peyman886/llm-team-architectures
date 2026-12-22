@@ -1,0 +1,7 @@
+title: Faulty pilot
+profile: gemini-flash-lite
+output_dir: scratch/pilot-faulty
+seeds: {1: 1, 2: 2}
+limits:
+  1: {max_calls: 30, max_total_tokens: 200000}
+run_order: [s1_C-TRUST_t1, s1_C-GUARD_t1]

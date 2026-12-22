@@ -1,0 +1,9 @@
+# Trial runs for prompt and code checks. Output is git-ignored and never part of the results.
+title: Pilot
+profile: gemini-flash-lite
+output_dir: scratch/pilot
+seeds: {1: 1, 2: 2}
+limits:
+  1: {max_calls: 30, max_total_tokens: 200000}
+  2: {max_calls: 20, max_total_tokens: 150000}
+run_order: [s1_A_t1, s1_B_t1, s1_C_t1, s1_D_t1, s2_B_t1, s2_C_t1, s2_D_t1]

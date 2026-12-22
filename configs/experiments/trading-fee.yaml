@@ -1,0 +1,12 @@
+# Bonus 3: a second change request (trading fee) on top of the finished scenario 2 workspaces.
+title: Bonus 3, trading fee
+profile: qwen4-local
+output_dir: experiments/trading-fee
+source_dir: runs
+base_spec: configs/trading_fee/BASE_SPEC.md
+change_spec: configs/trading_fee/CHANGE_SPEC_FEE.md
+tests_dir: configs/trading_fee/tests_public
+seeds: {1: 1405, 2: 1406}
+limits:
+  2: {max_calls: 20, max_total_tokens: 150000}
+run_order: [s2_B_t1, s2_C_t1, s2_C_t2, s2_B_t2]

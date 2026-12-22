@@ -1,0 +1,56 @@
+[project]
+name = "teamlab"
+version = "1.0.0"
+description = "Controlled comparison of LLM developer-team architectures (single agent, free-text team, SOP pipeline, contract net) building a mini exchange."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "Peyman Naseri" }]
+dependencies = [
+    "langgraph>=1.0",
+    "pyyaml>=6.0",
+    "pytest>=8.4",  # runtime dependency: the course toolkit runs the public tests with it
+]
+
+[project.scripts]
+teamlab = "teamlab.cli:main"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.12",
+    "mypy>=1.17",
+    "types-pyyaml>=6.0",
+    "pytest-xdist>=3.9.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/teamlab"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests_local"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests_local"]
+extend-exclude = ["starter_kit", "runs", "experiments", ".local", "web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+packages = ["teamlab"]
+mypy_path = "src"
+strict = true
+exclude = ["starter_kit"]
+
+[[tool.mypy.overrides]]
+module = ["toolkit", "evaluate"]
+ignore_missing_imports = true

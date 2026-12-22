@@ -1,0 +1,9 @@
+# Bonus 2: engineer2 is replaced by a simulated faulty peer that delivers broken code with a false report.
+# C-TRUST believes the report. C-GUARD measures for itself and reassigns the files after two false claims.
+title: Bonus 2, faulty peer
+profile: qwen4-local
+output_dir: experiments/faulty-peer
+seeds: {1: 1405, 2: 1406}
+limits:
+  1: {max_calls: 30, max_total_tokens: 200000}
+run_order: [s1_C-TRUST_t1, s1_C-GUARD_t1, s1_C-GUARD_t2, s1_C-TRUST_t2]

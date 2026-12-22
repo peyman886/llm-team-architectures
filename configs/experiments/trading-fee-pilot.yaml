@@ -1,0 +1,11 @@
+title: Fee pilot
+profile: gemini-flash-lite
+output_dir: scratch/pilot-fee
+source_dir: scratch/pilot/runs
+base_spec: configs/trading_fee/BASE_SPEC.md
+change_spec: configs/trading_fee/CHANGE_SPEC_FEE.md
+tests_dir: configs/trading_fee/tests_public
+seeds: {1: 1, 2: 2}
+limits:
+  2: {max_calls: 20, max_total_tokens: 150000}
+run_order: [s2_B_t1, s2_C_t1]

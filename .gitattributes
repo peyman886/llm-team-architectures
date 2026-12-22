@@ -1,0 +1,6 @@
+* text=auto eol=lf
+runs/** -text
+logs/** -text
+experiments/** -text
+*.pdf binary
+*.woff2 binary

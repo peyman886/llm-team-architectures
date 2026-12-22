@@ -1,0 +1,13 @@
+# Second model set: Google AI Studio free tier through its OpenAI-compatible endpoint.
+# Free limits seen in December 2026: 15 requests per minute, 500 per day.
+model: gemini-3.5-flash-lite
+provider: Google AI Studio (free tier)
+base_url: https://generativelanguage.googleapis.com/v1beta/openai
+api_key_env: GEMINI_API_Key
+temperature: 0.2
+max_output_tokens: 8192
+max_input_tokens: 24000
+context_window: 1048576
+supports_seed: false                  # the endpoint rejects the field, so the trace records null
+min_call_interval: 5
+timeout: 180

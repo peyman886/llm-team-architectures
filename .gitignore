@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+!.env.example
+# local model weights and binaries
+.local/
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+# node
+node_modules/
+.next/
+*.tsbuildinfo
+# course hand-outs stay local (not ours to publish)
+docs/assignment/
+# build output
+dist/
+scratch/
+.idea/
+.taste-skill/

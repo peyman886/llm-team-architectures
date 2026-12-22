@@ -1,0 +1,25 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\peyma\Desktop\projects\llm-team-architectures\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\peyma\Desktop\projects\llm-team-architectures
+configfile: pyproject.toml
+plugins: anyio-4.16.0, langsmith-0.18.2, xdist-3.9.0
+collecting ... collected 15 items
+
+tests_local/test_offline_gate.py::test_gate1_recovers_from_broken_json PASSED [  6%]
+tests_local/test_offline_gate.py::test_gate1_gives_up_after_bounded_retries PASSED [ 13%]
+tests_local/test_offline_gate.py::test_gate1_invalid_contract_json_is_retried PASSED [ 20%]
+tests_local/test_offline_gate.py::test_gate2_stops_identical_writes PASSED [ 26%]
+tests_local/test_offline_gate.py::test_gate2_stops_at_the_call_cap PASSED [ 33%]
+tests_local/test_offline_gate.py::test_gate2_stops_at_the_token_cap PASSED [ 40%]
+tests_local/test_offline_gate.py::test_gate3_rejects_and_logs_foreign_writes PASSED [ 46%]
+tests_local/test_offline_gate.py::test_gate3_lets_owners_write PASSED    [ 53%]
+tests_local/test_offline_gate.py::test_gate3_permissive_mode_logs_overwrites PASSED [ 60%]
+tests_local/test_offline_gate.py::test_gate4_blocks_paths_outside_the_workspace[../outside.py] PASSED [ 66%]
+tests_local/test_offline_gate.py::test_gate4_blocks_paths_outside_the_workspace[/etc/outside.py] PASSED [ 73%]
+tests_local/test_offline_gate.py::test_gate4_blocks_paths_outside_the_workspace[C:\\outside.py] PASSED [ 80%]
+tests_local/test_offline_gate.py::test_gate4_blocks_paths_outside_the_workspace[mini_exchange/../../x.py] PASSED [ 86%]
+tests_local/test_offline_gate.py::test_gate4_trace_is_valid_for_the_course_evaluator PASSED [ 93%]
+tests_local/test_offline_gate.py::test_gate4_change_run_leaves_the_base_workspace_untouched PASSED [100%]
+
+============================= 15 passed in 6.46s ==============================
