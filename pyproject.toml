@@ -39,11 +39,14 @@ testpaths = ["tests_local"]
 line-length = 110
 target-version = "py312"
 src = ["src", "tests_local"]
-extend-exclude = ["starter_kit", "runs", "experiments", ".local", "web"]
+extend-exclude = ["starter_kit", "runs", ".local", "web", "scratch"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
 ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/diagrams/*" = ["E501"]       # one box or arrow per line reads better than wrapped coordinates
 
 [tool.mypy]
 packages = ["teamlab"]

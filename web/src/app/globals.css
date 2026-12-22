@@ -9,6 +9,14 @@
   font-display: swap;
 }
 
+/* Persian comments inside code use the text face, not the Arabic glyphs of the code font. */
+@font-face {
+  font-family: "Vazirmatn Arabic";
+  src: url("/fonts/Vazirmatn-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  unicode-range: U+0600-06FF, U+200C, U+FB50-FEFF;
+}
+
 /* Quiet ledger look: a blue-grey ground, white sheets, ink for the chrome. Colour belongs to the data:
    one fixed hue per architecture, green and red only for test results. */
 :root {
@@ -97,7 +105,7 @@
   --color-good: var(--good);
   --color-bad: var(--bad);
   --font-sans: "Vazirmatn", system-ui, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+  --font-mono: "Vazirmatn Arabic", ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
 }
 
 html {

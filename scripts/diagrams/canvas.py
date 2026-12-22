@@ -7,13 +7,16 @@ roughly while drawing; a text that would leave its box raises an error instead o
 from __future__ import annotations
 
 import html
+import itertools
 import math
 import re
 from pathlib import Path
 
 PERSIAN = re.compile(r"[\u0600-\u06ff]")
 # Inside Persian text, a Latin name such as run() or a formula such as 5 × 105 = 525 keeps its own direction.
-LATIN = re.compile(r"[A-Za-z_][\w./*-]*(?:\(\)|\[[^]]*\])?|\(?\d[\d.]*\)?(?: [+×=−] \(?[\d.]+(?: [+×=−] [\d.]+)*\)?)+")
+LATIN = re.compile(
+    r"[A-Za-z_][\w./*-]*(?:\(\)|\[[^]]*\])?|\(?\d[\d.]*\)?(?: [+×=−] \(?[\d.]+(?: [+×=−] [\d.]+)*\)?)+"
+)
 TONES = {  # name -> (fill, stroke)
     "a": ("var(--note-a)", "var(--arch-a)"),
     "b": ("var(--note-b)", "var(--arch-b)"),
@@ -159,11 +162,15 @@ def _rounded(points: tuple[tuple[float, float], ...], stop: float, start: float,
     for before, corner, after in zip(pts, pts[1:], pts[2:], strict=False):
         r = min(radius, math.dist(before, corner) / 2, math.dist(corner, after) / 2)
         enter, leave = _towards(corner, before, r), _towards(corner, after, r)
-        path += f" L{enter[0]:.1f},{enter[1]:.1f} Q{corner[0]:.1f},{corner[1]:.1f} {leave[0]:.1f},{leave[1]:.1f}"
+        path += (
+            f" L{enter[0]:.1f},{enter[1]:.1f} Q{corner[0]:.1f},{corner[1]:.1f} {leave[0]:.1f},{leave[1]:.1f}"
+        )
     return path + f" L{pts[-1][0]:.1f},{pts[-1][1]:.1f}"
 
 
-def _towards(origin: tuple[float, float], target: tuple[float, float], distance: float) -> tuple[float, float]:
+def _towards(
+    origin: tuple[float, float], target: tuple[float, float], distance: float
+) -> tuple[float, float]:
     length = math.dist(origin, target) or 1
     t = distance / length
     return origin[0] + (target[0] - origin[0]) * t, origin[1] + (target[1] - origin[1]) * t
@@ -171,9 +178,9 @@ def _towards(origin: tuple[float, float], target: tuple[float, float], distance:
 
 def _along(points: tuple[tuple[float, float], ...], fraction: float) -> tuple[float, float]:
     """The point at ``fraction`` of the total length of the line."""
-    lengths = [math.dist(a, b) for a, b in zip(points, points[1:], strict=False)]
+    lengths = [math.dist(a, b) for a, b in itertools.pairwise(points)]
     rest = fraction * sum(lengths)
-    for (a, b), length in zip(zip(points, points[1:], strict=False), lengths, strict=True):
+    for (a, b), length in zip(itertools.pairwise(points), lengths, strict=True):
         if rest <= length:
             return _towards(a, b, rest)
         rest -= length

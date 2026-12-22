@@ -98,7 +98,12 @@ def test_rejected_calls_consume_no_ids_after_trades(exchange):
     exchange.place_order("ann", "SELL", 10, 1)
     exchange.place_order("ben", "BUY", 10, 1)
     before = (exchange.get_account("ann"), exchange.get_orderbook(), exchange.get_trades())
-    for bad in [("ann", "BUY", 10_000, 1), ("ann", "SELL", 1, 99), ("ann", "BUY", 0, 1), ("zoe", "BUY", 1, 1)]:
+    for bad in [
+        ("ann", "BUY", 10_000, 1),
+        ("ann", "SELL", 1, 99),
+        ("ann", "BUY", 0, 1),
+        ("zoe", "BUY", 1, 1),
+    ]:
         with pytest.raises(ValueError):
             exchange.place_order(*bad)
     assert (exchange.get_account("ann"), exchange.get_orderbook(), exchange.get_trades()) == before
@@ -203,7 +208,12 @@ def play_and_check(exchange, rng: random.Random, order_types: tuple[str, ...], s
             order = exchange.get_order(rng.choice(open_ids))
             exchange.cancel_order(order["user_id"], order["order_id"])
         else:
-            order = (rng.choice(USERS), rng.choice(("BUY", "SELL")), rng.randrange(90, 111), rng.randrange(1, 9))
+            order = (
+                rng.choice(USERS),
+                rng.choice(("BUY", "SELL")),
+                rng.randrange(90, 111),
+                rng.randrange(1, 9),
+            )
             try:
                 result = exchange.place_order(*order, order_type=rng.choice(order_types))
             except ValueError:  # not enough free balance: allowed, but must not leave a mark
@@ -236,7 +246,9 @@ def check_invariants(exchange, placed: int, cash: int, asset: int) -> None:
     for account in accounts:
         mine = [o for o in waiting if o["user_id"] == account["user_id"]]
         assert account["cash"] >= 0 and account["asset"] >= 0
-        assert account["locked_cash"] == sum(o["price"] * o["remaining_qty"] for o in mine if o["side"] == "BUY")
+        assert account["locked_cash"] == sum(
+            o["price"] * o["remaining_qty"] for o in mine if o["side"] == "BUY"
+        )
         assert account["locked_asset"] == sum(o["remaining_qty"] for o in mine if o["side"] == "SELL")
 
     # orders and trades tell the same story

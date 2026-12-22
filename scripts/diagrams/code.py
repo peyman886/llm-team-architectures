@@ -14,11 +14,31 @@ def layers() -> Canvas:
     c = Canvas(1100, 676)
     rows = [
         ("a", "ورودی", ["cli.py"], "دستور run و evaluate"),
-        ("warn", "آزمایش", ["experiments/plan.py", "experiments/runner.py", "evaluation/report_data.py"], "چه چیزی، با چه ترتیبی، با چه سقفی"),
-        ("b", "معماری‌ها", ["single_agent", "free_text_team", "sop_pipeline", "contract_net", "faulty_peer"], "چه کسی، چه وقت، با چه کسی حرف می‌زند"),
-        ("c", "هسته", ["agent", "actions", "workbench", "handoff", "guards", "prompts"], "یک عامل چطور یک گام برمی‌دارد"),
+        (
+            "warn",
+            "آزمایش",
+            ["experiments/plan.py", "experiments/runner.py", "evaluation/report_data.py"],
+            "چه چیزی، با چه ترتیبی، با چه سقفی",
+        ),
+        (
+            "b",
+            "معماری‌ها",
+            ["single_agent", "free_text_team", "sop_pipeline", "contract_net", "faulty_peer"],
+            "چه کسی، چه وقت، با چه کسی حرف می‌زند",
+        ),
+        (
+            "c",
+            "هسته",
+            ["agent", "actions", "workbench", "handoff", "guards", "prompts"],
+            "یک عامل چطور یک گام برمی‌دارد",
+        ),
         ("d", "مدل زبانی", ["llm/gateway.py", "llm/profiles.py"], "یک در به هر مدل، لوکال یا API"),
-        ("grey", "ابزار درس", ["toolkit.py", "evaluate.py", "tests_public"], "بدون هیچ تغییری، فقط از راه harness.py"),
+        (
+            "grey",
+            "ابزار درس",
+            ["toolkit.py", "evaluate.py", "tests_public"],
+            "بدون هیچ تغییری، فقط از راه harness.py",
+        ),
     ]
     for i, (tone, title, modules, note) in enumerate(rows):
         y = 14 + i * 104
@@ -31,7 +51,13 @@ def layers() -> Canvas:
         for j, module in enumerate(modules):
             size = 14.5 if width > 130 else 13
             c.box(26 + j * (width + gap), y + 20, width, 50, module, tone="plain", size=size)
-    c.text(550, 656, "هر لایه فقط لایه‌های پایین‌تر از خودش را می‌شناسد؛ هیچ فلشی رو به بالا نیست", size=16, bold=True)
+    c.text(
+        550,
+        656,
+        "هر لایه فقط لایه‌های پایین‌تر از خودش را می‌شناسد؛ هیچ فلشی رو به بالا نیست",
+        size=16,
+        bold=True,
+    )
     return c
 
 
@@ -62,13 +88,38 @@ def surroundings() -> Canvas:
 def dependencies() -> Canvas:
     """Row uses column. A mark above the diagonal would mean that a lower layer knows an upper one."""
     order = [
-        "harness", "core.errors", "core.actions", "core.guards", "core.workbench", "core.prompts", "core.handoff",
-        "llm.gateway", "llm.profiles", "core.agent", "architectures.artifacts", "architectures.base",
-        "architectures.single_agent", "architectures.free_text_team", "architectures.sop_pipeline",
-        "architectures.contract_net", "architectures.faulty_peer", "architectures", "experiments.plan",
-        "experiments.runner", "evaluation.report_data", "cli",
+        "harness",
+        "core.errors",
+        "core.actions",
+        "core.guards",
+        "core.workbench",
+        "core.prompts",
+        "core.handoff",
+        "llm.gateway",
+        "llm.profiles",
+        "core.agent",
+        "architectures.artifacts",
+        "architectures.base",
+        "architectures.single_agent",
+        "architectures.free_text_team",
+        "architectures.sop_pipeline",
+        "architectures.contract_net",
+        "architectures.faulty_peer",
+        "architectures",
+        "experiments.plan",
+        "experiments.runner",
+        "evaluation.report_data",
+        "cli",
     ]
-    tones = {"harness": "grey", "core": "c", "llm": "d", "architectures": "b", "experiments": "warn", "evaluation": "warn", "cli": "a"}
+    tones = {
+        "harness": "grey",
+        "core": "c",
+        "llm": "d",
+        "architectures": "b",
+        "experiments": "warn",
+        "evaluation": "warn",
+        "cli": "a",
+    }
     used = {name: _imports(name) for name in order}
     unknown = {target for targets in used.values() for target in targets} - set(order)
     missing = {n for n in _modules() if n not in order}
@@ -82,16 +133,37 @@ def dependencies() -> Canvas:
         y, x = top + i * cell, left + i * cell
         c.band(10, y + 1, left - 14 + size, cell - 2, tone if i % 2 == 0 else "plain", radius=4)
         c.text(left - 14, y + 18, name.replace("architectures", "arch"), size=14.5, anchor="end")
-        c.raw(f'<text transform="translate({x + 18},{top - 8}) rotate(-60)" font-size="12.5" fill="var(--muted)">{name.split(".")[-1]}</text>')
-        c.raw(f'<rect x="{x + 2}" y="{y + 2}" width="{cell - 4}" height="{cell - 4}" rx="4" fill="var(--control)"/>')
+        c.raw(
+            f'<text transform="translate({x + 18},{top - 8}) rotate(-60)" font-size="12.5" fill="var(--muted)">{name.split(".")[-1]}</text>'
+        )
+        c.raw(
+            f'<rect x="{x + 2}" y="{y + 2}" width="{cell - 4}" height="{cell - 4}" rx="4" fill="var(--control)"/>'
+        )
     for i, name in enumerate(order):
         for target in used[name]:
             j = order.index(target)
-            color = "var(--bad)" if j > i else {"grey": "var(--arch-neutral)", "c": "var(--arch-c)", "d": "var(--arch-d)", "b": "var(--arch-b)", "warn": "var(--slot-4)"}[tones[target.split(".")[0]]]
-            c.raw(f'<circle cx="{left + j * cell + cell / 2}" cy="{top + i * cell + cell / 2}" r="7.5" fill="{color}"/>')
+            color = (
+                "var(--bad)"
+                if j > i
+                else {
+                    "grey": "var(--arch-neutral)",
+                    "c": "var(--arch-c)",
+                    "d": "var(--arch-d)",
+                    "b": "var(--arch-b)",
+                    "warn": "var(--slot-4)",
+                }[tones[target.split(".")[0]]]
+            )
+            c.raw(
+                f'<circle cx="{left + j * cell + cell / 2}" cy="{top + i * cell + cell / 2}" r="7.5" fill="{color}"/>'
+            )
     if any(order.index(t) > i for i, n in enumerate(order) for t in used[n]):
         raise ValueError("an import points from a lower layer to an upper one")
-    c.text((left + size) / 2, top + size + 32, "هر سطر از ستون‌هایی که دایره دارند استفاده می‌کند. همهٔ دایره‌ها زیر قطرند، پس هیچ چرخه‌ای نیست.", size=16)
+    c.text(
+        (left + size) / 2,
+        top + size + 32,
+        "هر سطر از ستون‌هایی که دایره دارند استفاده می‌کند. همهٔ دایره‌ها زیر قطرند، پس هیچ چرخه‌ای نیست.",
+        size=16,
+    )
     return c
 
 
@@ -117,7 +189,17 @@ def _imports(name: str) -> set[str]:
 
 def classes() -> Canvas:
     c = Canvas(1200, 800)
-    c.box(425, 16, 350, 122, "Architecture (ABC)", "run() برای همه یکی است", "build_graph() را هر تیم می‌نویسد", tone="b", italic=True)
+    c.box(
+        425,
+        16,
+        350,
+        122,
+        "Architecture (ABC)",
+        "run() برای همه یکی است",
+        "build_graph() را هر تیم می‌نویسد",
+        tone="b",
+        italic=True,
+    )
     c.box(20, 30, 290, 96, "TeamContext", "llm, workbench, trace, spec", "شرایط برابر برای همه", tone="warn")
     c.arrow((425, 78), (310, 78), label="دارد", tone="warn")
     kids = [("SingleAgent", "A"), ("FreeTextTeam", "B"), ("SopPipeline", "C"), ("ContractNet", "D")]
@@ -133,16 +215,37 @@ def classes() -> Canvas:
     c.band(20, 400, 1165, 385, "grey", radius=18)
     c.text(1165, 436, "ابزارهای مشترک همهٔ تیم‌ها", size=18, bold=True, anchor="end")
     c.box(425, 440, 350, 104, "Agent", "step() یعنی decide() و بعد act()", "نقش، مدل، حافظهٔ کوتاه", tone="c")
-    c.arrow((600, 288), (600, 440), tone="b", label="با make_agent() می‌سازد", at=0.42, shift=(92, 0))
-    c.box(45, 450, 280, 84, "ChatModel (Protocol)", "chat(messages, agent_id)", tone="d", dashed=True, italic=True)
+    c.arrow((685, 138), (685, 440), label="با make_agent() می‌سازد", at=0.72, shift=(98, 0))
+    c.box(
+        45,
+        450,
+        280,
+        84,
+        "ChatModel (Protocol)",
+        "chat(messages, agent_id)",
+        tone="d",
+        dashed=True,
+        italic=True,
+    )
     c.box(45, 660, 280, 84, "LLMGateway", "تلاش دوباره، توقف در سقف", tone="d")
     c.arrow((425, 492), (325, 492), tone="d", label="استفاده")
     c.arrow((185, 660), (185, 534), tone="d", dashed=True, head="triangle", label="پیاده‌سازی", shift=(46, 4))
-    c.box(425, 650, 350, 104, "Workbench", "execute(), run_tests(), is_green", "تنها راه رسیدن به فایل‌ها", tone="c")
+    c.box(
+        425,
+        650,
+        350,
+        104,
+        "Workbench",
+        "execute(), run_tests(), is_green",
+        "تنها راه رسیدن به فایل‌ها",
+        tone="c",
+    )
     c.arrow((600, 544), (600, 650), tone="c", label="اقدام‌ها", shift=(38, 4))
     c.box(880, 480, 280, 84, "HandoffDesk", "send() و accept()", tone="c")
     c.box(880, 660, 280, 84, "LoopGuard", "سه گام تکراری یعنی توقف", tone="c")
-    c.arrow((880, 522), (828, 522), (828, 676), (775, 676), tone="c", label="نسخهٔ فایل", at=0.55, shift=(-42, 0))
+    c.arrow(
+        (880, 522), (828, 522), (828, 676), (775, 676), tone="c", label="نسخهٔ فایل", at=0.55, shift=(-42, 0)
+    )
     c.arrow((775, 722), (880, 722), tone="c")
     return c
 
@@ -155,8 +258,25 @@ def agent_step() -> Canvas:
     c.box(860, 60, 220, 92, "4. اجرا", "Workbench.execute", "نوشتن، تست، پایان", tone="c")
     for x in (220, 500, 780):
         c.arrow((x, 106), (x + 80, 106), tone="grey")
-    c.arrow((680, 60), (680, 26), (400, 26), (400, 60), tone="bad", dashed=True, label="قالب غلط: دلیل را بگو، حداکثر دو بار دیگر", shift=(0, -6))
-    c.arrow((970, 152), (970, 196), (120, 196), (120, 152), tone="good", label="نتیجهٔ هر اقدام به حافظه می‌رود و در گام بعد دیده می‌شود", shift=(0, -8))
+    c.arrow(
+        (680, 60),
+        (680, 26),
+        (400, 26),
+        (400, 60),
+        tone="bad",
+        dashed=True,
+        label="قالب غلط: دلیل را بگو، حداکثر دو بار دیگر",
+        shift=(0, -6),
+    )
+    c.arrow(
+        (970, 152),
+        (970, 196),
+        (120, 196),
+        (120, 152),
+        tone="good",
+        label="نتیجهٔ هر اقدام به حافظه می‌رود و در گام بعد دیده می‌شود",
+        shift=(0, -8),
+    )
     c.band(20, 234, 1060, 176, "grey")
     c.text(550, 264, "نمونهٔ یک پاسخ مدل", size=15.5, bold=True)
     reply = [
@@ -170,7 +290,9 @@ def agent_step() -> Canvas:
     notes = ["متن برای هم‌تیمی‌ها", "اقدام اول", "محتوای کامل فایل", "اقدام دوم"]
     for i, note in enumerate(notes):
         c.text(1040, 294 + i * 28, note, size=15.5, muted=True, anchor="end")
-        c.raw(f'<line x1="560" x2="880" y1="{289 + i * 28}" y2="{289 + i * 28}" stroke="var(--control)" stroke-dasharray="3 5"/>')
+        c.raw(
+            f'<line x1="560" x2="880" y1="{289 + i * 28}" y2="{289 + i * 28}" stroke="var(--control)" stroke-dasharray="3 5"/>'
+        )
     return c
 
 
@@ -189,10 +311,24 @@ def run_lifecycle() -> Canvas:
             c.arrow((200 + (i - 1) * 218, 88), (20 + i * 218, 88))
     c.band(20, 200, 1060, 180, "grey")
     c.text(1060, 232, "Trace: هر اتفاق، یک خط JSON", size=16, bold=True, anchor="end")
-    events = [("a", "run_start"), ("warn", "change_injected"), ("d", "llm_call"), ("c", "tool_call"), ("b", "handoff"), ("good", "checkpoint"), ("grey", "run_end")]
+    events = [
+        ("a", "run_start"),
+        ("warn", "change_injected"),
+        ("d", "llm_call"),
+        ("c", "tool_call"),
+        ("b", "handoff"),
+        ("good", "checkpoint"),
+        ("grey", "run_end"),
+    ]
     for i, (tone, name) in enumerate(events):
         c.box(40 + i * 147, 262, 136, 44, name, tone=tone, size=14.5)
-    c.text(550, 346, "ارزیاب درس فقط همین فایل و پوشهٔ نهایی را می‌بیند؛ به گفتهٔ عامل‌ها اعتماد نمی‌کند", size=16, muted=True)
+    c.text(
+        550,
+        346,
+        "ارزیاب درس فقط همین فایل و پوشهٔ نهایی را می‌بیند؛ به گفتهٔ عامل‌ها اعتماد نمی‌کند",
+        size=16,
+        muted=True,
+    )
     c.arrow((547, 136), (547, 200))
     c.arrow((1000, 200), (1000, 136), tone="d")
     return c

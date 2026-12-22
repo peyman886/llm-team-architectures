@@ -62,7 +62,9 @@ class ExperimentRunner:
         except StopRun as stop:
             status, reason, detail = "stopped", stop.reason, stop.detail
         finally:
-            last_test = workbench.last_test.headline if workbench.last_test else "no test since the last change"
+            last_test = (
+                workbench.last_test.headline if workbench.last_test else "no test since the last change"
+            )
             trace.log_checkpoint("CP_final", {"files": fingerprint(workspace), "last_test": last_test})
             trace.log_run_end(status, f"{reason}: {detail}" if detail else reason)
         return reason

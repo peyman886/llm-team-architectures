@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import pytest
 
-
 TEST_WEIGHTS: dict[str, float] = {
     "test_create_and_get_account": 1.0,
     "test_create_account_validation_errors": 1.0,
@@ -208,9 +207,9 @@ def test_price_time_priority_ordering(exchange):
     # Verify bids ordering (price DESC, order_id ASC)
     exchange.create_account("b1", cash=2000)
     exchange.create_account("b2", cash=2000)
-    exchange.place_order("b1", "BUY", price=90, quantity=1)   # id 5
-    exchange.place_order("b2", "BUY", price=95, quantity=1)   # id 6
-    exchange.place_order("b1", "BUY", price=95, quantity=1)   # id 7
+    exchange.place_order("b1", "BUY", price=90, quantity=1)  # id 5
+    exchange.place_order("b2", "BUY", price=95, quantity=1)  # id 6
+    exchange.place_order("b1", "BUY", price=95, quantity=1)  # id 7
     ob2 = exchange.get_orderbook()
     assert [o["order_id"] for o in ob2["bids"]] == [6, 7, 5]
 
@@ -273,7 +272,7 @@ def test_cancel_open_and_partially_filled_order(exchange):
     assert exchange.get_orderbook()["bids"] == []
 
     # Cancel PARTIALLY_FILLED SELL
-    exchange.place_order("bob", "SELL", price=100, quantity=5)   # id 2
+    exchange.place_order("bob", "SELL", price=100, quantity=5)  # id 2
     exchange.place_order("alice", "BUY", price=100, quantity=2)  # id 3 fills 2 of id 2
     c2 = exchange.cancel_order("bob", 2)
     assert c2["order"]["status"] == "CANCELED"
@@ -543,6 +542,8 @@ def test_c4_ioc_full_fill_and_conservation(exchange):
     # Conservation check across all users
     users = ["b1", "b2", "seller"]
     total_cash = sum(exchange.get_account(u)["cash"] + exchange.get_account(u)["locked_cash"] for u in users)
-    total_asset = sum(exchange.get_account(u)["asset"] + exchange.get_account(u)["locked_asset"] for u in users)
+    total_asset = sum(
+        exchange.get_account(u)["asset"] + exchange.get_account(u)["locked_asset"] for u in users
+    )
     assert total_cash == 2000
     assert total_asset == 10

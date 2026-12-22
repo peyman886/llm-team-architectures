@@ -15,8 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from teamlab.experiments.plan import Experiment
-from teamlab.harness import PROJECT_ROOT, PUBLIC_TESTS
-from teamlab.harness import STARTER_KIT as _STARTER_KIT  # importing harness puts the kit on sys.path
+from teamlab.harness import PROJECT_ROOT, PUBLIC_TESTS, evaluate_all
 
 EXTRA_TESTS = PROJECT_ROOT / "tests_extra"
 
@@ -34,8 +33,6 @@ def evaluate_experiment(experiment: Experiment) -> list[Path]:
 
 
 def _evaluate(experiment: Experiment, hidden: Path | None) -> dict[str, Any]:
-    from evaluate import evaluate_all  # the course module, found through teamlab.harness
-
     return dict(evaluate_all(experiment.runs_dir, experiment.logs_dir, experiment.tests_dir, hidden))
 
 
@@ -45,8 +42,6 @@ def _evaluate_against_source(experiment: Experiment) -> dict[str, Any]:
     The course evaluator pairs ``s2_X_t1`` with ``s1_X_t1`` to measure regressions. We give it a temporary
     folder in which the starting workspaces carry the ``s1`` names, then drop those helper entries.
     """
-    from evaluate import evaluate_all
-
     with tempfile.TemporaryDirectory() as temp:
         runs = Path(temp)
         for spec in experiment.run_order:
@@ -64,6 +59,3 @@ def _evaluate_against_source(experiment: Experiment) -> dict[str, Any]:
 def _write(path: Path, report: dict[str, Any]) -> Path:
     path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     return path
-
-
-assert _STARTER_KIT.is_dir(), "the course starter kit is missing"

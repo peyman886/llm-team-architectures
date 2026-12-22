@@ -18,7 +18,8 @@ CHANGE_SPEC = STARTER_KIT / "CHANGE_SPEC.md"
 if str(STARTER_KIT) not in sys.path:
     sys.path.insert(0, str(STARTER_KIT))
 
-from toolkit import (  # noqa: E402  (the path must be set first)
+from evaluate import evaluate_all  # noqa: E402  (the path must be set first)
+from toolkit import (  # noqa: E402
     BudgetedLLMClient,
     BudgetExceededError,
     LLMAPIError,
@@ -39,4 +40,5 @@ __all__ = [
     "MockLLMClient",
     "TraceLogger",
     "WorkspaceTools",
+    "evaluate_all",
 ]

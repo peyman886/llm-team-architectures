@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import random
 
 import pytest
@@ -104,10 +105,8 @@ def test_c3_cash_plus_fees_is_conserved():
         exchange.create_account(user, cash=4000, asset=30)
     for _ in range(80):
         order = (rng.choice(users), rng.choice(("BUY", "SELL")), rng.randrange(95, 106), rng.randrange(1, 7))
-        try:
+        with contextlib.suppress(ValueError):
             exchange.place_order(*order, order_type=rng.choice(("LIMIT", "IOC", "FOK")))
-        except ValueError:
-            pass
         accounts = [exchange.get_account(user) for user in users]
         fees = exchange.get_fee_summary()["total_fees"]
         assert fees == 3 * sum(trade["quantity"] for trade in exchange.get_trades())
