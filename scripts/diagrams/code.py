@@ -78,7 +78,7 @@ def surroundings() -> Canvas:
     c.arrow((270, 355), (330, 300), tone="d", both=True)
     c.box(830, 40, 250, 70, "scripts/", "دانلود، سرو، نمودار، بسته‌بندی", tone="a")
     c.box(830, 180, 250, 70, "web/", "داشبورد و همین مستندات", tone="b")
-    c.box(830, 320, 250, 70, "report/", "گزارش HTML و PDF", tone="b")
+    c.box(830, 320, 250, 70, "report.pdf", "گزارش HTML و PDF", tone="b")
     c.arrow((770, 345), (800, 345), (800, 215), (830, 215), tone="b")
     c.arrow((770, 355), (830, 355), tone="b", label="", shift=(0, 0))
     c.arrow((830, 75), (770, 75), tone="a")

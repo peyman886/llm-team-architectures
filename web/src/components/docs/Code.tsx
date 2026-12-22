@@ -4,7 +4,7 @@ import { locateSymbol, readSource } from "@/lib/docs";
 const LANGUAGES: Record<string, string> = { py: "python", ts: "tsx", tsx: "tsx", yaml: "yaml", yml: "yaml", json: "json", md: "markdown", ps1: "powershell" };
 
 export async function Highlighted({ code, lang, start }: { code: string; lang: string; start?: number }) {
-  const themes = { light: "github-light", dark: "github-dark" };
+  const themes = { light: "github-light-high-contrast", dark: "github-dark" };
   const html = await codeToHtml(code, { lang, themes, defaultColor: false }).catch(() => codeToHtml(code, { lang: "text", themes, defaultColor: false }));
   return (
     <div

@@ -16,6 +16,7 @@ import threading
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from http.client import HTTPException
 from pathlib import Path
 
 REPO = "unsloth/Qwen4-35B-A3B-GGUF"
@@ -45,7 +46,7 @@ def fetch_part(url: str, path: Path, start: int, end: int) -> None:
                 fh.seek(start)
                 fh.write(data)
             return
-        except OSError:
+        except (OSError, HTTPException):  # refused, reset, timed out, or cut off in the middle
             time.sleep(min(30, 1 + attempt))
     raise RuntimeError(f"part {start}-{end} of {path.name} failed")
 

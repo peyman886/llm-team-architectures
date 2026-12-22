@@ -47,7 +47,7 @@ export function Shell({ children }: { children: ReactNode }) {
         {links}
         <ThemeToggle />
       </header>
-      <main className="min-w-0 flex-1 px-4 py-6 md:py-8 md:pe-8 md:ps-4">
+      <main className="min-w-0 flex-1 px-[17px] py-6 md:py-8 md:pe-8 md:ps-4">
         <div className="mx-auto max-w-[1240px]">
           {inDocs && (
             <details className="sheet mb-4 p-3 md:hidden">

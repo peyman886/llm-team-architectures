@@ -16,4 +16,4 @@ createServer((request, response) => {
   if (!found) file = path.join(ROOT, "404.html");
   response.writeHead(found ? 200 : 404, { "Content-Type": TYPES[path.extname(file)] ?? "application/octet-stream" });
   createReadStream(file).pipe(response);
-}).listen(PORT, () => console.log(`http://localhost:${PORT}`));
+}).listen(PORT, "127.0.0.1", () => console.log(`http://localhost:${PORT}`));
