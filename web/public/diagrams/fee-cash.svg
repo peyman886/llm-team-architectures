@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 380" role="img" aria-label="کارمزد و پایستگی پول" font-family="Vazirmatn, sans-serif">
+<text x="550.0" y="32.0" font-size="16" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">علی 3 واحد می‌خرد؛ سقف قیمت علی 100، قیمت معامله 80، کارمزد هر واحد 2</text>
+<rect x="30" y="70" width="250" height="90" rx="10" fill="var(--note-a)" stroke="var(--arch-a)" stroke-width="1.6"/>
+<text x="155.0" y="108.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">علی قفل می‌کند</text>
+<text x="155.0" y="134.9" font-size="14.5" text-anchor="middle" fill="var(--muted)">(100 + 2) × 3 = 306</text>
+<rect x="390" y="56" width="260" height="54" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="520.0" y="86.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">فروشنده: ⁦80 × 3 = 240⁩</text>
+<rect x="390" y="122" width="260" height="54" rx="10" fill="var(--warn-bg)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<text x="520.0" y="152.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">صرافی: ⁦2 × 3 = 6⁩</text>
+<rect x="390" y="188" width="260" height="54" rx="10" fill="var(--good-bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="520.0" y="218.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">برگشت به علی: ⁦20 × 3 = 60⁩</text>
+<path d="M280.0,115.0 L325.0,115.0 Q335.0,115.0 335.0,105.0 L335.0,93.0 Q335.0,83.0 345.0,83.0 L381.0,83.0" fill="none" stroke="var(--arch-a)" stroke-width="1.8"/>
+<polygon points="390.0,83.0 380.9,78.9 380.9,87.1" fill="var(--arch-a)" stroke="var(--arch-a)" stroke-width="1.6"/>
+<path d="M280.0,115.0 L325.0,115.0 Q335.0,115.0 335.0,125.0 L335.0,139.0 Q335.0,149.0 345.0,149.0 L381.0,149.0" fill="none" stroke="var(--arch-a)" stroke-width="1.8"/>
+<polygon points="390.0,149.0 380.9,144.9 380.9,153.1" fill="var(--arch-a)" stroke="var(--arch-a)" stroke-width="1.6"/>
+<path d="M280.0,115.0 L325.0,115.0 Q335.0,115.0 335.0,125.0 L335.0,205.0 Q335.0,215.0 345.0,215.0 L381.0,215.0" fill="none" stroke="var(--arch-a)" stroke-width="1.8"/>
+<polygon points="390.0,215.0 380.9,210.9 380.9,219.1" fill="var(--arch-a)" stroke="var(--arch-a)" stroke-width="1.6"/>
+<rect x="790" y="70" width="280" height="74" rx="10" fill="var(--bad-bg)" stroke="var(--bad)" stroke-width="1.6"/>
+<text x="930.0" y="100.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">قانون قدیمی</text>
+<text x="930.0" y="126.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">جمع پول کاربران ثابت است</text>
+<rect x="790" y="168" width="280" height="74" rx="10" fill="var(--good-bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="930.0" y="198.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">قانون تازه</text>
+<text x="930.0" y="224.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">پول کاربران + کارمزدها ثابت است</text>
+<path d="M650.0,149.0 L690.0,149.0 Q700.0,149.0 700.0,139.0 L700.0,117.0 Q700.0,107.0 710.0,107.0 L781.0,107.0" fill="none" stroke="var(--bad)" stroke-width="1.8" stroke-dasharray="6 4"/>
+<polygon points="790.0,107.0 780.9,102.9 780.9,111.1" fill="var(--bad)" stroke="var(--bad)" stroke-width="1.6"/>
+<text x="757.6" y="99.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">6 واحد کم</text>
+<path d="M650.0,149.0 L690.0,149.0 Q700.0,149.0 700.0,159.0 L700.0,195.0 Q700.0,205.0 710.0,205.0 L781.0,205.0" fill="none" stroke="var(--good)" stroke-width="1.8"/>
+<polygon points="790.0,205.0 780.9,200.9 780.9,209.1" fill="var(--good)" stroke="var(--good)" stroke-width="1.6"/>
+<rect x="30" y="280" width="1040" height="80" rx="14" fill="var(--raised)"/>
+<text x="550.0" y="311.0" font-size="16" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">اگر عامل‌ها فقط «پول را کم کنند» و قانون پایستگی را به‌روز نکنند، بررسی داخلی خود برنامه خطا می‌دهد</text>
+<text x="550.0" y="338.0" font-size="15.5" text-anchor="middle" fill="var(--muted)" direction="rtl">به همین دلیل کارمزد تغییر خوبی برای سنجیدن فهم کل سیستم است، نه یک تابع</text>
+</svg>

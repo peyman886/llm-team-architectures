@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="کلاس‌های اصلی" font-family="Vazirmatn, sans-serif">
+<rect x="425" y="16" width="350" height="122" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="600.0" y="59.2" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" font-style="italic">Architecture (ABC)</text>
+<text x="600.0" y="86.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">⁦run()⁩ برای همه یکی است</text>
+<text x="600.0" y="107.8" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">⁦build_graph()⁩ را هر تیم می‌نویسد</text>
+<rect x="20" y="30" width="290" height="96" rx="10" fill="var(--warn-bg)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<text x="165.0" y="60.2" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">TeamContext</text>
+<text x="165.0" y="87.0" font-size="14.5" text-anchor="middle" fill="var(--muted)">llm, workbench, trace, spec</text>
+<text x="165.0" y="108.8" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">شرایط برابر برای همه</text>
+<path d="M425.0,78.0 L319.0,78.0" fill="none" stroke="var(--slot-4)" stroke-width="1.8"/>
+<polygon points="310.0,78.0 319.1,82.1 319.1,73.9" fill="var(--slot-4)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<text x="367.5" y="71.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">دارد</text>
+<rect x="20" y="206" width="205" height="66" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="122.5" y="232.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">SingleAgent</text>
+<text x="122.5" y="258.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">معماری ⁦A⁩</text>
+<path d="M122.0,206.0 L122.0,184.0 Q122.0,174.0 132.0,174.0 L590.0,174.0 Q600.0,174.0 600.0,164.0 L600.0,147.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="600.0,138.0 593.8,149.4 606.2,149.4" fill="var(--surface)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<rect x="245" y="206" width="205" height="66" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="347.5" y="232.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">FreeTextTeam</text>
+<text x="347.5" y="258.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">معماری ⁦B⁩</text>
+<path d="M347.0,206.0 L347.0,184.0 Q347.0,174.0 357.0,174.0 L590.0,174.0 Q600.0,174.0 600.0,164.0 L600.0,147.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="600.0,138.0 593.8,149.4 606.2,149.4" fill="var(--surface)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<rect x="470" y="206" width="205" height="66" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="572.5" y="232.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">SopPipeline</text>
+<text x="572.5" y="258.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">معماری ⁦C⁩</text>
+<path d="M572.0,206.0 L572.0,184.0 Q572.0,174.0 582.0,174.0 L590.0,174.0 Q600.0,174.0 600.0,164.0 L600.0,147.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="600.0,138.0 593.8,149.4 606.2,149.4" fill="var(--surface)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<rect x="695" y="206" width="205" height="66" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="797.5" y="232.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">ContractNet</text>
+<text x="797.5" y="258.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">معماری ⁦D⁩</text>
+<path d="M797.0,206.0 L797.0,184.0 Q797.0,174.0 787.0,174.0 L610.0,174.0 Q600.0,174.0 600.0,164.0 L600.0,147.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="600.0,138.0 593.8,149.4 606.2,149.4" fill="var(--surface)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<rect x="935" y="176" width="250" height="66" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="1060.0" y="202.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">TrustingFaultyTeam</text>
+<text x="1060.0" y="228.9" font-size="14.5" text-anchor="middle" fill="var(--muted)">C-TRUST</text>
+<rect x="935" y="306" width="250" height="66" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="1060.0" y="332.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">GuardedFaultyTeam</text>
+<text x="1060.0" y="358.9" font-size="14.5" text-anchor="middle" fill="var(--muted)">C-GUARD</text>
+<path d="M960.0,242.0 L960.0,278.0 Q960.0,288.0 950.0,288.0 L575.5,288.0 Q572.0,288.0 572.0,284.5 L572.0,281.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="572.0,272.0 565.8,283.4 578.2,283.4" fill="var(--surface)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<path d="M1090.0,306.0 L1090.0,251.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="1090.0,242.0 1083.8,253.4 1096.2,253.4" fill="var(--surface)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="300.0" y="340.0" font-size="15.5" text-anchor="middle" fill="var(--muted)" direction="rtl">مثلث توخالی یعنی ارث‌بری: «یک نوع از ... است»</text>
+<rect x="20" y="400" width="1165" height="385" rx="18" fill="var(--raised)"/>
+<text x="1165.0" y="436.0" font-size="18" text-anchor="start" fill="var(--ink)" font-weight="700" direction="rtl">ابزارهای مشترک همهٔ تیم‌ها</text>
+<rect x="425" y="440" width="350" height="104" rx="10" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="600.0" y="474.2" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">Agent</text>
+<text x="600.0" y="501.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">⁦step()⁩ یعنی ⁦decide()⁩ و بعد ⁦act()⁩</text>
+<text x="600.0" y="522.8" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">نقش، مدل، حافظهٔ کوتاه</text>
+<path d="M600.0,288.0 L600.0,431.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="600.0,440.0 604.1,430.9 595.9,430.9" fill="var(--arch-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="692.0" y="351.8" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">با ⁦make_agent()⁩ می‌سازد</text>
+<rect x="45" y="450" width="280" height="84" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="185.0" y="485.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" font-style="italic">ChatModel (Protocol)</text>
+<text x="185.0" y="511.9" font-size="14.5" text-anchor="middle" fill="var(--muted)">chat(messages, agent_id)</text>
+<rect x="45" y="660" width="280" height="84" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="185.0" y="695.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">LLMGateway</text>
+<text x="185.0" y="721.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">تلاش دوباره، توقف در سقف</text>
+<path d="M425.0,492.0 L334.0,492.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8"/>
+<polygon points="325.0,492.0 334.1,496.1 334.1,487.9" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="375.0" y="485.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">استفاده</text>
+<path d="M185.0,660.0 L185.0,543.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8" stroke-dasharray="6 4"/>
+<polygon points="185.0,534.0 178.8,545.4 191.2,545.4" fill="var(--surface)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="231.0" y="601.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">پیاده‌سازی</text>
+<rect x="425" y="650" width="350" height="104" rx="10" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="600.0" y="684.2" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">Workbench</text>
+<text x="600.0" y="711.0" font-size="14.5" text-anchor="middle" fill="var(--muted)">execute(), run_tests(), is_green</text>
+<text x="600.0" y="732.8" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">تنها راه رسیدن به فایل‌ها</text>
+<path d="M600.0,544.0 L600.0,641.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="600.0,650.0 604.1,640.9 595.9,640.9" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="638.0" y="601.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">اقدام‌ها</text>
+<rect x="880" y="480" width="280" height="84" rx="10" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="1020.0" y="515.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">HandoffDesk</text>
+<text x="1020.0" y="541.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">⁦send()⁩ و ⁦accept()⁩</text>
+<rect x="880" y="660" width="280" height="84" rx="10" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="1020.0" y="695.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">LoopGuard</text>
+<text x="1020.0" y="721.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">سه گام تکراری یعنی توقف</text>
+<path d="M880.0,522.0 L838.0,522.0 Q828.0,522.0 828.0,532.0 L828.0,666.0 Q828.0,676.0 818.0,676.0 L784.0,676.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="775.0,676.0 784.1,680.1 784.1,671.9" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="786.0" y="612.5" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">نسخهٔ فایل</text>
+<path d="M775.0,722.0 L871.0,722.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="880.0,722.0 870.9,717.9 870.9,726.1" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+</svg>

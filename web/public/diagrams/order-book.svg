@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-label="نمونهٔ دفتر سفارش" font-family="Vazirmatn, sans-serif">
+<text x="230.0" y="34.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">خریداران (⁦bids⁩)</text>
+<text x="520.0" y="34.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">فروشندگان (⁦asks⁩)</text>
+<rect x="110" y="52" width="240" height="50" rx="10" fill="var(--note-a)" stroke="var(--arch-a)" stroke-width="1.6"/>
+<text x="230.0" y="80.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">سارا: 4 واحد، هر کدام 100</text>
+<rect x="110" y="114" width="240" height="50" rx="10" fill="var(--note-a)" stroke="var(--arch-a)" stroke-width="1.6"/>
+<text x="230.0" y="142.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">رضا: 6 واحد، هر کدام 98</text>
+<rect x="110" y="176" width="240" height="50" rx="10" fill="var(--note-a)" stroke="var(--arch-a)" stroke-width="1.6"/>
+<text x="230.0" y="204.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">سارا: 2 واحد، هر کدام 95</text>
+<rect x="400" y="52" width="240" height="50" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="520.0" y="80.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">مینا: 3 واحد، هر کدام 103</text>
+<rect x="400" y="114" width="240" height="50" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="520.0" y="142.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">امید: 5 واحد، هر کدام 104</text>
+<rect x="400" y="176" width="240" height="50" rx="10" fill="var(--raised)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="520.0" y="204.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">مینا: 9 واحد، هر کدام 110</text>
+<text x="375.0" y="262.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">هر چه بالاتر، قیمت بهتر؛ در قیمت برابر، هر که زودتر آمده</text>
+<rect x="740" y="62" width="230" height="92" rx="10" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="855.0" y="90.2" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">سفارش تازهٔ علی</text>
+<text x="855.0" y="117.0" font-size="14.5" text-anchor="middle" fill="var(--muted)">BUY</text>
+<text x="855.0" y="138.8" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">5 واحد، حداکثر 105</text>
+<path d="M740.0,92.0 L648.9,78.3" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="640.0,77.0 648.4,82.4 649.6,74.3" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="690.0" y="76.5" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">اول</text>
+<path d="M740.0,128.0 L648.9,138.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="640.0,139.0 649.5,142.1 648.6,133.9" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="690.0" y="153.5" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">بعد</text>
+<rect x="110" y="288" width="860" height="96" rx="14" fill="var(--good-bg)"/>
+<text x="540.0" y="316.0" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">نتیجه: علی 3 واحد را 103 و 2 واحد را 104 می‌خرد و پول اضافهٔ قفل‌شده برمی‌گردد</text>
+<text x="540.0" y="343.0" font-size="15.5" text-anchor="middle" fill="var(--muted)" direction="rtl">قفل اولیه: ⁦5 × 105 = 525⁩</text>
+<text x="540.0" y="367.0" font-size="15.5" text-anchor="middle" fill="var(--muted)" direction="rtl">پرداخت: ⁦3 × 103 + 2 × 104 = 517⁩، برگشت: 8</text>
+</svg>

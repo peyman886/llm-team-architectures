@@ -51,10 +51,10 @@ def fetch_part(url: str, path: Path, start: int, end: int) -> None:
 
 
 def save_state(state: Path, done: set[int]) -> None:
-    """Record the finished parts. A virus scanner may hold the file for a moment: the next part saves again."""
+    """Record the finished parts. If the file is locked for a moment, the next part saves again."""
     try:
         state.write_text(json.dumps(sorted(done)))
-    except PermissionError:
+    except OSError:
         time.sleep(0.2)
 
 

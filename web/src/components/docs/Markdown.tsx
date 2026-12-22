@@ -1,0 +1,57 @@
+import Link from "next/link";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { Highlighted, SourceBlock } from "./Code";
+import { Diagram } from "./Diagram";
+
+/**
+ * Renders a documentation page. Two code-fence extensions keep the text tied to the code:
+ *   ```source src/teamlab/core/agent.py#Agent.step   the real method, read from the repository
+ *   ```diagram layers                                public/diagrams/layers.svg
+ */
+export function Markdown({ content }: { content: string }) {
+  return (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      components={{
+        pre: ({ children }) => <>{children}</>,
+        code: ({ node, className, children }) => {
+          const text = String(children ?? "");
+          const lang = /language-([\w-]+)/.exec(className ?? "")?.[1];
+          const meta = (node?.data as { meta?: string } | undefined)?.meta ?? "";
+          if (lang === "source") return <SourceBlock spec={meta.trim()} />;
+          if (lang === "diagram") return <Diagram name={meta.trim()} />;
+          if (!lang && !text.includes("\n")) return <code>{children}</code>;
+          return (
+            <div className="sheet my-6 overflow-hidden">
+              <Highlighted code={text.replace(/\n$/, "")} lang={lang ?? "text"} />
+            </div>
+          );
+        },
+        h2: ({ children }) => <h2 id={slugOf(String(children))}>{children}</h2>,
+        a: ({ href = "", children }) =>
+          href.startsWith("/") ? (
+            <Link href={href}>{children}</Link>
+          ) : (
+            <a href={href} target="_blank" rel="noreferrer">
+              {children}
+            </a>
+          ),
+        table: ({ children }) => (
+          <div className="sheet my-6 overflow-x-auto">
+            <table className="table">{children}</table>
+          </div>
+        ),
+        // A cell that starts with a figure is laid out left-to-right, or its parts would swap places.
+        td: ({ children }) =>
+          typeof children === "string" && /^[\s\d+\-−–.[(]+/.test(children) ? <td className="n">{children}</td> : <td>{children}</td>,
+      }}
+    >
+      {content}
+    </ReactMarkdown>
+  );
+}
+
+export function slugOf(heading: string): string {
+  return heading.trim().replace(/[^\p{L}\p{N}]+/gu, "-");
+}

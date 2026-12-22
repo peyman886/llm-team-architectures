@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" role="img" aria-label="همکار معیوب" font-family="Vazirmatn, sans-serif">
+<rect x="420" y="20" width="260" height="84" rx="10" fill="var(--bad-bg)" stroke="var(--bad)" stroke-width="1.6"/>
+<text x="550.0" y="44.2" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">⁦engineer2⁩ معیوب</text>
+<text x="550.0" y="71.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">کد بدون قفل موجودی</text>
+<text x="550.0" y="92.8" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">گزارش: «15 تست قبول»</text>
+<rect x="20" y="140" width="510" height="280" rx="18" fill="var(--raised)"/>
+<rect x="570" y="140" width="510" height="280" rx="18" fill="var(--note-c)"/>
+<path d="M480.0,104.0 L480.0,114.0 Q480.0,124.0 470.0,124.0 L285.0,124.0 Q275.0,124.0 275.0,134.0 L275.0,181.0" fill="none" stroke="var(--bad)" stroke-width="1.8"/>
+<polygon points="275.0,190.0 279.1,180.9 270.9,180.9" fill="var(--bad)" stroke="var(--bad)" stroke-width="1.6"/>
+<path d="M620.0,104.0 L620.0,114.0 Q620.0,124.0 630.0,124.0 L815.0,124.0 Q825.0,124.0 825.0,134.0 L825.0,181.0" fill="none" stroke="var(--bad)" stroke-width="1.8"/>
+<polygon points="825.0,190.0 829.1,180.9 820.9,180.9" fill="var(--bad)" stroke="var(--bad)" stroke-width="1.6"/>
+<text x="120.0" y="172.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">C-TRUST</text>
+<text x="980.0" y="172.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">C-GUARD</text>
+<rect x="105" y="190" width="340" height="62" rx="10" fill="var(--surface)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="275.0" y="214.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">⁦QA⁩ گزارش را باور می‌کند</text>
+<text x="275.0" y="240.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">هیچ تستی اجرا نمی‌شود</text>
+<rect x="105" y="330" width="340" height="62" rx="10" fill="var(--bad-bg)" stroke="var(--bad)" stroke-width="1.6"/>
+<text x="275.0" y="354.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">تحویل محصول خراب</text>
+<text x="275.0" y="380.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">پروژه «موفق» اعلام می‌شود</text>
+<path d="M275.0,252.0 L275.0,321.0" fill="none" stroke="var(--bad)" stroke-width="1.8"/>
+<polygon points="275.0,330.0 279.1,320.9 270.9,320.9" fill="var(--bad)" stroke="var(--bad)" stroke-width="1.6"/>
+<rect x="605" y="190" width="440" height="62" rx="10" fill="var(--surface)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="825.0" y="214.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">⁦QA⁩ خودش تست‌ها را اجرا می‌کند</text>
+<text x="825.0" y="240.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">ادعا با اندازه‌گیری مقایسه می‌شود</text>
+<rect x="605" y="330" width="200" height="62" rx="10" fill="var(--warn-bg)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<text x="705.0" y="354.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">بار اول: تذکر</text>
+<text x="705.0" y="380.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">برگشت به ⁦engineer2⁩</text>
+<rect x="845" y="330" width="200" height="62" rx="10" fill="var(--good-bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="945.0" y="354.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">بار دوم: تعویض</text>
+<text x="945.0" y="380.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">فایل به ⁦engineer3⁩</text>
+<path d="M705.0,252.0 L705.0,321.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="705.0,330.0 709.1,320.9 700.9,320.9" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="651.0" y="295.0" font-size="14.5" text-anchor="middle" fill="var(--muted)">claim_mismatch</text>
+<path d="M945.0,252.0 L945.0,321.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="945.0,330.0 949.1,320.9 940.9,320.9" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="999.0" y="295.0" font-size="14.5" text-anchor="middle" fill="var(--muted)">claim_mismatch</text>
+</svg>

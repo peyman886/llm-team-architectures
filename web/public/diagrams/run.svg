@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" role="img" aria-label="چرخهٔ یک اجرا" font-family="Vazirmatn, sans-serif">
+<rect x="20" y="40" width="180" height="96" rx="10" fill="var(--note-a)" stroke="var(--arch-a)" stroke-width="1.6"/>
+<text x="110.0" y="70.2" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">configs/*.yaml</text>
+<text x="110.0" y="97.0" font-size="14.5" text-anchor="middle" fill="var(--muted)">Experiment.load</text>
+<text x="110.0" y="118.8" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">سقف، ⁦seed⁩، ترتیب</text>
+<rect x="238" y="40" width="180" height="96" rx="10" fill="var(--warn-bg)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<text x="328.0" y="70.2" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">Workspace</text>
+<text x="328.0" y="97.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">تازه و خالی در ⁦s1⁩</text>
+<text x="328.0" y="118.8" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">کپی مستقل در ⁦s2⁩</text>
+<path d="M200.0,88.0 L229.0,88.0" fill="none" stroke="var(--muted)" stroke-width="1.8"/>
+<polygon points="238.0,88.0 228.9,83.9 228.9,92.1" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.6"/>
+<rect x="456" y="40" width="180" height="96" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="546.0" y="70.2" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">تیم</text>
+<text x="546.0" y="97.0" font-size="14.5" text-anchor="middle" fill="var(--muted)">ARCHITECTURES[...]</text>
+<text x="546.0" y="118.8" font-size="14.5" text-anchor="middle" fill="var(--muted)">Architecture.run()</text>
+<path d="M418.0,88.0 L447.0,88.0" fill="none" stroke="var(--muted)" stroke-width="1.8"/>
+<polygon points="456.0,88.0 446.9,83.9 446.9,92.1" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.6"/>
+<rect x="674" y="40" width="180" height="96" rx="10" fill="var(--good-bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="764.0" y="70.2" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">CP_final</text>
+<text x="764.0" y="97.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">اثر انگشت فایل‌ها</text>
+<text x="764.0" y="118.8" font-size="14.5" text-anchor="middle" fill="var(--muted)">run_end</text>
+<path d="M636.0,88.0 L665.0,88.0" fill="none" stroke="var(--muted)" stroke-width="1.8"/>
+<polygon points="674.0,88.0 664.9,83.9 664.9,92.1" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.6"/>
+<rect x="892" y="40" width="180" height="96" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="982.0" y="70.2" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">ارزیابی</text>
+<text x="982.0" y="97.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">⁦evaluate.py⁩ درس</text>
+<text x="982.0" y="118.8" font-size="14.5" text-anchor="middle" fill="var(--muted)">metrics_summary.json</text>
+<path d="M854.0,88.0 L883.0,88.0" fill="none" stroke="var(--muted)" stroke-width="1.8"/>
+<polygon points="892.0,88.0 882.9,83.9 882.9,92.1" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.6"/>
+<rect x="20" y="200" width="1060" height="180" rx="14" fill="var(--raised)"/>
+<text x="1060.0" y="232.0" font-size="16" text-anchor="start" fill="var(--ink)" font-weight="700" direction="rtl">⁦Trace⁩: هر اتفاق، یک خط ⁦JSON⁩</text>
+<rect x="40" y="262" width="136" height="44" rx="10" fill="var(--note-a)" stroke="var(--arch-a)" stroke-width="1.6"/>
+<text x="108.0" y="287.3" font-size="14.5" text-anchor="middle" fill="var(--ink)" font-weight="700">run_start</text>
+<rect x="187" y="262" width="136" height="44" rx="10" fill="var(--warn-bg)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<text x="255.0" y="287.3" font-size="14.5" text-anchor="middle" fill="var(--ink)" font-weight="700">change_injected</text>
+<rect x="334" y="262" width="136" height="44" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="402.0" y="287.3" font-size="14.5" text-anchor="middle" fill="var(--ink)" font-weight="700">llm_call</text>
+<rect x="481" y="262" width="136" height="44" rx="10" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="549.0" y="287.3" font-size="14.5" text-anchor="middle" fill="var(--ink)" font-weight="700">tool_call</text>
+<rect x="628" y="262" width="136" height="44" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="696.0" y="287.3" font-size="14.5" text-anchor="middle" fill="var(--ink)" font-weight="700">handoff</text>
+<rect x="775" y="262" width="136" height="44" rx="10" fill="var(--good-bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="843.0" y="287.3" font-size="14.5" text-anchor="middle" fill="var(--ink)" font-weight="700">checkpoint</text>
+<rect x="922" y="262" width="136" height="44" rx="10" fill="var(--raised)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="990.0" y="287.3" font-size="14.5" text-anchor="middle" fill="var(--ink)" font-weight="700">run_end</text>
+<text x="550.0" y="346.0" font-size="16" text-anchor="middle" fill="var(--muted)" direction="rtl">ارزیاب درس فقط همین فایل و پوشهٔ نهایی را می‌بیند؛ به گفتهٔ عامل‌ها اعتماد نمی‌کند</text>
+<path d="M547.0,136.0 L547.0,191.0" fill="none" stroke="var(--muted)" stroke-width="1.8"/>
+<polygon points="547.0,200.0 551.1,190.9 542.9,190.9" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.6"/>
+<path d="M1000.0,200.0 L1000.0,145.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8"/>
+<polygon points="1000.0,136.0 995.9,145.1 1004.1,145.1" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+</svg>

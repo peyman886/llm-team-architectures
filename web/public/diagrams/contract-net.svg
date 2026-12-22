@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-label="پروتکل Contract Net" font-family="Vazirmatn, sans-serif">
+<rect x="20" y="40" width="176" height="112" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="108.0" y="67.3" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">1. اعلام</text>
+<text x="108.0" y="94.1" font-size="14.5" text-anchor="middle" fill="var(--muted)">cfp</text>
+<text x="108.0" y="115.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">مدیر کارها را</text>
+<text x="108.0" y="137.6" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">روی تابلو می‌گذارد</text>
+<rect x="238" y="40" width="176" height="112" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="326.0" y="67.3" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">2. پیشنهاد</text>
+<text x="326.0" y="94.1" font-size="14.5" text-anchor="middle" fill="var(--muted)">propose</text>
+<text x="326.0" y="115.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">هر کارگر می‌گوید</text>
+<text x="326.0" y="137.6" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">چقدر مطمئن است</text>
+<path d="M196.0,96.0 L229.0,96.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8"/>
+<polygon points="238.0,96.0 228.9,91.9 228.9,100.1" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<rect x="456" y="40" width="176" height="112" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="544.0" y="67.3" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">3. واگذاری</text>
+<text x="544.0" y="94.1" font-size="14.5" text-anchor="middle" fill="var(--muted)">accept</text>
+<text x="544.0" y="115.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">امتیاز بالاتر برنده</text>
+<text x="544.0" y="137.6" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">و صاحب فایل می‌شود</text>
+<path d="M414.0,96.0 L447.0,96.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8"/>
+<polygon points="456.0,96.0 446.9,91.9 446.9,100.1" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<rect x="674" y="40" width="176" height="112" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="762.0" y="67.3" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">4. انجام</text>
+<text x="762.0" y="94.1" font-size="14.5" text-anchor="middle" fill="var(--muted)">inform-done</text>
+<text x="762.0" y="115.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">برنده کد را می‌نویسد</text>
+<text x="762.0" y="137.6" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">و تحویل می‌دهد</text>
+<path d="M632.0,96.0 L665.0,96.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8"/>
+<polygon points="674.0,96.0 664.9,91.9 664.9,100.1" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<rect x="892" y="40" width="176" height="112" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="980.0" y="67.3" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">5. بررسی</text>
+<text x="980.0" y="94.1" font-size="14.5" text-anchor="middle" fill="var(--muted)">verify</text>
+<text x="980.0" y="115.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">مدیر خودش</text>
+<text x="980.0" y="137.6" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">تست‌ها را اجرا می‌کند</text>
+<path d="M850.0,96.0 L883.0,96.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8"/>
+<polygon points="892.0,96.0 882.9,91.9 882.9,100.1" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<path d="M980.0,152.0 L980.0,196.0 Q980.0,206.0 970.0,206.0 L118.0,206.0 Q108.0,206.0 108.0,196.0 L108.0,161.0" fill="none" stroke="var(--bad)" stroke-width="1.8" stroke-dasharray="6 4"/>
+<polygon points="108.0,152.0 103.9,161.1 112.1,161.1" fill="var(--bad)" stroke="var(--bad)" stroke-width="1.6"/>
+<text x="544.0" y="198.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">تست قرمز: کار تعمیر تازه اعلام می‌شود و اعتبار نویسندهٔ فایل کم می‌شود</text>
+<rect x="20" y="240" width="1060" height="210" rx="14" fill="var(--raised)"/>
+<text x="550.0" y="272.0" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">یک حراج نمونه برای کار ⁦exchange.py⁩</text>
+<text x="550.0" y="296.0" font-size="15.5" text-anchor="middle" fill="var(--muted)" direction="rtl">امتیاز = اطمینان اعلام‌شده × اعتبار − 0.15 برای هر کاری که در همین دور برده</text>
+<rect x="60" y="316" width="310" height="112" rx="10" fill="var(--surface)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="215.0" y="343.3" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">worker1</text>
+<text x="215.0" y="370.1" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">اطمینان 0.95</text>
+<text x="215.0" y="391.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">اعتبار 1.0، کار قبلی 1</text>
+<text x="215.0" y="413.6" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">امتیاز 0.80</text>
+<rect x="395" y="316" width="310" height="112" rx="10" fill="var(--good-bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="550.0" y="343.3" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">worker2</text>
+<text x="550.0" y="370.1" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">اطمینان 0.92</text>
+<text x="550.0" y="391.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">اعتبار 1.0، کار قبلی 0</text>
+<text x="550.0" y="413.6" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">امتیاز 0.92</text>
+<rect x="730" y="316" width="310" height="112" rx="10" fill="var(--surface)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="885.0" y="343.3" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">worker3</text>
+<text x="885.0" y="370.1" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">اطمینان 1.0</text>
+<text x="885.0" y="391.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">اعتبار 0.6، کار قبلی 0</text>
+<text x="885.0" y="413.6" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">امتیاز 0.60</text>
+</svg>

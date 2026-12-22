@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" role="img" aria-label="هسته و پیرامون" font-family="Vazirmatn, sans-serif">
+<rect x="330" y="20" width="440" height="390" rx="20" fill="var(--note-c)"/>
+<text x="550.0" y="54.0" font-size="19" text-anchor="middle" fill="var(--ink)" font-weight="700">src/teamlab</text>
+<text x="550.0" y="80.0" font-size="15.5" text-anchor="middle" fill="var(--muted)" direction="rtl">تنها کدی که آزمایش را اجرا می‌کند</text>
+<rect x="370" y="100" width="360" height="60" rx="10" fill="var(--surface)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="550.0" y="123.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">معماری‌ها و هسته</text>
+<text x="550.0" y="149.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">عامل‌ها، تیم‌ها، قوانین</text>
+<rect x="370" y="185" width="360" height="60" rx="10" fill="var(--surface)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="550.0" y="208.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">اجرای آزمایش</text>
+<text x="550.0" y="234.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">⁦Workspace⁩ تازه، ⁦Trace⁩، سقف مصرف</text>
+<rect x="370" y="330" width="360" height="60" rx="10" fill="var(--warn-bg)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<text x="550.0" y="353.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">خروجی‌های ثابت روی دیسک</text>
+<text x="550.0" y="379.9" font-size="14.5" text-anchor="middle" fill="var(--muted)">runs, logs, metrics_summary.json</text>
+<path d="M550.0,245.0 L550.0,321.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="550.0,330.0 554.1,320.9 545.9,320.9" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="516.0" y="291.5" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">می‌نویسد</text>
+<rect x="20" y="40" width="250" height="70" rx="10" fill="var(--note-a)" stroke="var(--arch-a)" stroke-width="1.6"/>
+<text x="145.0" y="68.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">configs/</text>
+<text x="145.0" y="94.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">مدل، ⁦seed⁩، سقف، ترتیب اجرا</text>
+<rect x="20" y="180" width="250" height="70" rx="10" fill="var(--raised)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="145.0" y="208.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">starter_kit/</text>
+<text x="145.0" y="234.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">ابزار و تست‌های درس</text>
+<rect x="20" y="320" width="250" height="70" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="145.0" y="348.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">⁦llama-server⁩ یا ⁦API⁩</text>
+<text x="145.0" y="374.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">خود مدل زبانی</text>
+<path d="M270.0,75.0 L321.0,75.0" fill="none" stroke="var(--arch-a)" stroke-width="1.8"/>
+<polygon points="330.0,75.0 320.9,70.9 320.9,79.1" fill="var(--arch-a)" stroke="var(--arch-a)" stroke-width="1.6"/>
+<path d="M270.0,215.0 L321.0,215.0" fill="none" stroke="var(--muted)" stroke-width="1.8"/>
+<polygon points="330.0,215.0 320.9,210.9 320.9,219.1" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.6"/>
+<path d="M276.6,348.9 L323.4,306.1" fill="none" stroke="var(--arch-d)" stroke-width="1.8"/>
+<polygon points="330.0,300.0 320.5,303.2 326.0,309.2" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<polygon points="270.0,355.0 279.5,351.8 274.0,345.8" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<rect x="830" y="40" width="250" height="70" rx="10" fill="var(--note-a)" stroke="var(--arch-a)" stroke-width="1.6"/>
+<text x="955.0" y="68.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">scripts/</text>
+<text x="955.0" y="94.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">دانلود، سرو، نمودار، بسته‌بندی</text>
+<rect x="830" y="180" width="250" height="70" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="955.0" y="208.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">web/</text>
+<text x="955.0" y="234.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">داشبورد و همین مستندات</text>
+<rect x="830" y="320" width="250" height="70" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="955.0" y="348.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">report/</text>
+<text x="955.0" y="374.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">گزارش ⁦HTML⁩ و ⁦PDF⁩</text>
+<path d="M770.0,345.0 L790.0,345.0 Q800.0,345.0 800.0,335.0 L800.0,225.0 Q800.0,215.0 810.0,215.0 L821.0,215.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="830.0,215.0 820.9,210.9 820.9,219.1" fill="var(--arch-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<path d="M770.0,355.0 L821.0,355.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="830.0,355.0 820.9,350.9 820.9,359.1" fill="var(--arch-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<path d="M830.0,75.0 L779.0,75.0" fill="none" stroke="var(--arch-a)" stroke-width="1.8"/>
+<polygon points="770.0,75.0 779.1,79.1 779.1,70.9" fill="var(--arch-a)" stroke="var(--arch-a)" stroke-width="1.6"/>
+</svg>

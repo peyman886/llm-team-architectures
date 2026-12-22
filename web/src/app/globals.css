@@ -1,0 +1,350 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Quiet ledger look: a blue-grey ground, white sheets, ink for the chrome. Colour belongs to the data:
+   one fixed hue per architecture, green and red only for test results. */
+:root {
+  color-scheme: light;
+  --ground: #f1f4f8;
+  --surface: #ffffff;
+  --raised: #f3f6f9;
+  --active: #e3e9f0;
+  --border: #dde3ea;
+  --rule: #ebeff3;
+  --control: #c5ced8;
+  --ink: #14181d;
+  --muted: #56606b;
+  --link: #1b5fae;
+  --arch-a: #257de0;
+  --arch-b: #f47230;
+  --arch-c: #00b894;
+  --arch-d: #6a4ce2;
+  --arch-neutral: #98a2ad;
+  --slot-1: #257de0;
+  --slot-2: #f47230;
+  --slot-3: #00b894;
+  --slot-4: #f2a600;
+  --slot-5: #ee7fac;
+  --good: #0a8f2a;
+  --bad: #d43435;
+  --good-bg: #ddf5e3;
+  --good-ink: #084d18;
+  --bad-bg: #fde7e6;
+  --bad-ink: #85191a;
+  --warn-bg: #fdf1d3;
+  --warn-ink: #6f4a00;
+  --note-a: #e9f2fd;
+  --note-b: #fdf0e8;
+  --note-c: #e2f7f2;
+  --note-d: #eeebfc;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0f1113;
+  --surface: #17191c;
+  --raised: #1d2024;
+  --active: #292d32;
+  --border: #2b2f35;
+  --rule: #22262a;
+  --control: #40464e;
+  --ink: #eceef0;
+  --muted: #a0a8b1;
+  --link: #7fb6f5;
+  --arch-a: #338ced;
+  --arch-b: #e76624;
+  --arch-c: #00a888;
+  --arch-d: #9887ef;
+  --arch-neutral: #727b85;
+  --slot-1: #338ced;
+  --slot-2: #e76624;
+  --slot-3: #00a888;
+  --slot-4: #d28e05;
+  --slot-5: #e24d8b;
+  --good: #22b53c;
+  --bad: #ee6061;
+  --good-bg: #12351b;
+  --good-ink: #a9ebb7;
+  --bad-bg: #421b1c;
+  --bad-ink: #ffc5c3;
+  --warn-bg: #3a2d0b;
+  --warn-ink: #ffdf95;
+  --note-a: #14263a;
+  --note-b: #38200f;
+  --note-c: #0c302a;
+  --note-d: #252044;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-active: var(--active);
+  --color-border: var(--border);
+  --color-rule: var(--rule);
+  --color-control: var(--control);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-link: var(--link);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-sans: "Vazirmatn", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* An English term, a file name or a figure inside Persian text keeps its own direction. */
+bdi,
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th {
+  padding: 8px 12px;
+  text-align: start;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table .n {
+  text-align: left;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pill-good {
+  background: var(--good-bg);
+  color: var(--good-ink);
+}
+
+.pill-bad {
+  background: var(--bad-bg);
+  color: var(--bad-ink);
+}
+
+.pill-quiet {
+  background: var(--active);
+  color: var(--ink);
+}
+
+.chip {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  font-size: 14px;
+  white-space: nowrap;
+  transition: background-color 120ms ease;
+}
+
+.chip:hover {
+  background: var(--raised);
+}
+
+.chip[aria-pressed="true"],
+.chip[aria-current="page"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+/* ---- documentation */
+.docs {
+  font-size: 16.5px;
+  line-height: 2.05;
+}
+
+.docs h1 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.docs h2 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.6;
+  margin: 46px 0 8px;
+  scroll-margin-top: 20px;
+}
+
+.docs h3 {
+  font-size: 17.5px;
+  font-weight: 700;
+  margin: 30px 0 4px;
+}
+
+.docs p,
+.docs ul,
+.docs ol {
+  margin: 12px 0;
+}
+
+.docs ul {
+  list-style: disc;
+  padding-inline-start: 24px;
+}
+
+.docs ol {
+  list-style: decimal;
+  padding-inline-start: 24px;
+}
+
+.docs li {
+  margin: 6px 0;
+}
+
+.docs a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.docs .table {
+  font-size: 15px;
+}
+
+.docs code:not(pre code) {
+  direction: ltr;
+  unicode-bidi: isolate;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--active);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+}
+
+.docs blockquote {
+  margin: 20px 0;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: var(--note-a);
+}
+
+.docs blockquote p {
+  margin: 4px 0;
+}
+
+.diagram {
+  margin: 24px 0 32px;
+}
+
+.diagram-canvas {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.diagram-canvas svg {
+  display: block;
+  width: 100%;
+  min-width: 700px;
+  height: auto;
+}
+
+/* ---- code: shiki writes both themes as CSS variables */
+.shiki-wrap pre {
+  padding: 14px 16px;
+  background: transparent !important;
+  font-family: var(--font-mono);
+}
+
+.shiki-wrap span {
+  color: var(--shiki-light);
+}
+
+:root[data-theme="dark"] .shiki-wrap span {
+  color: var(--shiki-dark);
+}
+
+[data-numbered] code {
+  counter-reset: line var(--start, 0);
+}
+
+[data-numbered] code .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2.4em;
+  margin-right: 1.2em;
+  text-align: right;
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
