@@ -111,7 +111,7 @@ powershell -ExecutionPolicy Bypass -File scripts\serve_local.ps1
 
 <div dir="rtl">
 
-۲. در یک ترمینال دیگر آزمایش را اجرا و ارزیابی کنید. نام آزمایش همان نام فایل در `configs/experiments` است: `main`، `gemini-flash-lite`، `contract-net`، `faulty-peer` و `trading-fee`. برنامه روی اجرای تمام‌شده نمی‌نویسد، مگر با `--overwrite`.
+۲. در یک ترمینال دیگر آزمایش را اجرا و ارزیابی کنید. نام آزمایش همان نام فایل در `configs/experiments` است: `main`، `gemini-flash-lite`، `contract-net`، `contract-net-from-c`، `faulty-peer` و `trading-fee`. برنامه روی اجرای تمام‌شده نمی‌نویسد، مگر با `--overwrite`.
 
 </div>
 

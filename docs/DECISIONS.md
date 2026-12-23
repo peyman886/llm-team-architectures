@@ -63,6 +63,13 @@ away from the real code.
 Contract Net is a new `Architecture`. The faulty peer is a subclass of the pipeline that changes one agent and
 one step. The trading fee is only a new experiment file with its own specification and tests.
 
+Contract Net has two change experiments. In `contract-net` D continues from its own code, as every team of the
+assignment does. D did not finish scenario 1, so there it starts the change with failing tests while C starts
+with a green build. That compares two histories, not two ways of handling a change. In `contract-net-from-c` D
+therefore makes the same change on the workspaces that C started from. For this the experiment file got the
+setting `source_team`; it was added after the freeze and touches no prompt and no step of a team. Both results
+are reported.
+
 ## D10. Settings of the local server
 
 `--ubatch-size 2048` instead of 512 raised the speed of prompt reading from 92 to 564 tokens per second,

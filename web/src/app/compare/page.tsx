@@ -12,7 +12,11 @@ type Comparison = { id: string; title: string; finding: string; columns: Column[
 export default function ComparePage() {
   const main = loadRuns("main");
   const second = loadRuns("gemini-flash-lite");
-  const auction = loadRuns("contract-net");
+  const pipelineChange = columns(main, 2).filter((c) => c.id === "C");
+  const auction = [
+    ...columns(loadRuns("contract-net"), 2).map((c) => ({ ...c, title: "شروع از کد خودش" })),
+    ...columns(loadRuns("contract-net-from-c"), 2).map((c) => ({ ...c, title: "شروع از کد C" })),
+  ];
   const comparisons: Comparison[] = [
     { id: "build", title: "سناریوی ۱: ساخت از صفر", finding: FINDINGS.build, columns: columns(main, 1) },
     { id: "change", title: "سناریوی ۲: تغییر نیازمندی", finding: FINDINGS.change, columns: columns(main, 2), change: true },
@@ -22,7 +26,7 @@ export default function ComparePage() {
       id: "contract-net",
       title: "امتیازی ۱: تقسیم کار با مناقصه در برابر خط تولید",
       finding: FINDINGS.contractNet,
-      columns: [...columns(main, 2).filter((c) => c.id === "C"), ...columns(auction, 2)],
+      columns: [...pipelineChange, ...auction],
       change: true,
     },
     { id: "faulty-peer", title: "امتیازی ۲: وقتی یک همکار دروغ می‌گوید", finding: FINDINGS.faultyPeer, columns: columns(loadRuns("faulty-peer"), 1) },

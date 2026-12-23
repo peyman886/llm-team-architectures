@@ -11,6 +11,7 @@ const ALL_EXPERIMENTS: Experiment[] = [
   { id: "main", title: "اجراهای رسمی", note: "مدل لوکال Qwen4-35B-A3B", dir: "." },
   { id: "gemini-flash-lite", title: "سری دوم مدل", note: "Gemini 3.5 Flash-Lite", dir: "experiments/gemini-flash-lite" },
   { id: "contract-net", title: "امتیازی ۱: Contract Net", note: "معماری D", dir: "experiments/contract-net" },
+  { id: "contract-net-from-c", title: "امتیازی ۱: Contract Net از کد C", note: "معماری D، شروع برابر", dir: "experiments/contract-net-from-c" },
   { id: "faulty-peer", title: "امتیازی ۲: همکار معیوب", note: "C-TRUST و C-GUARD", dir: "experiments/faulty-peer" },
   { id: "trading-fee", title: "امتیازی ۳: کارمزد", note: "تغییر نیازمندی دوم", dir: "experiments/trading-fee" },
 ];
