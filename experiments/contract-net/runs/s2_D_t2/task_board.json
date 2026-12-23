@@ -1,0 +1,49 @@
+{
+  "interfaces": {
+    "models.py": {
+      "Side": "Enum with values 'BUY', 'SELL'",
+      "OrderType": "Enum with values 'LIMIT', 'IOC', 'FOK'",
+      "OrderStatus": "Enum with values 'OPEN', 'PARTIALLY_FILLED', 'FILLED', 'CANCELED', 'EXPIRED'",
+      "Order": {
+        "fields": {"order_id": "int", "user_id": "str", "side": "Side", "order_type": "OrderType", "price": "int", "quantity": "int", "filled_qty": "int", "remaining_qty": "int", "status": "OrderStatus"},
+        "to_dict() -> dict": "Returns JSON-serializable dict with string representations of enums"
+      },
+      "Trade": {
+        "fields": {"trade_id": "int", "buy_order_id": "int", "sell_order_id": "int", "buyer_id": "str", "seller_id": "str", "price": "int", "quantity": "int"},
+        "to_dict() -> dict": "Returns JSON-serializable dict"
+      },
+      "Account": {
+        "fields": {"user_id": "str", "cash": "int", "locked_cash": "int", "asset": "int", "locked_asset": "int"},
+        "to_dict() -> dict": "Returns JSON-serializable dict"
+      }
+    },
+    "orderbook.py": {
+      "OrderBook": {
+        "add_order(self, order: Order) -> None": "Adds order. Bids sorted price DESC, order_id ASC. Asks sorted price ASC, order_id ASC.",
+        "remove_order(self, order_id: int) -> None": "Removes order from book by order_id",
+        "get_matching_orders(self, side: str, price: int) -> list[Order]": "Returns matching resting orders in price-time priority",
+        "get_available_liquidity(self, side: str, price: int) -> int": "Sum of remaining_qty of matching resting orders",
+        "get_orderbook_dict(self) -> dict": "Returns orderbook dict"
+      }
+    },
+    "exchange.py": {
+      "MiniExchange": {
+        "create_account(self, user_id: str, cash: int = 0, asset: int = 0) -> dict": "Validates, creates Account, returns dict",
+        "place_order(self, user_id: str, side: str, price: int, quantity: int, order_type: str = 'LIMIT') -> dict": "Validates, locks, matches, settles, returns {'order': dict, 'trades': [dict]}",
+        "cancel_order(self, user_id: str, order_id: int) -> dict": "Validation: (1) unknown/invalid user_id or order_id -> ValueError; (2) not owned -> PermissionError; (3) status not OPEN/PARTIALLY_FILLED -> ValueError. Then removes from book, unlocks funds, sets CANCELED.",
+        "get_account(self, user_id: str) -> dict": "Returns account dict or ValueError",
+        "get_order(self, order_id: int) -> dict": "Returns order dict or ValueError",
+        "get_orderbook(self) -> dict": "Returns orderbook dict",
+        "get_trades(self) -> list[dict]": "Returns trade dicts ascending by trade_id"
+      }
+    },
+    "__init__.py": {"exports": "from .exchange import MiniExchange"}
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "goal": "Fix cancel_order in exchange.py to properly raise ValueError for all invalid cancellation scenarios. The test_cancel_order_errors_and_precedence test fails because cancel_order does not raise ValueError when it should. The most likely cause is that the test attempts to cancel an order that has already been FILLED (fully matched) or EXPIRED, and the current validation is not catching it. Carefully review the cancel_order method and ensure: (1) user_id validation: must be a non-empty str that exists in self.accounts, else ValueError; (2) order_id validation: must be a strict int (not bool, not float, not string, not None) that exists in self.orders, else ValueError; (3) ownership check: order.user_id != user_id raises PermissionError; (4) status check: if order.status is NOT exactly OrderStatus.OPEN or OrderStatus.PARTIALLY_FILLED (i.e., it is FILLED, CANCELED, or EXPIRED), raise ValueError. The critical fix: ensure the status comparison works correctly. The current code uses `if order.status not in (OrderStatus.OPEN, OrderStatus.PARTIALLY_FILLED)` which should work, but verify that the order's status is actually being set correctly during matching. Also check: maybe the test places a LIMIT order that fully fills, and the order status is not being updated to FILLED properly. Trace through the matching logic to ensure that when an incoming order fully fills, its status is set to FILLED before any cancel attempt. Additionally, ensure that the cancel_order method does NOT accidentally succeed for FILLED/EXPIRED/CANCELED orders. Write the complete exchange.py file with the fix.",
+      "files": ["mini_exchange/exchange.py"]
+    }
+  ]
+}

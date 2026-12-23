@@ -1,0 +1,1 @@
+{"bids": [{"task": "1", "confidence": 0.95, "plan": "Replace inline matching in _match_order with OrderBook.get_matching_orders(), verify cancel_order correctly rejects EXPIRED status, and confirm FOK insufficient-liquidity path allocates order_id without locking funds."}]}

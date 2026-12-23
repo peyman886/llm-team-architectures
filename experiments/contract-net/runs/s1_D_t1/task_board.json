@@ -1,0 +1,51 @@
+{
+  "interfaces": {
+    "models.py": {
+      "Side": "Enum with values 'BUY', 'SELL'",
+      "OrderType": "Enum with value 'LIMIT'",
+      "OrderStatus": "Enum with values 'OPEN', 'PARTIALLY_FILLED', 'FILLED', 'CANCELED'",
+      "Order": {
+        "fields": {"order_id": "int", "user_id": "str", "side": "Side", "order_type": "OrderType", "price": "int", "quantity": "int", "filled_qty": "int", "remaining_qty": "int", "status": "OrderStatus"},
+        "methods": {"to_dict()": "Returns dict with keys: order_id, user_id, side (str value), order_type (str value), price, quantity, filled_qty, remaining_qty, status (str value)"}
+      },
+      "Trade": {
+        "fields": {"trade_id": "int", "buy_order_id": "int", "sell_order_id": "int", "buyer_id": "str", "seller_id": "str", "price": "int", "quantity": "int"},
+        "methods": {"to_dict()": "Returns dict with keys: trade_id, buy_order_id, sell_order_id, buyer_id, seller_id, price, quantity"}
+      },
+      "Account": {
+        "fields": {"user_id": "str", "cash": "int", "locked_cash": "int", "asset": "int", "locked_asset": "int"},
+        "methods": {"to_dict()": "Returns dict with keys: user_id, cash, locked_cash, asset, locked_asset"}
+      }
+    },
+    "orderbook.py": {
+      "OrderBook": {
+        "__init__(self)": "Initializes empty bids and asks lists",
+        "add_order(self, order: Order)": "Adds order to bids (BUY) or asks (SELL)",
+        "remove_order(self, order_id: int)": "Removes order from book by order_id",
+        "get_matching_orders(self, incoming_order: Order) -> list[Order]": "Returns list of resting orders matching incoming order in price-time priority. BUY: asks where ask.price <= incoming.price, sorted price ASC then order_id ASC. SELL: bids where bid.price >= incoming.price, sorted price DESC then order_id ASC.",
+        "get_order(self, order_id: int) -> Order | None": "Returns Order or None",
+        "to_dict(self) -> dict": "Returns {'bids': [...], 'asks': [...]} sorted appropriately"
+      }
+    },
+    "exchange.py": {
+      "MiniExchange": {
+        "__init__(self)": "Initializes accounts, orders, trades, orderbook, next_order_id=1, next_trade_id=1",
+        "create_account(self, user_id: str, cash: int = 0, asset: int = 0) -> dict": "Validates, creates Account, returns dict",
+        "place_order(self, user_id: str, side: str, price: int, quantity: int, order_type: str = 'LIMIT') -> dict": "Validates, locks funds, matches via orderbook.get_matching_orders, settles, returns {'order': dict, 'trades': [dict]}",
+        "cancel_order(self, user_id: str, order_id: int) -> dict": "Validates (1) unknown/invalid user_id or order_id -> ValueError, (2) not owned -> PermissionError, (3) wrong status -> ValueError. Removes from book, unlocks funds, returns {'order': dict}",
+        "get_account(self, user_id: str) -> dict": "Returns account dict or raises ValueError",
+        "get_order(self, order_id: int) -> dict": "Returns order dict or raises ValueError",
+        "get_orderbook(self) -> dict": "Returns orderbook dict",
+        "get_trades(self) -> list[dict]": "Returns trade dicts ascending by trade_id"
+      }
+    },
+    "__init__.py": {"exports": "from .exchange import MiniExchange"}
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "goal": "Fix two bugs in exchange.py.\n\nBUG 1 (test_partial_fill_incoming_and_resting): The incoming order's status is 'OPEN' instead of 'FILLED' after matching, meaning no trades occurred. The _match_order method duplicates matching logic from OrderBook.get_matching_orders instead of delegating to it. Fix: Replace the inline matching logic in _match_order with a call to self.orderbook.get_matching_orders(incoming_order). This ensures the matching logic is consistent and correct. Also verify that the matching loop correctly decrements incoming_order.remaining_qty and that the post-match status determination (FILLED when remaining_qty==0, PARTIALLY_FILLED when filled_qty>0, OPEN otherwise) is correct.\n\nBUG 2 (test_cancel_order_errors_and_precedence): A ValueError is not raised where the test expects one. The cancel_order validation needs to be tightened. Specifically: (a) ensure order_id validation checks isinstance(order_id, int) and not isinstance(order_id, bool) AND order_id > 0 as part of step (1) 'unknown/invalid order_id -> ValueError'; (b) ensure that if order_id is not found in self.orders, ValueError is raised; (c) ensure the PermissionError check (step 2) only fires when the order exists and is owned by a different user; (d) ensure the status check (step 3) raises ValueError for orders that are FILLED or CANCELED. The key fix is likely that the order_id validation is not catching all invalid cases (e.g., order_id that is a valid positive int but doesn't exist should raise ValueError, which it does — but perhaps the test passes a specific invalid value like 0 or a negative number that isn't being caught before the existence check). Make sure the validation order is exactly: (1) user_id valid and exists, (2) order_id is strict int, not bool, > 0, and exists in self.orders, (3) order ownership check -> PermissionError, (4) order status check -> ValueError.",
+      "files": ["mini_exchange/exchange.py"]
+    }
+  ]
+}

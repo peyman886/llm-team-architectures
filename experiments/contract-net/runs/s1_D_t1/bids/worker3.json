@@ -1,0 +1,1 @@
+{"bids": [{"task": "1", "confidence": 0.95, "plan": "Replace inline matching logic in _match_order with a call to self.orderbook.get_matching_orders(incoming_order), and tighten cancel_order validation to ensure order_id checks (strict int, not bool, > 0, exists in self.orders) happen in the correct precedence order before ownership and status checks."}]}

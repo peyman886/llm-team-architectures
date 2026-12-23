@@ -1,0 +1,1 @@
+{"bids": [{"task": "1", "confidence": 0.92, "plan": "Trace through cancel_order validation logic and matching code to ensure FILLED/EXPIRED/CANCELED orders properly raise ValueError, checking status enum comparisons and order lifecycle correctness."}]}

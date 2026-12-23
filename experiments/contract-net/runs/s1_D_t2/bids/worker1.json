@@ -1,0 +1,1 @@
+{"bids": [{"task": "1", "confidence": 0.95, "plan": "Ensure cancel_order validates user_id (non-empty str, exists in accounts) first, then order_id (strict int, exists in orders), both under rule (1) before checking ownership or status, matching the spec's validation precedence exactly."}]}

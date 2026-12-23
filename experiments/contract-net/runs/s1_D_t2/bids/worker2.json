@@ -1,0 +1,9 @@
+{
+  "bids": [
+    {
+      "task": "1",
+      "confidence": 0.95,
+      "plan": "Review the cancel_order validation precedence in exchange.py, ensure both user_id and order_id are fully validated under rule (1) before proceeding to ownership and status checks, and verify that no state mutations occur on rejected calls to preserve conservation invariants."
+    }
+  ]
+}

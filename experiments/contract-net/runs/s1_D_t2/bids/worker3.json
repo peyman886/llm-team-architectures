@@ -1,0 +1,1 @@
+{"bids": [{"task": "1", "confidence": 0.95, "plan": "Verify and ensure cancel_order validates user_id (non-empty str, exists in accounts) then order_id (strict int, exists in orders) before checking ownership and status, matching the spec's error precedence exactly."}]}

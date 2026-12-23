@@ -1,0 +1,76 @@
+{
+  "interfaces": {
+    "models.py": {
+      "Side": "Enum with values 'BUY', 'SELL'",
+      "OrderType": "Enum with value 'LIMIT'",
+      "OrderStatus": "Enum with values 'OPEN', 'PARTIALLY_FILLED', 'FILLED', 'CANCELED'",
+      "Order": {
+        "fields": {
+          "order_id": "int",
+          "user_id": "str",
+          "side": "Side",
+          "order_type": "OrderType",
+          "price": "int",
+          "quantity": "int",
+          "filled_qty": "int",
+          "remaining_qty": "int",
+          "status": "OrderStatus"
+        },
+        "to_dict() -> dict": "Returns JSON-serializable dict with string representations of enums"
+      },
+      "Trade": {
+        "fields": {
+          "trade_id": "int",
+          "buy_order_id": "int",
+          "sell_order_id": "int",
+          "buyer_id": "str",
+          "seller_id": "str",
+          "price": "int",
+          "quantity": "int"
+        },
+        "to_dict() -> dict": "Returns JSON-serializable dict"
+      },
+      "Account": {
+        "fields": {
+          "user_id": "str",
+          "cash": "int",
+          "locked_cash": "int",
+          "asset": "int",
+          "locked_asset": "int"
+        },
+        "to_dict() -> dict": "Returns JSON-serializable dict with all five fields"
+      }
+    },
+    "orderbook.py": {
+      "OrderBook": {
+        "__init__(self)": "Initializes empty bids and asks lists",
+        "add_order(self, order: Order) -> None": "Adds order to the book. Bids sorted by price DESC, order_id ASC. Asks sorted by price ASC, order_id ASC.",
+        "remove_order(self, order_id: int) -> None": "Removes order from book by order_id",
+        "get_matching_orders(self, side: str, price: int) -> list[Order]": "If side='BUY', returns asks where ask.price <= price sorted price ASC then order_id ASC. If side='SELL', returns bids where bid.price >= price sorted price DESC then order_id ASC.",
+        "get_orderbook_dict(self) -> dict": "Returns {'bids': [{'order_id': int, 'user_id': str, 'price': int, 'remaining_qty': int}, ...], 'asks': [...]}. Bids sorted price DESC, order_id ASC. Asks sorted price ASC, order_id ASC."
+      }
+    },
+    "exchange.py": {
+      "MiniExchange": {
+        "__init__(self)": "Initializes accounts dict, orders dict, trades list, orderbook, next_order_id=1, next_trade_id=1",
+        "create_account(self, user_id: str, cash: int = 0, asset: int = 0) -> dict": "Validates inputs, creates Account, returns account dict",
+        "place_order(self, user_id: str, side: str, price: int, quantity: int, order_type: str = 'LIMIT') -> dict": "Validates, locks funds, matches against book, settles trades, returns {'order': dict, 'trades': [dict, ...]}",
+        "cancel_order(self, user_id: str, order_id: int) -> dict": "Validation precedence: (1) unknown/invalid user_id OR unknown/invalid order_id -> ValueError (check user_id first: must be non-empty str and exist in accounts; then check order_id: must be strict int and exist in orders). (2) order.user_id != user_id -> PermissionError. (3) order.status not in (OPEN, PARTIALLY_FILLED) -> ValueError. Then removes from book, unlocks remaining funds, sets status CANCELED, returns {'order': dict}.",
+        "get_account(self, user_id: str) -> dict": "Returns account dict or raises ValueError",
+        "get_order(self, order_id: int) -> dict": "Returns order dict or raises ValueError",
+        "get_orderbook(self) -> dict": "Returns orderbook dict from OrderBook",
+        "get_trades(self) -> list[dict]": "Returns list of trade dicts in ascending trade_id order"
+      }
+    },
+    "__init__.py": {
+      "exports": "from .exchange import MiniExchange"
+    }
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "goal": "Fix cancel_order validation in exchange.py. The test test_cancel_order_errors_and_precedence fails because a ValueError is not raised when it should be. The issue is in the validation precedence of cancel_order. Per the spec: rule (1) is 'unknown/invalid user_id or order_id -> ValueError'. The current code checks user_id validity first (must be non-empty str and exist in self.accounts), then checks order_id (must be strict int and exist in self.orders). However, the test likely passes a case where user_id is valid but order_id is of an invalid type (e.g., a string or float instead of int), or where user_id is invalid. The fix: ensure that BOTH user_id and order_id are fully validated under rule (1) before proceeding. Specifically, the validation should be: (a) if user_id is not a non-empty string OR user_id not in self.accounts -> ValueError; (b) if order_id is not a strict int OR order_id not in self.orders -> ValueError. Only after both pass, check rule (2) ownership (PermissionError) and rule (3) status (ValueError). Make sure the order_id type check uses _is_strict_int and that the check for order_id existence in self.orders happens. Also ensure that if user_id is not a string at all (e.g., an int), it raises ValueError before checking order_id.",
+      "files": ["mini_exchange/exchange.py"]
+    }
+  ]
+}

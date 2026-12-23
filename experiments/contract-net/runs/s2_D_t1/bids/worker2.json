@@ -1,0 +1,1 @@
+{"bids": [{"task": "1", "confidence": 0.95, "plan": "Replace inline matching logic in _match_order with call to orderbook.get_matching_orders(), verify cancel_order rejects EXPIRED, and confirm FOK insufficient-liquidity path locks no funds."}]}

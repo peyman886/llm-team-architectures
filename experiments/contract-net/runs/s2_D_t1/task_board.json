@@ -1,0 +1,51 @@
+{
+  "interfaces": {
+    "models.py": {
+      "Side": "Enum with values 'BUY', 'SELL'",
+      "OrderType": "Enum with values 'LIMIT', 'IOC', 'FOK'",
+      "OrderStatus": "Enum with values 'OPEN', 'PARTIALLY_FILLED', 'FILLED', 'CANCELED', 'EXPIRED'",
+      "Order": {
+        "fields": {"order_id": "int", "user_id": "str", "side": "Side", "order_type": "OrderType", "price": "int", "quantity": "int", "filled_qty": "int", "remaining_qty": "int", "status": "OrderStatus"},
+        "methods": {"to_dict()": "Returns dict with keys: order_id, user_id, side (str value), order_type (str value), price, quantity, filled_qty, remaining_qty, status (str value)"}
+      },
+      "Trade": {
+        "fields": {"trade_id": "int", "buy_order_id": "int", "sell_order_id": "int", "buyer_id": "str", "seller_id": "str", "price": "int", "quantity": "int"},
+        "methods": {"to_dict()": "Returns dict with keys: trade_id, buy_order_id, sell_order_id, buyer_id, seller_id, price, quantity"}
+      },
+      "Account": {
+        "fields": {"user_id": "str", "cash": "int", "locked_cash": "int", "asset": "int", "locked_asset": "int"},
+        "methods": {"to_dict()": "Returns dict with keys: user_id, cash, locked_cash, asset, locked_asset"}
+      }
+    },
+    "orderbook.py": {
+      "OrderBook": {
+        "__init__(self)": "Initializes empty bids and asks lists",
+        "add_order(self, order: Order)": "Adds order to bids (BUY) or asks (SELL)",
+        "remove_order(self, order_id: int)": "Removes order from book by order_id",
+        "get_matching_orders(self, incoming_order: Order) -> list[Order]": "Returns list of resting orders matching incoming order in price-time priority. BUY: asks where ask.price <= incoming.price, sorted price ASC then order_id ASC. SELL: bids where bid.price >= incoming.price, sorted price DESC then order_id ASC.",
+        "get_order(self, order_id: int) -> Order | None": "Returns Order or None",
+        "to_dict(self) -> dict": "Returns {'bids': [...], 'asks': [...]} sorted appropriately"
+      }
+    },
+    "exchange.py": {
+      "MiniExchange": {
+        "__init__(self)": "Initializes accounts, orders, trades, orderbook, next_order_id=1, next_trade_id=1",
+        "create_account(self, user_id: str, cash: int = 0, asset: int = 0) -> dict": "Validates, creates Account, returns dict",
+        "place_order(self, user_id: str, side: str, price: int, quantity: int, order_type: str = 'LIMIT') -> dict": "Validates, locks funds, matches via orderbook.get_matching_orders, settles, returns {'order': dict, 'trades': [dict]}. Accepts order_type in {'LIMIT', 'IOC', 'FOK'}. For IOC: after matching, if remaining_qty>0, unlock remaining funds and set status EXPIRED (never add to book). For FOK: before locking/matching, check available liquidity; if insufficient, allocate order_id, store order with status EXPIRED and filled_qty=0, return with empty trades (no funds locked, no book changes). If sufficient, lock funds, match fully, set status FILLED.",
+        "cancel_order(self, user_id: str, order_id: int) -> dict": "Validates (1) unknown/invalid user_id or order_id -> ValueError, (2) not owned -> PermissionError, (3) wrong status -> ValueError. Only OPEN and PARTIALLY_FILLED are cancelable; FILLED, CANCELED, and EXPIRED all raise ValueError. Removes from book, unlocks funds, returns {'order': dict}",
+        "get_account(self, user_id: str) -> dict": "Returns account dict or raises ValueError",
+        "get_order(self, order_id: int) -> dict": "Returns order dict or raises ValueError",
+        "get_orderbook(self) -> dict": "Returns orderbook dict",
+        "get_trades(self) -> list[dict]": "Returns trade dicts ascending by trade_id"
+      }
+    },
+    "__init__.py": {"exports": "from .exchange import MiniExchange"}
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "goal": "Fix three bugs in exchange.py that cause 3 test failures.\n\nBUG 1 — _match_order does not use OrderBook.get_matching_orders():\nThe _match_order method currently directly accesses self.orderbook.asks and self.orderbook.bids to find matching orders. Replace this with a call to self.orderbook.get_matching_orders(incoming_order) which already implements the correct price-time priority logic. This is the likely cause of the matching failure that makes orders show 'OPEN' instead of 'FILLED' and IOC orders show 'EXPIRED' instead of 'FILLED'.\n\nSpecifically, replace the block in _match_order that builds the 'matching' list (the if/else block that filters and sorts self.orderbook.asks or self.orderbook.bids) with:\n    matching = self.orderbook.get_matching_orders(incoming_order)\n\nBUG 2 — Verify cancel_order status check:\nEnsure the cancel_order method's status check (step 3) correctly rejects EXPIRED orders. The check should be:\n    if order.status not in (OrderStatus.OPEN, OrderStatus.PARTIALLY_FILLED):\n        raise ValueError(...)\nThis naturally rejects FILLED, CANCELED, and EXPIRED. Verify this is correct and that the error message references the status value properly.\n\nBUG 3 — Verify FOK insufficient-liquidity path:\nIn the FOK insufficient-liquidity branch (where available_qty < quantity), ensure that NO funds are locked and NO account balances are modified. The order should be created with filled_qty=0, remaining_qty=quantity, status=EXPIRED, stored in self.orders, and returned with empty trades. Double-check that the order_id is allocated (next_order_id incremented) in this path.\n\nDo NOT change models.py, orderbook.py, or __init__.py. Only modify exchange.py.",
+      "files": ["mini_exchange/exchange.py"]
+    }
+  ]
+}

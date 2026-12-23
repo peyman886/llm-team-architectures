@@ -1,0 +1,1 @@
+{"bids": [{"task": "1", "confidence": 0.75, "plan": "Replace inline matching logic in _match_order with delegation to orderbook.get_matching_orders(), and ensure cancel_order validates order_id > 0 before checking existence, matching the exact validation precedence described in the task."}]}

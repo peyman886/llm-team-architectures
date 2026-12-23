@@ -1,0 +1,1 @@
+{"bids": [{"task": "1", "confidence": 0.92, "plan": "Rewrite cancel_order to ensure strict validation of user_id and order_id (rejecting bool, float, None, string), correct error precedence (ValueError for unknown IDs, PermissionError for wrong owner, ValueError for non-cancellable status including EXPIRED), and correct fund unlocking on cancellation."}]}
