@@ -14,6 +14,7 @@ from typing import Any, ClassVar
 from langgraph.errors import GraphRecursionError
 from langgraph.graph import StateGraph
 
+from teamlab.core.actions import ALL_TOOLS
 from teamlab.core.agent import Agent
 from teamlab.core.errors import StopRun
 from teamlab.core.prompts import briefing, section, system_prompt
@@ -47,11 +48,12 @@ class TeamContext:
 
 
 class Architecture(ABC):
-    """A way to organise a team. Subclasses define ``name``, the ownership rules and the graph."""
+    """A way to organise a team. Subclasses define ``name``, the rules (owners, tools) and the graph."""
 
     name: ClassVar[str]
     mode: ClassVar[str] = "permissive"
     owner_map: ClassVar[dict[str, str]] = {}
+    agent_tools: ClassVar[frozenset[str]] = ALL_TOOLS  # what the agents may do themselves
 
     def __init__(self, context: TeamContext) -> None:
         self.context = context
@@ -81,4 +83,5 @@ class Architecture(ABC):
             self.workbench,
             self.trace,
             memory_steps=memory_steps,
+            tools=self.agent_tools,
         )

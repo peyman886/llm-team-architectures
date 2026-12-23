@@ -83,6 +83,17 @@ def test_c_sends_a_failure_only_to_the_owner(lab):
     assert reports == ["engineer2"]
 
 
+def test_c_leaves_testing_to_qa(lab):
+    run = lab(
+        "C", [contract(), engineer1() + act("run_tests"), engineer2() + act("run_tests") + act("finish")]
+    )
+    run.team.run()
+    testers = [e["agent_id"] for e in run.events("tool_call") if e["payload"]["tool"] == "run_public_tests"]
+    refused = [e["payload"]["tool"] for e in run.events("tool_call") if e["status"] == "rejected"]
+    assert testers == ["qa"]
+    assert refused == ["run_tests", "run_tests", "finish"]
+
+
 def test_c_refers_contract_problems_to_the_architect(lab):
     replies = [contract(), engineer1(), engineer2(BAD_EXCHANGE), diagnosis(contract_issue=True), contract(2)]
     run = lab("C", [*replies, engineer1(), engineer2()])

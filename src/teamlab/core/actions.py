@@ -58,6 +58,8 @@ SIMPLE_ACTIONS: dict[str, Action] = {
     "inspect_contract": InspectContract(),
     "finish": Finish(),
 }
+ALL_TOOLS = frozenset({"write_file", *SIMPLE_ACTIONS})
+WRITE_ONLY = frozenset({"write_file"})
 
 
 @dataclass(frozen=True)
@@ -94,11 +96,14 @@ def parse_reply(raw: str) -> Reply:
 
 def describe(actions: Sequence[Action]) -> str:
     """One-line summary of actions, used in an agent's memory instead of full file contents."""
-    names = [f"write_file({a.path})" if isinstance(a, WriteFile) else _name_of(a) for a in actions]
+    names = [f"write_file({a.path})" if isinstance(a, WriteFile) else tool_name(a) for a in actions]
     return ", ".join(names) or "no action"
 
 
-def _name_of(action: Action) -> str:
+def tool_name(action: Action) -> str:
+    """The name of the tool as the model writes it."""
+    if isinstance(action, WriteFile):
+        return "write_file"
     return next(name for name, known in SIMPLE_ACTIONS.items() if known == action)
 
 

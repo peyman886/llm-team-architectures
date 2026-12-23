@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 from collections import deque
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import dataclass
 
-from teamlab.core.actions import Reply, describe, parse_reply
+from teamlab.core.actions import ALL_TOOLS, Reply, describe, parse_reply
 from teamlab.core.errors import ProtocolError, StopRun
 from teamlab.core.prompts import briefing, section
 from teamlab.core.workbench import Workbench
@@ -36,12 +36,14 @@ class Agent:
         workbench: Workbench,
         trace: TraceLogger,
         memory_steps: int = 0,
+        tools: Collection[str] = ALL_TOOLS,
     ) -> None:
         self.agent_id = agent_id
         self._system_prompt = system_prompt
         self._llm = llm
         self._workbench = workbench
         self._trace = trace
+        self._tools = tools
         self._memory: deque[str] = deque(maxlen=memory_steps)
 
     def step(self, brief: str, check: ReplyCheck | None = None) -> Step:
@@ -71,7 +73,7 @@ class Agent:
 
     def act(self, reply: Reply) -> Step:
         """Execute the reply's actions and remember the outcome."""
-        observations = tuple(self._workbench.execute(self.agent_id, reply.actions))
+        observations = tuple(self._workbench.execute(self.agent_id, reply.actions, self._tools))
         self._memory.append(
             f"You said: {reply.text[:600] or '(nothing)'}\n"
             f"You did: {describe(reply.actions)}\n"

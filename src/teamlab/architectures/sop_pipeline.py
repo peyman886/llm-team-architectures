@@ -23,7 +23,7 @@ from teamlab.architectures.artifacts import (
     suspect_from_traceback,
 )
 from teamlab.architectures.base import Architecture, TeamContext
-from teamlab.core.actions import Reply, WriteFile
+from teamlab.core.actions import WRITE_ONLY, Reply, WriteFile
 from teamlab.core.errors import ProtocolError
 from teamlab.core.handoff import HandoffDesk
 from teamlab.core.prompts import briefing, render_files, section
@@ -42,6 +42,7 @@ class SopPipeline(Architecture):
 
     name = "C"
     mode = "guarded"
+    agent_tools = WRITE_ONLY  # testing is QA's step of the procedure, see _verify
     owner_map = {  # noqa: RUF012  (declared as ClassVar in the base class)
         CONTRACT: "architect",
         MODELS: "engineer1",

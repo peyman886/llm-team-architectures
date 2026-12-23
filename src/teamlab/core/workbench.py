@@ -10,7 +10,7 @@ from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from teamlab.core.actions import Action, Finish, InspectContract, RunTests, WriteFile
+from teamlab.core.actions import ALL_TOOLS, Action, Finish, InspectContract, RunTests, WriteFile, tool_name
 from teamlab.core.guards import LoopGuard
 from teamlab.harness import TraceLogger, WorkspaceTools
 
@@ -65,10 +65,18 @@ class Workbench:
         """Definition of done, equal for all architectures: tests pass and nothing changed since."""
         return self.last_test is not None and self.last_test.ok
 
-    def execute(self, agent_id: str, actions: Sequence[Action]) -> list[str]:
-        """Run one step (all actions of one reply, in order) and return one observation per action."""
+    def execute(
+        self, agent_id: str, actions: Sequence[Action], tools: Collection[str] = ALL_TOOLS
+    ) -> list[str]:
+        """Run one step (all actions of one reply, in order) and return one observation per action.
+
+        ``tools`` are the tools of the agent's role. Other actions are refused and logged.
+        """
         self._step_changed_files = False
-        observations = [self._dispatch(agent_id, action) for action in actions]
+        observations = [
+            self._dispatch(agent_id, action) if tool_name(action) in tools else self._refuse(agent_id, action)
+            for action in actions
+        ]
         self._loop_guard.record(actions, self._step_changed_files)
         return observations
 
@@ -134,6 +142,11 @@ class Workbench:
                 return f"inspect_contract -> {self.inspect_contract(agent_id)}"
             case Finish():
                 return self._finish()
+
+    def _refuse(self, agent_id: str, action: Action) -> str:
+        payload = {"tool": tool_name(action), "error": "NOT_IN_ROLE"}
+        self._trace.log("tool_call", agent_id=agent_id, status="rejected", payload=payload)
+        return f"{tool_name(action)} -> REJECTED: this tool does not belong to your role."
 
     def _finish(self) -> str:
         if self.is_green:

@@ -17,7 +17,7 @@ from typing import Any, TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from teamlab.architectures.base import Architecture, TeamContext
-from teamlab.core.actions import Reply
+from teamlab.core.actions import WRITE_ONLY, Reply
 from teamlab.core.errors import ProtocolError
 from teamlab.core.handoff import HandoffDesk
 from teamlab.core.prompts import briefing, render_files, section
@@ -55,6 +55,7 @@ class ContractNet(Architecture):
 
     name = "D"
     mode = "guarded"
+    agent_tools = WRITE_ONLY  # the manager's check is a fixed step, see _verify
     owner_map = {BOARD: "manager", **{f"bids/{w}.json": w for w in WORKERS}}  # noqa: RUF012
 
     def __init__(self, context: TeamContext) -> None:

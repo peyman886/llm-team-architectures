@@ -22,4 +22,4 @@ tests_local/test_offline_gate.py::test_gate4_blocks_paths_outside_the_workspace[
 tests_local/test_offline_gate.py::test_gate4_trace_is_valid_for_the_course_evaluator PASSED [ 93%]
 tests_local/test_offline_gate.py::test_gate4_change_run_leaves_the_base_workspace_untouched PASSED [100%]
 
-============================= 15 passed in 6.46s ==============================
+============================= 15 passed in 10.60s =============================

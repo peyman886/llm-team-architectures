@@ -6,7 +6,8 @@
 #        .local\models\UD-IQ3_S (scripts\fetch_model.py)
 param(
     [int]$Port = 8090,
-    [int]$CpuMoeLayers = 30   # layers whose expert weights stay in RAM; lower it if VRAM is free
+    [int]$CpuMoeLayers = 30,  # layers whose expert weights stay in RAM; lower it if VRAM is free
+    [int]$Batch = 2048        # tokens per prompt batch; a large one makes reading the prompt much faster
 )
 
 $root = Split-Path $PSScriptRoot -Parent
@@ -18,6 +19,7 @@ $arguments = @(
     "--host", "127.0.0.1", "--port", $Port,
     "--ctx-size", 32768, "--parallel", 1,           # one agent at a time, one full context window
     "--n-gpu-layers", 999, "--n-cpu-moe", $CpuMoeLayers,   # attention on the GPU, most experts in RAM
+    "--ubatch-size", $Batch, "--cache-ram", 0,      # RAM is scarce, so no second prompt cache in it
     "--load-mode", "mmap", "--lazy-mode", "on",     # the 11 GB n-gram embedding stays on the SSD
     "-ot", "per_layer_token_embd=CPU",
     "--reasoning", "off"                            # same condition for every architecture
