@@ -25,6 +25,7 @@ BROWSERS = (
     Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
 )
 COLOURS = {"A": "#257de0", "B": "#f47230", "C": "#00b894", "D": "#6a4ce2"}
+COLOURS |= {"C-GUARD": "#00b894", "C-TRUST": "#8a94a0"}
 NAMES = {"A": "تک‌عامل", "B": "گفت‌وگوی آزاد", "C": "خط تولید SOP", "D": "Contract Net"}
 Run = dict[str, Any]
 
