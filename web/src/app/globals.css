@@ -366,6 +366,13 @@ pre,
   opacity: 0.7;
 }
 
+/* On a phone the navigation is a sticky bar: links to a section must stop below it. */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 56px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

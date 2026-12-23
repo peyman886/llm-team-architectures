@@ -50,6 +50,7 @@ pre { direction: ltr; text-align: left; margin: 5px 0; background: #1f262e; colo
 .page { break-before: page; }
 @media print { html { background: none; } main { margin: 0; padding: 0; max-width: none; } }
 @media (max-width: 640px) { main { margin: 0; padding: 20px 16px; } .two, .even { grid-template-columns: 1fr; } main { overflow-x: auto; } }
+.key .pair { display: inline-block; }
 </style>
 </head>
 <body>
@@ -76,7 +77,7 @@ pre { direction: ltr; text-align: left; margin: 5px 0; background: #1f262e; colo
 {{change_table .}}
 <div class="two">
 <figure>{{scatter .}}
-<figcaption class="key"><span><i class="dot" style="background:#257de0"></i> A</span><span><i class="dot" style="background:#f47230"></i> B</span><span><i class="dot" style="background:#00b894"></i> C</span> حلقه: تست عمومی. توپر: با تست پنهان (دایره سناریوی ۱، مربع سناریوی ۲).</figcaption></figure>
+<figcaption class="key"><span class="pair"><i class="dot" style="background:#257de0"></i> A</span><span class="pair"><i class="dot" style="background:#f47230"></i> B</span><span class="pair"><i class="dot" style="background:#00b894"></i> C</span> حلقه: تست عمومی. توپر: با تست پنهان (دایره سناریوی ۱، مربع سناریوی ۲).</figcaption></figure>
 <div><h3>میانگین توکن، سناریوی ۱</h3>{{token_bars . 1}}<h3>میانگین توکن، سناریوی ۲</h3>{{token_bars . 2}}</div>
 </div>
 <p><b>هزینه.</b> در A کد، تست و اصلاح در یک ذهن است و عامل همان لحظه نتیجهٔ تست را می‌بیند. در C اول قراردادی حدود ۳۵۰۰ توکنی نوشته می‌شود، بعد سه نقش دیگر آن را می‌خوانند و هر خطای مرزی یک دور کامل QA می‌خواهد. هر دو اجرای C در سناریوی ۱ دو دور تعمیر داشتند، در حالی که A هر دو بار با اولین تست سبز شد.</p>
