@@ -80,11 +80,12 @@ pre { direction: ltr; text-align: left; margin: 5px 0; background: #1f262e; colo
 
 <h2>۳. کالبدشکافی دو شکست واقعی</h2>
 <div class="case">
-<h3>الف) <code>s1_A_t2</code> سری Gemini: سه بار جواب درست در پاکت غلط (RunSuccess = 0)</h3>
-<pre>call 1  write_file __init__.py, models.py                        -> saved
-call 2  ```{"action": "write_file", "path": ".../orderbook.py"}  -> rejected: "a message without an action has no effect"
-call 3, call 4: same shape, same rejection                       -> run_end: unusable_replies</pre>
-<p><b>ریشه:</b> مدل دستور را به علامت بلوک چسباند، در حالی که قالب می‌خواست دستور خط جدا داشته باشد. <b>مقصر:</b> در اصل مدل، ولی پیام خطای ارکستریتور هم علت را نگفت. از نظر معماری، A کسی را ندارد که نبودن فایل‌ها را ببیند. <b>اصلاح:</b> پیام خطای دقیق یا خوانندهٔ آسان‌گیرتر. بعد از دیدن این شکست کد را عوض نکردیم تا نتیجه دستچین نشود.</p>
+<h3>الف) <code>s1_B_t2</code> سری اصلی: شش بار همان فایل (۱۴ از ۱۵، بدون بهبود)</h3>
+<pre>call 1-2    PM writes everything                              -> 14 passed, 1 failed (cancel_order_errors_and_precedence)
+call 3-12   PM, Developer, Reviewer search in cancel_order()  -> exchange.py saved 6x with identical content, still 1 failed
+call 11     PM: "OK, I've been going in circles."
+call 13-14  two posts of ~35,000 characters, no action        -> run_end: input cap of 24,000 tokens exceeded</pre>
+<p><b>ریشه:</b> خطا در حلقهٔ معامله است: کد سفارشِ منتظر را همیشه مال فروشنده می‌داند، پس سفارش خریدارِ منتظر بعد از پر شدن <code>OPEN</code> می‌ماند و لغو می‌شود. مدل به تابعی خیره شد که اسمش در تست بود. <b>سهم معماری:</b> هیچ نقشی مسئول تشخیص نیست و هر نفر حدس نفر قبل را از تابلو ادامه می‌دهد؛ سه نگاه مستقل نداریم. <b>اصلاح:</b> بعد از دو نوشتنِ بی‌اثر، نوبت اجباری به نقش تشخیص‌دهنده برسد و پیام‌های تابلو سقف طول داشته باشند.</p>
 </div>
 <div class="case">
 <h3>ب) <code>s2_C_t2</code> سری Gemini: قرارداد درست بود، ولی اجرایش چک نشد (۳ دور تعمیر، ۸۶ هزار توکن)</h3>
@@ -112,6 +113,13 @@ call 9  engineer1  removes the line                              -> QA: 21 passe
 <h2>پیوست الف: همان ده اجرا با Gemini 3.5 Flash-Lite</h2>
 {{base_table experiments/gemini-flash-lite}}
 {{change_table experiments/gemini-flash-lite}}
+<div class="case">
+<h3>شکست سوم، <code>s1_A_t2</code> سری Gemini: سه بار جواب درست در پاکت غلط (RunSuccess = 0)</h3>
+<pre>call 1  write_file __init__.py, models.py                        -> saved
+call 2  ```{"action": "write_file", "path": ".../orderbook.py"}  -> rejected: "a message without an action has no effect"
+call 3, call 4: same shape, same rejection                       -> run_end: unusable_replies</pre>
+<p><b>ریشه:</b> مدل دستور را به علامت بلوک چسباند، در حالی که قالب می‌خواست دستور خط جدا داشته باشد. <b>مقصر:</b> در اصل مدل، ولی پیام خطای ارکستریتور هم علت را نگفت. از نظر معماری، A کسی را ندارد که نبودن فایل‌ها را ببیند. <b>اصلاح:</b> پیام خطای دقیق یا خوانندهٔ آسان‌گیرتر. بعد از دیدن این شکست کد را عوض نکردیم تا نتیجه دستچین نشود.</p>
+</div>
 <h2>پیوست ب: بخش‌های امتیازی</h2>
 BONUS
 </section>
