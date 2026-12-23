@@ -1,0 +1,388 @@
+{
+  "version": 3,
+  "modules": {
+    "mini_exchange/models.py": {
+      "owner": "engineer1",
+      "imports": [],
+      "exports": {
+        "Side": {
+          "type": "enum.Enum",
+          "members": {
+            "BUY": "BUY",
+            "SELL": "SELL"
+          },
+          "description": "Enumeration of order sides."
+        },
+        "OrderType": {
+          "type": "enum.Enum",
+          "members": {
+            "LIMIT": "LIMIT",
+            "IOC": "IOC",
+            "FOK": "FOK"
+          },
+          "description": "Enumeration of order types. Supports LIMIT, IOC (Immediate-or-Cancel), and FOK (Fill-or-Kill)."
+        },
+        "OrderStatus": {
+          "type": "enum.Enum",
+          "members": {
+            "OPEN": "OPEN",
+            "PARTIALLY_FILLED": "PARTIALLY_FILLED",
+            "FILLED": "FILLED",
+            "CANCELED": "CANCELED",
+            "EXPIRED": "EXPIRED"
+          },
+          "description": "Enumeration of order statuses. EXPIRED is used for IOC orders with unfilled remainder and FOK orders that could not be fully filled."
+        },
+        "Order": {
+          "type": "class",
+          "fields": {
+            "order_id": "int",
+            "user_id": "str",
+            "side": "Side",
+            "order_type": "OrderType",
+            "price": "int",
+            "quantity": "int",
+            "filled_qty": "int",
+            "remaining_qty": "int",
+            "status": "OrderStatus"
+          },
+          "methods": {
+            "to_dict": {
+              "parameters": [],
+              "return_type": "dict",
+              "behaviour": "Returns a JSON-serializable dict with keys order_id, user_id, side (str value), order_type (str value), price, quantity, filled_qty, remaining_qty, status (str value)."
+            }
+          },
+          "description": "Data class representing a single order. All numeric fields are strict int. filled_qty and remaining_qty are mutated by exchange.py during settlement. status is mutated by exchange.py during lifecycle transitions."
+        },
+        "Trade": {
+          "type": "class",
+          "fields": {
+            "trade_id": "int",
+            "buy_order_id": "int",
+            "sell_order_id": "int",
+            "buyer_id": "str",
+            "seller_id": "str",
+            "price": "int",
+            "quantity": "int"
+          },
+          "methods": {
+            "to_dict": {
+              "parameters": [],
+              "return_type": "dict",
+              "behaviour": "Returns a JSON-serializable dict with keys trade_id, buy_order_id, sell_order_id, buyer_id, seller_id, price, quantity."
+            }
+          },
+          "description": "Data class representing a single executed trade. Immutable after creation."
+        },
+        "Account": {
+          "type": "class",
+          "fields": {
+            "user_id": "str",
+            "cash": "int",
+            "locked_cash": "int",
+            "asset": "int",
+            "locked_asset": "int"
+          },
+          "methods": {
+            "to_dict": {
+              "parameters": [],
+              "return_type": "dict",
+              "behaviour": "Returns a JSON-serializable dict with keys user_id, cash, locked_cash, asset, locked_asset."
+            }
+          },
+          "description": "Data class representing a user account. All numeric fields are strict int. locked_cash and locked_asset start at 0. Mutated by exchange.py during locking, settlement, and cancellation."
+        }
+      }
+    },
+    "mini_exchange/orderbook.py": {
+      "owner": "engineer1",
+      "imports": [
+        "from mini_exchange.models import Order, Side"
+      ],
+      "exports": {
+        "OrderBook": {
+          "type": "class",
+          "fields": {
+            "bids": "list[Order]",
+            "asks": "list[Order]"
+          },
+          "methods": {
+            "__init__": {
+              "parameters": [],
+              "return_type": "None",
+              "behaviour": "Initializes empty bids and asks lists."
+            },
+            "add_order": {
+              "parameters": {
+                "order": "Order"
+              },
+              "return_type": "None",
+              "behaviour": "Inserts the order into bids (if Side.BUY) or asks (if Side.SELL) maintaining price-time priority: bids sorted by price DESC then order_id ASC; asks sorted by price ASC then order_id ASC."
+            },
+            "remove_order": {
+              "parameters": {
+                "order_id": "int"
+              },
+              "return_type": "None",
+              "behaviour": "Removes the order with the given order_id from whichever side (bids or asks) it resides. Does nothing if order_id is not found."
+            },
+            "get_matching_orders": {
+              "parameters": {
+                "incoming": "Order"
+              },
+              "return_type": "list[Order]",
+              "behaviour": "Returns a list of resting orders that match the incoming order, in the correct matching priority order, WITHOUT removing them from the book. For BUY incoming: resting SELLs where sell.price <= incoming.price, sorted by price ASC then order_id ASC. For SELL incoming: resting BUYs where buy.price >= incoming.price, sorted by price DESC then order_id ASC."
+            },
+            "get_available_liquidity": {
+              "parameters": {
+                "incoming": "Order"
+              },
+              "return_type": "int",
+              "behaviour": "Returns the total available quantity (sum of remaining_qty) of resting orders that would match the incoming order, without removing them. For BUY incoming: sum of remaining_qty of resting SELLs where sell.price <= incoming.price. For SELL incoming: sum of remaining_qty of resting BUYs where buy.price >= incoming.price. Used by exchange.py for FOK pre-check."
+            },
+            "get_bids_snapshot": {
+              "parameters": [],
+              "return_type": "list[dict]",
+              "behaviour": "Returns a list of dicts with keys order_id, user_id, price, remaining_qty for each bid, sorted by price DESC then order_id ASC."
+            },
+            "get_asks_snapshot": {
+              "parameters": [],
+              "return_type": "list[dict]",
+              "behaviour": "Returns a list of dicts with keys order_id, user_id, price, remaining_qty for each ask, sorted by price ASC then order_id ASC."
+            }
+          },
+          "description": "Manages the order book with price-time priority. Does NOT mutate Order objects (filled_qty, remaining_qty, status) — that is exchange.py's responsibility. Does NOT mutate Account objects. Only manages insertion, removal, and querying of orders."
+        }
+      }
+    },
+    "mini_exchange/exchange.py": {
+      "owner": "engineer2",
+      "imports": [
+        "from mini_exchange.models import Side, OrderType, OrderStatus, Order, Trade, Account",
+        "from mini_exchange.orderbook import OrderBook"
+      ],
+      "exports": {
+        "MiniExchange": {
+          "type": "class",
+          "fields": {
+            "accounts": "dict[str, Account]",
+            "orders": "dict[int, Order]",
+            "trades": "list[Trade]",
+            "orderbook": "OrderBook",
+            "_next_order_id": "int",
+            "_next_trade_id": "int",
+            "fee_per_unit": "int",
+            "total_fees": "int"
+          },
+          "methods": {
+            "__init__": {
+              "parameters": {
+                "fee_per_unit": "int"
+              },
+              "return_type": "None",
+              "behaviour": "Validates fee_per_unit is a strict int (isinstance(fee_per_unit, int) and not isinstance(fee_per_unit, bool)) and >= 0, otherwise raises ValueError. Initializes empty accounts dict, orders dict, trades list, OrderBook instance, _next_order_id=1, _next_trade_id=1, fee_per_unit to the given value (default 0), total_fees=0."
+            },
+            "create_account": {
+              "parameters": {
+                "user_id": "str",
+                "cash": "int",
+                "asset": "int"
+              },
+              "return_type": "dict",
+              "behaviour": "Validates user_id is non-empty str and not duplicate, cash and asset are strict int >= 0. Creates Account with locked_cash=0, locked_asset=0. Returns account.to_dict()."
+            },
+            "place_order": {
+              "parameters": {
+                "user_id": "str",
+                "side": "str",
+                "price": "int",
+                "quantity": "int",
+                "order_type": "str"
+              },
+              "return_type": "dict",
+              "behaviour": "Validates in order: (1) user_id exists, (2) side in {BUY,SELL} and order_type in {LIMIT, IOC, FOK}, (3) price and quantity are strict int > 0, (4) sufficient free balance (BUY: cash >= (price + fee_per_unit) * quantity; SELL: asset >= quantity). Then dispatches based on order_type: LIMIT — locks funds (BUY: (price+fee_per_unit)*quantity from cash to locked_cash; SELL: quantity from asset to locked_asset), creates Order with status OPEN, matches against book, settles trades (buyer: locked_cash -= (buyer_order.price + fee_per_unit) * exec_qty, cash += (buyer_order.price - trade_price) * exec_qty, asset += exec_qty; seller: locked_asset -= exec_qty, cash += trade_price * exec_qty; exchange: total_fees += fee_per_unit * exec_qty), adds unfilled remainder to book. IOC — locks funds identically to LIMIT, matches against book, settles trades identically; if remaining_qty == 0 sets status FILLED; if remaining_qty > 0 unlocks remainder (BUY: locked_cash -= (price+fee_per_unit)*remaining_qty, cash += (price+fee_per_unit)*remaining_qty; SELL: locked_asset -= remaining_qty, asset += remaining_qty) and sets status EXPIRED (never added to book). FOK — calls orderbook.get_available_liquidity to check if full fill is possible; if yes locks funds, creates Order, matches completely, settles all trades (same settlement as LIMIT), sets status FILLED; if no allocates order_id, creates Order with filled_qty=0, remaining_qty=quantity, status EXPIRED, does NOT lock funds or execute any trades. Returns {order: order.to_dict(), trades: [trade.to_dict(), ...]}."
+            },
+            "cancel_order": {
+              "parameters": {
+                "user_id": "str",
+                "order_id": "int"
+              },
+              "return_type": "dict",
+              "behaviour": "Validates in order: (1) user_id exists and order_id exists, (2) order.user_id == user_id (else PermissionError), (3) order status is OPEN or PARTIALLY_FILLED (EXPIRED, FILLED, CANCELED all raise ValueError). Removes order from book, sets status CANCELED, unlocks remaining funds (BUY: locked_cash -= (price + fee_per_unit) * remaining_qty, cash += (price + fee_per_unit) * remaining_qty; SELL: locked_asset -= remaining_qty, asset += remaining_qty). Returns {order: order.to_dict()}."
+            },
+            "get_account": {
+              "parameters": {
+                "user_id": "str"
+              },
+              "return_type": "dict",
+              "behaviour": "Validates user_id exists. Returns account.to_dict()."
+            },
+            "get_order": {
+              "parameters": {
+                "order_id": "int"
+              },
+              "return_type": "dict",
+              "behaviour": "Validates order_id exists. Returns order.to_dict()."
+            },
+            "get_orderbook": {
+              "parameters": [],
+              "return_type": "dict",
+              "behaviour": "Returns {bids: orderbook.get_bids_snapshot(), asks: orderbook.get_asks_snapshot()}."
+            },
+            "get_trades": {
+              "parameters": [],
+              "return_type": "list[dict]",
+              "behaviour": "Returns list of trade.to_dict() for all trades in ascending trade_id order."
+            },
+            "get_fee_summary": {
+              "parameters": [],
+              "return_type": "dict",
+              "behaviour": "Returns {fee_per_unit: self.fee_per_unit, total_fees: self.total_fees}."
+            }
+          },
+          "description": "Main exchange facade. Owns all state mutation: settles balances on accounts, updates order quantities and statuses, removes filled orders from book, assigns order_ids and trade_ids, collects trading fees. Handles LIMIT, IOC, and FOK order types with their respective locking, matching, and post-match logic. Buyer pays fee_per_unit per traded unit on top of trade price; seller pays nothing. Fees are tracked in total_fees and never influence matching or priority."
+        }
+      }
+    },
+    "mini_exchange/__init__.py": {
+      "owner": "engineer2",
+      "imports": [
+        "from mini_exchange.exchange import MiniExchange"
+      ],
+      "exports": {
+        "MiniExchange": {
+          "type": "re-export",
+          "description": "Re-exports MiniExchange from mini_exchange.exchange so that 'from mini_exchange import MiniExchange' works."
+        }
+      }
+    }
+  },
+  "data_mutation_ownership": {
+    "exchange.py": [
+      "Creates and mutates Account objects (cash, locked_cash, asset, locked_asset) during locking, settlement, and cancellation.",
+      "Creates Order objects and assigns order_id.",
+      "Mutates Order objects (filled_qty, remaining_qty, status) during matching settlement and cancellation.",
+      "Creates Trade objects and assigns trade_id.",
+      "Calls orderbook.add_order and orderbook.remove_order to manage book membership.",
+      "Calls orderbook.get_available_liquidity for FOK pre-check before any mutation.",
+      "Manages _next_order_id and _next_trade_id counters.",
+      "Manages fee_per_unit (set at construction) and total_fees (incremented during settlement).",
+      "For BUY locking: moves (price + fee_per_unit) * quantity from cash to locked_cash.",
+      "For BUY settlement: locked_cash -= (buyer_order.price + fee_per_unit) * exec_qty; cash += (buyer_order.price - trade_price) * exec_qty; asset += exec_qty; total_fees += fee_per_unit * exec_qty.",
+      "For SELL settlement: locked_asset -= exec_qty; cash += trade_price * exec_qty (unchanged, no fee).",
+      "For BUY unlock (cancel_order, IOC expiry): locked_cash -= (price + fee_per_unit) * remaining_qty; cash += (price + fee_per_unit) * remaining_qty.",
+      "For SELL unlock (cancel_order, IOC expiry): locked_asset -= remaining_qty; asset += remaining_qty.",
+      "For IOC: unlocks remaining locked balance after partial fill and sets status EXPIRED.",
+      "For FOK: if insufficient liquidity, allocates order_id and stores order with status EXPIRED but does NOT lock funds or mutate any account balances."
+    ],
+    "orderbook.py": [
+      "Manages internal bids/asks lists (insertion, removal, sorting).",
+      "Provides get_available_liquidity to compute total matchable quantity for FOK pre-check.",
+      "Does NOT mutate any Order fields.",
+      "Does NOT mutate any Account fields."
+    ],
+    "models.py": [
+      "Defines data classes only. No mutation logic beyond to_dict serialization.",
+      "Defines OrderType enum with LIMIT, IOC, FOK members.",
+      "Defines OrderStatus enum with OPEN, PARTIALLY_FILLED, FILLED, CANCELED, EXPIRED members."
+    ]
+  },
+  "error_mapping": [
+    {
+      "method": "__init__",
+      "order": 1,
+      "condition": "fee_per_unit is not strict int (isinstance(fee_per_unit, int) and not isinstance(fee_per_unit, bool)) or fee_per_unit < 0",
+      "exception": "ValueError"
+    },
+    {
+      "method": "create_account",
+      "order": 1,
+      "condition": "user_id is not a non-empty str",
+      "exception": "ValueError"
+    },
+    {
+      "method": "create_account",
+      "order": 2,
+      "condition": "user_id already exists (duplicate)",
+      "exception": "ValueError"
+    },
+    {
+      "method": "create_account",
+      "order": 3,
+      "condition": "cash is not strict int (isinstance(cash, int) and not isinstance(cash, bool)) or cash < 0",
+      "exception": "ValueError"
+    },
+    {
+      "method": "create_account",
+      "order": 4,
+      "condition": "asset is not strict int (isinstance(asset, int) and not isinstance(asset, bool)) or asset < 0",
+      "exception": "ValueError"
+    },
+    {
+      "method": "place_order",
+      "order": 1,
+      "condition": "user_id not found in accounts",
+      "exception": "ValueError"
+    },
+    {
+      "method": "place_order",
+      "order": 2,
+      "condition": "side not in {BUY, SELL} or order_type not in {LIMIT, IOC, FOK}",
+      "exception": "ValueError"
+    },
+    {
+      "method": "place_order",
+      "order": 3,
+      "condition": "price is not strict int or price <= 0",
+      "exception": "ValueError"
+    },
+    {
+      "method": "place_order",
+      "order": 4,
+      "condition": "quantity is not strict int or quantity <= 0",
+      "exception": "ValueError"
+    },
+    {
+      "method": "place_order",
+      "order": 5,
+      "condition": "insufficient free balance (BUY: cash < (price + fee_per_unit) * quantity; SELL: asset < quantity)",
+      "exception": "ValueError"
+    },
+    {
+      "method": "cancel_order",
+      "order": 1,
+      "condition": "user_id not found in accounts or order_id not found in orders",
+      "exception": "ValueError"
+    },
+    {
+      "method": "cancel_order",
+      "order": 2,
+      "condition": "order.user_id != user_id",
+      "exception": "PermissionError"
+    },
+    {
+      "method": "cancel_order",
+      "order": 3,
+      "condition": "order.status not in {OPEN, PARTIALLY_FILLED}",
+      "exception": "ValueError"
+    },
+    {
+      "method": "get_account",
+      "order": 1,
+      "condition": "user_id not found in accounts",
+      "exception": "ValueError"
+    },
+    {
+      "method": "get_order",
+      "order": 1,
+      "condition": "order_id not found in orders",
+      "exception": "ValueError"
+    }
+  ],
+  "change_log": [
+    "Version 1: Initial design contract created. Defined all modules, classes, fields, methods, data mutation ownership, error mapping, and return schemas per the Phase 1 specification.",
+    "Version 2: Added IOC and FOK order types. models.py: OrderType enum extended with IOC and FOK members; OrderStatus enum extended with EXPIRED member. orderbook.py: Added get_available_liquidity method for FOK pre-check. exchange.py: place_order now accepts IOC and FOK order types with distinct locking/matching/post-match logic (IOC unlocks remainder and sets EXPIRED; FOK checks liquidity before any mutation and either fills completely or stores EXPIRED order without locking funds). cancel_order now rejects EXPIRED orders (covered by existing status check). Error mapping updated: place_order order_type validation now accepts {LIMIT, IOC, FOK}.",
+    "Version 3: Added trading fee support. exchange.py: Constructor now accepts fee_per_unit (strict int >= 0, default 0) with validation. Added fee_per_unit and total_fees fields. Added get_fee_summary() public method returning {fee_per_unit, total_fees}. BUY locking now requires and locks (price + fee_per_unit) * quantity. BUY settlement now deducts (buyer_order.price + fee_per_unit) * exec_qty from locked_cash and adds fee_per_unit * exec_qty to total_fees. BUY unlocking (cancel_order, IOC expiry) now gives back (price + fee_per_unit) * remaining_qty. SELL locking, settlement, and unlocking are unchanged. Error mapping: added __init__ validation for fee_per_unit; updated place_order balance check to account for fee. models.py and orderbook.py: no changes."
+  ]
+}
