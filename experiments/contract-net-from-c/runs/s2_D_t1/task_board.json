@@ -1,0 +1,35 @@
+{
+  "interfaces": {
+    "models.py": {
+      "exports": [
+        "Side (enum: BUY, SELL) — unchanged",
+        "OrderType (enum: LIMIT, IOC, FOK) — ADD IOC, FOK",
+        "OrderStatus (enum: OPEN, PARTIALLY_FILLED, FILLED, CANCELED, EXPIRED) — ADD EXPIRED",
+        "Order class — unchanged fields/methods",
+        "Trade class — unchanged",
+        "Account class — unchanged"
+      ]
+    },
+    "exchange.py": {
+      "imports_from_models": ["Side", "OrderType", "OrderStatus", "Order", "Trade", "Account"],
+      "imports_from_orderbook": ["OrderBook"],
+      "changes": [
+        "place_order: accept order_type in ('LIMIT','IOC','FOK'); implement IOC post-match expiry with unlock; implement FOK pre-check liquidity then execute-or-expire",
+        "cancel_order: reject EXPIRED status (ValueError after ownership check)"
+      ]
+    },
+    "orderbook.py": {
+      "changes": "NONE — no new methods needed"
+    },
+    "__init__.py": {
+      "changes": "NONE"
+    }
+  },
+  "tasks": [
+    {
+      "id": "task-1",
+      "goal": "Add IOC and FOK order types and EXPIRED status to models.py, then implement IOC/FOK logic in exchange.py (place_order matching/settlement branching, cancel_order EXPIRED rejection). Ensure all conservation invariants hold and LIMIT behavior is unchanged.",
+      "files": ["mini_exchange/models.py", "mini_exchange/exchange.py"]
+    }
+  ]
+}

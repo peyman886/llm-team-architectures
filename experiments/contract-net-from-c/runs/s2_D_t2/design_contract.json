@@ -1,0 +1,333 @@
+{
+  "version": 1,
+  "modules": {
+    "mini_exchange/models.py": {
+      "owner": "engineer1",
+      "imports": [],
+      "exports": {
+        "Side": {
+          "type": "enum",
+          "values": ["BUY", "SELL"],
+          "description": "Enum with string values 'BUY' and 'SELL'. Used to tag order side."
+        },
+        "OrderType": {
+          "type": "enum",
+          "values": ["LIMIT"],
+          "description": "Enum with string value 'LIMIT'. Phase 1 only supports LIMIT orders."
+        },
+        "OrderStatus": {
+          "type": "enum",
+          "values": ["OPEN", "PARTIALLY_FILLED", "FILLED", "CANCELED"],
+          "description": "Enum with string values 'OPEN', 'PARTIALLY_FILLED', 'FILLED', 'CANCELED'."
+        },
+        "Order": {
+          "type": "class",
+          "fields": {
+            "order_id": "int",
+            "user_id": "str",
+            "side": "Side",
+            "order_type": "OrderType",
+            "price": "int",
+            "quantity": "int",
+            "filled_qty": "int",
+            "remaining_qty": "int",
+            "status": "OrderStatus"
+          },
+          "methods": {
+            "to_dict": {
+              "parameters": [],
+              "return_type": "dict",
+              "behaviour": "Returns a dict with keys order_id, user_id, side (as str value), order_type (as str value), price, quantity, filled_qty, remaining_qty, status (as str value)."
+            }
+          },
+          "description": "Data class holding all order state. Initialised with order_id, user_id, side, order_type, price, quantity. filled_qty starts at 0, remaining_qty starts at quantity, status starts at OPEN."
+        },
+        "Trade": {
+          "type": "class",
+          "fields": {
+            "trade_id": "int",
+            "buy_order_id": "int",
+            "sell_order_id": "int",
+            "buyer_id": "str",
+            "seller_id": "str",
+            "price": "int",
+            "quantity": "int"
+          },
+          "methods": {
+            "to_dict": {
+              "parameters": [],
+              "return_type": "dict",
+              "behaviour": "Returns a dict with keys trade_id, buy_order_id, sell_order_id, buyer_id, seller_id, price, quantity."
+            }
+          },
+          "description": "Data class representing a single executed trade between a buy order and a sell order."
+        },
+        "Account": {
+          "type": "class",
+          "fields": {
+            "user_id": "str",
+            "cash": "int",
+            "locked_cash": "int",
+            "asset": "int",
+            "locked_asset": "int"
+          },
+          "methods": {
+            "to_dict": {
+              "parameters": [],
+              "return_type": "dict",
+              "behaviour": "Returns a dict with keys user_id, cash, locked_cash, asset, locked_asset."
+            }
+          },
+          "description": "Data class holding account balances. locked_cash and locked_asset start at 0. Mutated by exchange.py during locking, settlement, and cancellation."
+        }
+      }
+    },
+    "mini_exchange/orderbook.py": {
+      "owner": "engineer1",
+      "imports": [
+        "from mini_exchange.models import Order, Side, OrderStatus"
+      ],
+      "exports": {
+        "OrderBook": {
+          "type": "class",
+          "fields": {
+            "bids": "list[Order]",
+            "asks": "list[Order]"
+          },
+          "methods": {
+            "add_order": {
+              "parameters": {
+                "order": "Order"
+              },
+              "return_type": "None",
+              "behaviour": "Inserts the order into bids (if side is BUY) or asks (if side is SELL), maintaining sort order: bids sorted by price DESC then order_id ASC; asks sorted by price ASC then order_id ASC."
+            },
+            "remove_order": {
+              "parameters": {
+                "order_id": "int"
+              },
+              "return_type": "None",
+              "behaviour": "Removes the order with the given order_id from whichever side (bids or asks) it resides in. Raises ValueError if not found."
+            },
+            "get_matching_orders": {
+              "parameters": {
+                "side": "Side",
+                "price": "int"
+              },
+              "return_type": "list[Order]",
+              "behaviour": "Returns a list of resting orders that are matchable against an incoming order. For incoming BUY: returns resting SELL orders where sell.price <= price, sorted by price ASC then order_id ASC. For incoming SELL: returns resting BUY orders where buy.price >= price, sorted by price DESC then order_id ASC."
+            },
+            "get_order": {
+              "parameters": {
+                "order_id": "int"
+              },
+              "return_type": "Order | None",
+              "behaviour": "Returns the Order with the given order_id if it exists in the book, otherwise None."
+            },
+            "get_orderbook_snapshot": {
+              "parameters": [],
+              "return_type": "dict",
+              "behaviour": "Returns {'bids': [{'order_id': int, 'user_id': str, 'price': int, 'remaining_qty': int}, ...], 'asks': [...]} with bids sorted price DESC, order_id ASC and asks sorted price ASC, order_id ASC."
+            }
+          },
+          "description": "Manages resting orders in price-time priority. Does NOT mutate account balances or order status. Only adds/removes orders and provides matching candidates. The exchange.py is responsible for updating order status and removing filled orders after settlement."
+        }
+      }
+    },
+    "mini_exchange/exchange.py": {
+      "owner": "engineer2",
+      "imports": [
+        "from mini_exchange.models import Side, OrderType, OrderStatus, Order, Trade, Account",
+        "from mini_exchange.orderbook import OrderBook"
+      ],
+      "exports": {
+        "MiniExchange": {
+          "type": "class",
+          "fields": {
+            "accounts": "dict[str, Account]",
+            "orders": "dict[int, Order]",
+            "trades": "list[Trade]",
+            "orderbook": "OrderBook",
+            "_next_order_id": "int",
+            "_next_trade_id": "int"
+          },
+          "methods": {
+            "create_account": {
+              "parameters": {
+                "user_id": "str",
+                "cash": "int",
+                "asset": "int"
+              },
+              "return_type": "dict",
+              "behaviour": "Validates user_id is non-empty str and not duplicate, cash and asset are strict int >= 0. Creates Account with given cash/asset and locked_cash=0, locked_asset=0. Returns account dict. Defaults: cash=0, asset=0."
+            },
+            "place_order": {
+              "parameters": {
+                "user_id": "str",
+                "side": "str",
+                "price": "int",
+                "quantity": "int",
+                "order_type": "str"
+              },
+              "return_type": "dict",
+              "behaviour": "Validates user exists, side is BUY/SELL, order_type is LIMIT, price and quantity are strict int > 0, sufficient free balance. Locks funds/assets. Creates Order with next order_id. Matches against resting orders using orderbook.get_matching_orders, settles each match (updating account balances, order filled_qty/remaining_qty/status, creating Trade records). Removes fully filled resting orders from book. If incoming order has remaining_qty > 0, adds to book. Returns {'order': order_dict, 'trades': [trade_dicts]}."
+            },
+            "cancel_order": {
+              "parameters": {
+                "user_id": "str",
+                "order_id": "int"
+              },
+              "return_type": "dict",
+              "behaviour": "Validates user_id and order_id exist. Checks order ownership (PermissionError if not owned). Checks order status is OPEN or PARTIALLY_FILLED (ValueError otherwise). Removes order from book, sets status to CANCELED, unlocks remaining funds (BUY: locked_cash -= price*remaining_qty, cash += price*remaining_qty; SELL: locked_asset -= remaining_qty, asset += remaining_qty). Returns {'order': order_dict}."
+            },
+            "get_account": {
+              "parameters": {
+                "user_id": "str"
+              },
+              "return_type": "dict",
+              "behaviour": "Validates user_id exists. Returns deep copy of account dict."
+            },
+            "get_order": {
+              "parameters": {
+                "order_id": "int"
+              },
+              "return_type": "dict",
+              "behaviour": "Validates order_id exists. Returns deep copy of order dict."
+            },
+            "get_orderbook": {
+              "parameters": [],
+              "return_type": "dict",
+              "behaviour": "Returns orderbook snapshot via orderbook.get_orderbook_snapshot()."
+            },
+            "get_trades": {
+              "parameters": [],
+              "return_type": "list[dict]",
+              "behaviour": "Returns list of deep-copied trade dicts in ascending trade_id order."
+            }
+          },
+          "description": "Main exchange facade. Owns all state: accounts, orders, trades, orderbook, and ID counters. Responsible for all validation, locking, settlement, and status updates. Uses OrderBook only for adding/removing resting orders and querying matching candidates."
+        }
+      }
+    },
+    "mini_exchange/__init__.py": {
+      "owner": "engineer2",
+      "imports": [
+        "from mini_exchange.exchange import MiniExchange"
+      ],
+      "exports": {
+        "MiniExchange": {
+          "type": "re-export",
+          "description": "Re-exports MiniExchange from mini_exchange.exchange so that 'from mini_exchange import MiniExchange' works."
+        }
+      }
+    }
+  },
+  "error_mapping": [
+    {
+      "method": "create_account",
+      "order": 1,
+      "condition": "user_id is not a str or is empty",
+      "exception": "ValueError"
+    },
+    {
+      "method": "create_account",
+      "order": 2,
+      "condition": "user_id already exists (duplicate)",
+      "exception": "ValueError"
+    },
+    {
+      "method": "create_account",
+      "order": 3,
+      "condition": "cash is not a strict int (bool or float) or cash < 0",
+      "exception": "ValueError"
+    },
+    {
+      "method": "create_account",
+      "order": 4,
+      "condition": "asset is not a strict int (bool or float) or asset < 0",
+      "exception": "ValueError"
+    },
+    {
+      "method": "place_order",
+      "order": 1,
+      "condition": "user_id not found in accounts",
+      "exception": "ValueError"
+    },
+    {
+      "method": "place_order",
+      "order": 2,
+      "condition": "side is not 'BUY' or 'SELL' (exact uppercase string)",
+      "exception": "ValueError"
+    },
+    {
+      "method": "place_order",
+      "order": 3,
+      "condition": "order_type is not 'LIMIT'",
+      "exception": "ValueError"
+    },
+    {
+      "method": "place_order",
+      "order": 4,
+      "condition": "price is not a strict int (bool or float) or price <= 0",
+      "exception": "ValueError"
+    },
+    {
+      "method": "place_order",
+      "order": 5,
+      "condition": "quantity is not a strict int (bool or float) or quantity <= 0",
+      "exception": "ValueError"
+    },
+    {
+      "method": "place_order",
+      "order": 6,
+      "condition": "insufficient free balance (BUY: cash < price*quantity; SELL: asset < quantity)",
+      "exception": "ValueError"
+    },
+    {
+      "method": "cancel_order",
+      "order": 1,
+      "condition": "user_id not found in accounts",
+      "exception": "ValueError"
+    },
+    {
+      "method": "cancel_order",
+      "order": 2,
+      "condition": "order_id not found in orders",
+      "exception": "ValueError"
+    },
+    {
+      "method": "cancel_order",
+      "order": 3,
+      "condition": "order.user_id != user_id (order not owned by user)",
+      "exception": "PermissionError"
+    },
+    {
+      "method": "cancel_order",
+      "order": 4,
+      "condition": "order.status is not 'OPEN' or 'PARTIALLY_FILLED'",
+      "exception": "ValueError"
+    },
+    {
+      "method": "get_account",
+      "order": 1,
+      "condition": "user_id not found in accounts",
+      "exception": "ValueError"
+    },
+    {
+      "method": "get_order",
+      "order": 1,
+      "condition": "order_id not found in orders",
+      "exception": "ValueError"
+    }
+  ],
+  "change_log": [
+    "Version 1: Initial design contract created.",
+    "Version 1: Defined models.py exports (Side, OrderType, OrderStatus, Order, Trade, Account) owned by engineer1.",
+    "Version 1: Defined orderbook.py exports (OrderBook) owned by engineer1.",
+    "Version 1: Defined exchange.py exports (MiniExchange) owned by engineer2.",
+    "Version 1: Defined __init__.py re-export of MiniExchange owned by engineer2.",
+    "Version 1: Specified data ownership — exchange.py mutates Account balances (locking, settlement, cancellation), updates Order filled_qty/remaining_qty/status, creates Trade records, and manages orderbook add/remove. orderbook.py only manages the sorted lists of resting orders and provides matching queries without mutating account or order state.",
+    "Version 1: Specified error mapping with validation precedence for all public methods.",
+    "Version 1: Specified return schemas as deep copies, JSON-serializable dicts."
+  ]
+}

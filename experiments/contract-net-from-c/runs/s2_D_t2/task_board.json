@@ -1,0 +1,40 @@
+{
+  "interfaces": {
+    "models.py": {
+      "OrderType": "Enum with values: LIMIT, IOC, FOK",
+      "OrderStatus": "Enum with values: OPEN, PARTIALLY_FILLED, FILLED, CANCELED, EXPIRED",
+      "Order": "class with fields: order_id(int), user_id(str), side(Side), order_type(OrderType), price(int), quantity(int), filled_qty(int), remaining_qty(int), status(OrderStatus); method to_dict()->dict",
+      "Trade": "class with fields: trade_id(int), buy_order_id(int), sell_order_id(int), buyer_id(str), seller_id(str), price(int), quantity(int); method to_dict()->dict",
+      "Account": "class with fields: user_id(str), cash(int), locked_cash(int), asset(int), locked_asset(int); method to_dict()->dict",
+      "Side": "Enum with values: BUY, SELL"
+    },
+    "orderbook.py": {
+      "OrderBook.add_order": "(order: Order) -> None; inserts into bids (price DESC, order_id ASC) or asks (price ASC, order_id ASC)",
+      "OrderBook.remove_order": "(order_id: int) -> None; removes from bids or asks",
+      "OrderBook.get_matching_orders": "(side: Side, price: int) -> list[Order]; for BUY returns asks where price<=incoming sorted by (price ASC, order_id ASC); for SELL returns bids where price>=incoming sorted by (price DESC, order_id ASC)",
+      "OrderBook.get_orderbook_snapshot": "() -> dict with keys 'bids' and 'asks'",
+      "OrderBook.get_order": "(order_id: int) -> Order | None"
+    },
+    "exchange.py": {
+      "MiniExchange.place_order": "(user_id: str, side: str, price: int, quantity: int, order_type: str = 'LIMIT') -> dict; now accepts order_type in {'LIMIT','IOC','FOK'}. IOC: match then if remaining>0 unlock remainder and set EXPIRED. FOK: check available liquidity first; if sufficient lock+match+fill; if insufficient allocate order_id, store EXPIRED order with filled_qty=0 remaining_qty=quantity, no trades, no lock.",
+      "MiniExchange.cancel_order": "(user_id: str, order_id: int) -> dict; must reject EXPIRED status with ValueError (after ownership check)",
+      "MiniExchange.create_account": "(user_id: str, cash: int = 0, asset: int = 0) -> dict",
+      "MiniExchange.get_account": "(user_id: str) -> dict",
+      "MiniExchange.get_order": "(order_id: int) -> dict",
+      "MiniExchange.get_orderbook": "() -> dict",
+      "MiniExchange.get_trades": "() -> list[dict]"
+    }
+  },
+  "tasks": [
+    {
+      "id": "task-1",
+      "goal": "Add IOC and FOK to OrderType enum and EXPIRED to OrderStatus enum in models.py. No other changes to models.py.",
+      "files": ["mini_exchange/models.py"]
+    },
+    {
+      "id": "task-2",
+      "goal": "Update exchange.py to support IOC and FOK order types in place_order (accept them in validation, implement IOC match-then-unlock-remainder-as-EXPIRED logic, implement FOK check-available-liquidity-first logic with no-lock-on-insufficient path), and update cancel_order to reject EXPIRED orders with ValueError. Keep all existing LIMIT behavior and validation order intact.",
+      "files": ["mini_exchange/exchange.py"]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"bids": [{"task": "task-1", "confidence": 0.95, "plan": "Add IOC/FOK to OrderType and EXPIRED to OrderStatus in models.py, then implement IOC post-match unlock and FOK pre-check liquidity logic in exchange.py, ensuring all conservation invariants hold."}]}

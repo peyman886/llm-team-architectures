@@ -1,0 +1,88 @@
+{
+  "hidden_tests_used": false,
+  "summary": {
+    "s2_D": {
+      "num_trials": 2,
+      "reliable_at_2": 1,
+      "mean_tpr_official": 1.0,
+      "mean_total_tokens": 42955.5,
+      "mean_llm_calls": 5.5,
+      "mean_cpr": 1.0,
+      "mean_regression_rate": 0.0
+    }
+  },
+  "per_run": {
+    "s2_D_t1": {
+      "run_id": "s2_D_t1",
+      "scenario": 2,
+      "architecture": "D",
+      "trial": 1,
+      "build_valid": 1,
+      "api_compliance": 1.0,
+      "tpr_public": 1.0,
+      "tpr_official": 1.0,
+      "trace_valid": true,
+      "budget_ok": "N/A",
+      "llm_calls": 5,
+      "prompt_tokens": 35904,
+      "completion_tokens": 4894,
+      "total_tokens": 40798,
+      "messages": 8,
+      "file_overwrites": 0,
+      "ownership_rejected": 0,
+      "public_test_invocations": 1,
+      "test_integration_errors": 0,
+      "integration_errors": 0,
+      "handoff_validity": "N/A",
+      "duration_seconds": 307.43,
+      "tpr_change_public": 1.0,
+      "tpr_change_official": 1.0,
+      "tpr_combined_official": 1.0,
+      "cpr": 1.0,
+      "cpr_details": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1,
+        "C4": 1
+      },
+      "regression_rate": 0.0,
+      "run_success": 1
+    },
+    "s2_D_t2": {
+      "run_id": "s2_D_t2",
+      "scenario": 2,
+      "architecture": "D",
+      "trial": 2,
+      "build_valid": 1,
+      "api_compliance": 1.0,
+      "tpr_public": 1.0,
+      "tpr_official": 1.0,
+      "trace_valid": true,
+      "budget_ok": "N/A",
+      "llm_calls": 6,
+      "prompt_tokens": 40406,
+      "completion_tokens": 4707,
+      "total_tokens": 45113,
+      "messages": 13,
+      "file_overwrites": 0,
+      "ownership_rejected": 0,
+      "public_test_invocations": 1,
+      "test_integration_errors": 0,
+      "integration_errors": 0,
+      "handoff_validity": "N/A",
+      "duration_seconds": 290.8,
+      "tpr_change_public": 1.0,
+      "tpr_change_official": 1.0,
+      "tpr_combined_official": 1.0,
+      "cpr": 1.0,
+      "cpr_details": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1,
+        "C4": 1
+      },
+      "regression_rate": 0.0,
+      "run_success": 1
+    }
+  }
+}
