@@ -48,6 +48,11 @@ def mean(values: list[float]) -> float:
 # --- cells --------------------------------------------------------------------------------------------
 
 
+def pass_rate(run: Run) -> float:
+    """Rate over all tests of the scenario: after a change, the base and the change tests together."""
+    return run.get("tpr_combined_official", run["tpr_official"])
+
+
 def percent(value: float | None) -> str:
     return "–" if value is None else f"{100 * value:.1f}".removesuffix(".0") + "%"
 
@@ -88,19 +93,19 @@ def summary_table(folder: str) -> str:
     rows = []
     for (scenario, _), group in sorted(groups.items()):
 
-        def average(field: str, source: list[Run] = group) -> float | None:
-            values = [run[field] for run in source if isinstance(run.get(field), int | float)]
+        def average(field: str, group: list[Run] = group) -> float | None:
+            values = [run[field] for run in group if isinstance(run.get(field), int | float)]
             return mean(values) if values else None
 
-        hidden = average("tpr_official", [strict[run["run_id"]] for run in group if run["run_id"] in strict])
+        hidden = [pass_rate(strict[run["run_id"]]) for run in group if run["run_id"] in strict]
         rows.append(
             [
                 f"{architecture(group[0])} · s{scenario}",
                 percent(average("build_valid")),
                 percent(average("api_compliance")),
                 flag(min(run["run_success"] for run in group)),
-                percent(average("tpr_official")),
-                percent(hidden),
+                percent(mean([pass_rate(run) for run in group])),
+                percent(mean(hidden) if hidden else None),
                 percent(average("cpr")),
                 percent(average("regression_rate")),
                 f"{average('llm_calls'):g}",
@@ -193,7 +198,7 @@ def scatter(folder: str) -> str:
     if not public:
         return ""
     width, height, left, right, top, bottom = 560, 236, 44, 14, 14, 38
-    rates = [run["tpr_official"] for run in [*public.values(), *hidden.values()]]
+    rates = [pass_rate(run) for run in [*public.values(), *hidden.values()]]
     y_min, steps = quality_range(rates)
     most = max(run["total_tokens"] for run in public.values())
     tick = next(size for size in (10_000, 20_000, 25_000, 50_000) if most / size <= 6)
@@ -214,8 +219,8 @@ def scatter(folder: str) -> str:
         parts.append(svg_text(x(tokens), height - 22, f"{tokens // 1000}K"))
     parts.append(svg_text((left + width) / 2, height - 5, "کل توکن اجرا"))
     for name, run in sorted(public.items()):
-        strict = hidden.get(name, run)["tpr_official"]
-        parts.append(mark(run, x(run["total_tokens"]), y(run["tpr_official"]), y(strict)))
+        strict = pass_rate(hidden.get(name, run))
+        parts.append(mark(run, x(run["total_tokens"]), y(pass_rate(run)), y(strict)))
     return f'<svg viewBox="0 0 {width} {height}" direction="ltr" role="img">{"".join(parts)}</svg>'
 
 
