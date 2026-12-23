@@ -130,6 +130,21 @@ bdi,
   unicode-bidi: isolate;
 }
 
+/* Code is shown character by character: a ligature would turn -> into an arrow and hide a dot of ../ */
+code,
+pre,
+.font-mono {
+  font-variant-ligatures: none;
+}
+
+/* Scroll areas inside panels stay quiet. */
+.overflow-y-auto,
+.overflow-auto,
+.overflow-x-auto {
+  scrollbar-width: thin;
+  scrollbar-color: var(--control) transparent;
+}
+
 .num {
   direction: ltr;
   unicode-bidi: isolate;
