@@ -100,7 +100,7 @@ call 13-14  two posts of ~35,000 characters, no action        -> run_end: input 
 call 2  engineer1  writes models.py only, orderbook.py stays old
 call 3  engineer2  calls orderbook.get_available_liquidity(...)  -> QA: 3 failed, AttributeError
 call 5  engineer1  adds it, but compares with OrderStatus.IOC    -> QA: 7 failed, AttributeError
-call 7  engineer1  fixes that, leaves "return data_check := None" -> QA: 21 errors, SyntaxError
+call 7  engineer1  fixes that, leaves one invalid line -> QA: 21 errors, SyntaxError
 call 9  engineer1  removes the line                              -> QA: 21 passed</pre>
 <p><b>ریشه:</b> سه لغزش مدل در مهندس ۱. <b>سهم معماری:</b> <code>handoff_ack</code> فقط رسیدن فایل را تأیید می‌کند، نه جور بودنش با قرارداد. HandoffValidity برابر ۱ است و کار تحویل‌شده ناقص. پس هر لغزش یک دور کامل QA خرج برداشت. <b>اصلاح:</b> موقع تحویل، بررسی خودکار نحو و وجود اسم‌های قرارداد؛ این کار دو خطا از سه خطا را بدون توکن می‌گرفت.</p>
 </div>

@@ -48,7 +48,7 @@ export function Markdown({ content }: { content: string }) {
         ),
         // A cell that starts with a figure is laid out left-to-right, or its parts would swap places.
         td: ({ children }) =>
-          typeof children === "string" && /^[\s\d+\-−–.[(]+/.test(children) ? <td className="n">{children}</td> : <td>{children}</td>,
+          typeof children === "string" && /^[\s\d+\-−–.[(]/.test(children) && !/[آ-ی]/.test(children) ? <td className="n">{children}</td> : <td>{children}</td>,
       }}
     >
       {content}
