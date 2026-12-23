@@ -21,7 +21,7 @@ const ALWAYS: Metric[] = [
 ];
 
 const AFTER_CHANGE: Metric[] = [
-  { key: "cpr", label: "قبولی تست‌های تغییر (CPR)", format: percent },
+  { key: "cpr", label: "نقطه‌های تغییرِ درست (CPR)", format: percent },
   { key: "regression_rate", label: "نرخ پسرفت (RegressionRate)", format: percent },
 ];
 

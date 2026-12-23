@@ -13,8 +13,8 @@ export const ARCHITECTURE_NAME: Record<string, string> = {
   B: "تیم با گفت‌وگوی آزاد",
   C: "خط تولید SOP",
   D: "Contract Net",
-  "C-TRUST": "C با اعتماد به گزارش",
-  "C-GUARD": "C با راستی‌آزمایی",
+  "C-TRUST": "خوش‌باور",
+  "C-GUARD": "با راستی‌آزمایی",
 };
 
 export function hue(architecture: string): string {
