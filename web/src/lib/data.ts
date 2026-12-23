@@ -45,6 +45,7 @@ export function loadRuns(experimentId: string): Run[] {
     return {
       ...run,
       experiment: experimentId,
+      tpr: run.tpr_combined_official ?? run.tpr_official,
       tpr_hidden: strict ? (strict.tpr_combined_official ?? strict.tpr_official) : null,
       steps: toSteps(readTrace(experimentId, run.run_id)),
     };

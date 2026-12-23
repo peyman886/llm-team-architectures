@@ -33,7 +33,7 @@ export function RunTable({ runs }: { runs: Run[] }) {
               </td>
               <td className="n">{run.llm_calls}</td>
               <td className="n">{integer(run.total_tokens)}</td>
-              <td className="n">{percent(run.tpr_combined_official ?? run.tpr_official)}</td>
+              <td className="n">{percent(run.tpr)}</td>
               <td className="n">{run.tpr_hidden === null ? "–" : percent(run.tpr_hidden)}</td>
             </tr>
           ))}

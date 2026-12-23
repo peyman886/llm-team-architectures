@@ -27,7 +27,7 @@ export default async function RunPage({ params }: Props) {
   const tokens = run.steps.reduce((sum, s) => sum + (s.kind === "call" ? s.tokens : 0), 0);
   const files = loadWorkspace(experiment, runId).map((f) => ({ path: f.path, code: <Highlighted code={f.content.trimEnd()} lang={languageOf(f.path)} start={1} /> }));
   const facts: [string, string][] = [
-    ["تست عمومی", percent(run.tpr_combined_official ?? run.tpr_official)],
+    ["تست عمومی", percent(run.tpr)],
     ["تست پنهان ما", run.tpr_hidden === null ? "–" : percent(run.tpr_hidden)],
     ...(run.cpr !== undefined ? ([["CPR", percent(run.cpr)], ["RegressionRate", String(run.regression_rate)]] as [string, string][]) : []),
     ["فراخوانی مدل", String(run.llm_calls)],

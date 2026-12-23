@@ -7,7 +7,7 @@ type Metric = { key: keyof Run; label: string; format: (n: number) => string };
 const seconds = (n: number) => `${Math.round(n)} s`;
 
 const ALWAYS: Metric[] = [
-  { key: "tpr_official", label: "قبولی تست عمومی", format: percent },
+  { key: "tpr", label: "قبولی تست عمومی", format: percent },
   { key: "tpr_hidden", label: "قبولی با تست‌های پنهان ما", format: percent },
   { key: "api_compliance", label: "انطباق API", format: percent },
   { key: "run_success", label: "اجرای موفق", format: percent },

@@ -10,7 +10,7 @@ import type { Run } from "@/lib/types";
 export default function OverviewPage() {
   const runs = loadRuns("main");
   const build = runs.filter((r) => r.scenario === 1);
-  const quality = (r: Run) => r.tpr_hidden ?? r.tpr_official;
+  const quality = (r: Run) => r.tpr_hidden ?? r.tpr;
   return (
     <>
       <PageTitle title="یک عامل بهتر کد می‌زند یا یک تیم؟">
@@ -32,7 +32,7 @@ export default function OverviewPage() {
             <Bars bars={barsByArchitecture(build, (r) => r.integration_errors)} />
           </Section>
         </div>
-        <Section title="ده اجرای رسمی" className="lg:col-span-2" note="روی نام هر اجرا بزنید تا گفت‌وگوی عامل‌ها را گام به گام ببینید.">
+        <Section title="ده اجرای رسمی" className="lg:col-span-2" note="روی نام هر اجرا بزنید تا گفت‌وگوی عامل‌ها را گام به گام ببینید. 0% در تست پنهان یعنی کد در یکی از تست‌ها وارد حلقهٔ بی‌نهایت شد و ارزیاب کل فایل را صفر حساب کرد.">
           <RunTable runs={runs} />
           <p className="mt-4 text-[14px]">
             <Link href="/compare/" className="text-link underline underline-offset-4">

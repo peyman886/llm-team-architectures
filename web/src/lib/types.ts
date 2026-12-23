@@ -30,6 +30,8 @@ export type RunMetrics = {
 
 export type Run = RunMetrics & {
   experiment: string;
+  /** Public test pass rate; in scenario 2 over the old and the new tests together. */
+  tpr: number;
   /** Test pass rate including our own extra tests, which the agents never saw. */
   tpr_hidden: number | null;
   steps: Step[];
