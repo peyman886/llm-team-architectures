@@ -25,7 +25,7 @@ export default function OverviewPage() {
           />
         </Section>
         <div className="flex flex-col gap-5">
-          <Section title="توکن برای ساخت از صفر" note="میانگین دو تکرار؛ خط‌های تیره هر تکرار را جدا نشان می‌دهند.">
+          <Section title="توکن برای ساخت از صفر" note="میانگین دو تکرار؛ خط‌های باریک هر تکرار را جدا نشان می‌دهند.">
             <Bars bars={barsByArchitecture(build, (r) => r.total_tokens)} />
           </Section>
           <Section title="خطای یکپارچگی در ساخت" note="تداخل فایل، نوشتن غیرمجاز و خطاهایی مثل ImportError.">
