@@ -23,6 +23,7 @@ export default async function RunPage({ params }: Props) {
   const { experiment, run: runId } = await params;
   const run = loadRuns(experiment).find((r) => r.run_id === runId);
   if (!run) notFound();
+  const source = experiments().find((e) => e.id === experiment);
   const tokens = run.steps.reduce((sum, s) => sum + (s.kind === "call" ? s.tokens : 0), 0);
   const files = loadWorkspace(experiment, runId).map((f) => ({ path: f.path, code: <Highlighted code={f.content.trimEnd()} lang={languageOf(f.path)} start={1} /> }));
   const facts: [string, string][] = [
@@ -41,6 +42,8 @@ export default async function RunPage({ params }: Props) {
         <Link href="/runs/" className="hover:text-ink">
           اجراها
         </Link>
+        {" / "}
+        {source?.title}، {source?.note}
       </p>
       <PageTitle title={`${run.run_id.replaceAll("_", " · ")}`}>
         سناریوی {run.scenario === 1 ? "۱ (ساخت از صفر)" : "۲ (تغییر نیازمندی)"}، معماری {ARCHITECTURE_NAME[run.architecture]}، تکرار {run.trial.toLocaleString("fa-IR")}

@@ -39,7 +39,7 @@ testpaths = ["tests_local"]
 line-length = 110
 target-version = "py312"
 src = ["src", "tests_local"]
-extend-exclude = ["starter_kit", "runs", ".local", "web", "scratch"]
+extend-exclude = ["starter_kit", "runs", ".local", "web", "scratch", "docs"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
