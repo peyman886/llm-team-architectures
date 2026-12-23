@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { MetricTable, type Column } from "@/components/ui/MetricTable";
+import { MetricTable, columns, type Column } from "@/components/ui/MetricTable";
 import { PageTitle, Section } from "@/components/ui/Page";
 import { FINDINGS } from "@/content/findings";
 import { loadRuns } from "@/lib/data";
-import type { Run } from "@/lib/types";
 
 export const metadata: Metadata = { title: "مقایسه‌ها" };
 
@@ -62,9 +61,4 @@ function Anchor({ id, children }: { id: string; children: ReactNode }) {
       {children}
     </div>
   );
-}
-
-function columns(runs: Run[], scenario: 1 | 2): Column[] {
-  const chosen = runs.filter((r) => r.scenario === scenario);
-  return [...new Set(chosen.map((r) => r.architecture))].sort().map((id) => ({ id, runs: chosen.filter((r) => r.architecture === id) }));
 }

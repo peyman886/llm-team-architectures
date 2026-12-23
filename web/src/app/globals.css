@@ -168,7 +168,7 @@ bdi,
 }
 
 .table .n {
-  text-align: left;
+  text-align: right; /* the reading edge of a right-to-left table */
   direction: ltr;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

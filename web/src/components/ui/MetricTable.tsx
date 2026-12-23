@@ -1,4 +1,4 @@
-import { integer, mean, percent } from "@/lib/theme";
+import { count, integer, mean, percent } from "@/lib/theme";
 import type { Run } from "@/lib/types";
 import { ArchitectureName } from "./Page";
 
@@ -12,10 +12,10 @@ const ALWAYS: Metric[] = [
   { key: "api_compliance", label: "انطباق API", format: percent },
   { key: "run_success", label: "اجرای موفق", format: percent },
   { key: "total_tokens", label: "کل توکن", format: integer },
-  { key: "llm_calls", label: "فراخوانی مدل", format: integer },
-  { key: "messages", label: "پیام بین عامل‌ها", format: integer },
-  { key: "file_overwrites", label: "بازنویسی فایل دیگران", format: integer },
-  { key: "integration_errors", label: "خطای یکپارچگی", format: integer },
+  { key: "llm_calls", label: "فراخوانی مدل", format: count },
+  { key: "messages", label: "پیام بین عامل‌ها", format: count },
+  { key: "file_overwrites", label: "بازنویسی فایل دیگران", format: count },
+  { key: "integration_errors", label: "خطای یکپارچگی", format: count },
   { key: "handoff_validity", label: "اعتبار تحویل", format: percent },
   { key: "duration_seconds", label: "زمان", format: seconds },
 ];
@@ -26,6 +26,12 @@ const AFTER_CHANGE: Metric[] = [
 ];
 
 export type Column = { id: string; title?: string; runs: Run[] };
+
+/** One column per architecture for the runs of a scenario. */
+export function columns(runs: Run[], scenario: number): Column[] {
+  const chosen = runs.filter((r) => r.scenario === scenario);
+  return [...new Set(chosen.map((r) => r.architecture))].sort().map((id) => ({ id, runs: chosen.filter((r) => r.architecture === id) }));
+}
 
 /** Metrics as rows, teams as columns. The mean is in bold; the single trials stand next to it. */
 export function MetricTable({ columns, change = false }: { columns: Column[]; change?: boolean }) {

@@ -2,12 +2,15 @@ import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Highlighted, SourceBlock } from "./Code";
+import { MetricTable, columns } from "@/components/ui/MetricTable";
+import { loadRuns } from "@/lib/data";
 import { Diagram } from "./Diagram";
 
 /**
- * Renders a documentation page. Two code-fence extensions keep the text tied to the code:
+ * Renders a documentation page. Three code-fence extensions keep the text tied to the code and the results:
  *   ```source src/teamlab/core/agent.py#Agent.step   the real method, read from the repository
  *   ```diagram layers                                public/diagrams/layers.svg
+ *   ```metrics main 2                                the metric table of an experiment and scenario
  */
 export function Markdown({ content }: { content: string }) {
   return (
@@ -21,6 +24,7 @@ export function Markdown({ content }: { content: string }) {
           const meta = (node?.data as { meta?: string } | undefined)?.meta ?? "";
           if (lang === "source") return <SourceBlock spec={meta.trim()} />;
           if (lang === "diagram") return <Diagram name={meta.trim()} />;
+          if (lang === "metrics") return <Metrics spec={meta.trim()} />;
           if (!lang && !text.includes("\n")) return <code>{children}</code>;
           return (
             <div className="sheet my-6 overflow-hidden">
@@ -49,6 +53,15 @@ export function Markdown({ content }: { content: string }) {
     >
       {content}
     </ReactMarkdown>
+  );
+}
+
+function Metrics({ spec }: { spec: string }) {
+  const [experiment, scenario] = spec.split(" ");
+  return (
+    <div className="sheet my-6">
+      <MetricTable columns={columns(loadRuns(experiment), Number(scenario))} change={scenario === "2"} />
+    </div>
   );
 }
 
