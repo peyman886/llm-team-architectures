@@ -55,6 +55,7 @@ class Experiment:
     seeds: dict[int, int]
     limits: dict[int, Limits]  # by scenario
     run_order: tuple[RunSpec, ...]
+    source_team: str = ""  # for example "s1_C": every change run continues from the result of this team
 
     @property
     def runs_dir(self) -> Path:
@@ -65,7 +66,9 @@ class Experiment:
         return self.output_dir / "logs"
 
     def source_workspace(self, spec: RunSpec) -> Path:
-        """The base workspace that a change run continues from (same architecture, same trial)."""
+        """The base workspace that a change run continues from (same trial, normally the same team)."""
+        if self.source_team:
+            return self.source_dir / f"{self.source_team}_t{spec.trial}"
         prefix = "s1" if self.source_dir == self.runs_dir else "s2"
         return self.source_dir / f"{prefix}_{spec.architecture}_t{spec.trial}"
 
@@ -85,4 +88,5 @@ class Experiment:
             seeds={int(trial): seed for trial, seed in data["seeds"].items()},
             limits={int(scenario): Limits(**caps) for scenario, caps in data["limits"].items()},
             run_order=tuple(RunSpec.parse(run_id) for run_id in data["run_order"]),
+            source_team=data.get("source_team", ""),
         )

@@ -22,13 +22,13 @@ EXTRA_TESTS = PROJECT_ROOT / "tests_extra"
 
 def evaluate_experiment(experiment: Experiment) -> list[Path]:
     """Compute all metrics of an experiment and return the files that were written."""
-    if experiment.source_dir != experiment.runs_dir:
-        report = _evaluate_against_source(experiment)
-        return [_write(experiment.output_dir / "metrics_summary.json", report)]
-    written = [_write(experiment.output_dir / "metrics_summary.json", _evaluate(experiment, hidden=None))]
+    own_start = experiment.source_dir == experiment.runs_dir
+    evaluate = _evaluate if own_start else _evaluate_against_source
+    written = [_write(experiment.output_dir / "metrics_summary.json", evaluate(experiment, None))]
     if experiment.tests_dir == PUBLIC_TESTS:
-        hidden = _evaluate(experiment, hidden=EXTRA_TESTS)
-        written.append(_write(experiment.output_dir / "metrics_hidden.json", hidden))
+        written.append(
+            _write(experiment.output_dir / "metrics_hidden.json", evaluate(experiment, EXTRA_TESTS))
+        )
     return written
 
 
@@ -36,7 +36,7 @@ def _evaluate(experiment: Experiment, hidden: Path | None) -> dict[str, Any]:
     return dict(evaluate_all(experiment.runs_dir, experiment.logs_dir, experiment.tests_dir, hidden))
 
 
-def _evaluate_against_source(experiment: Experiment) -> dict[str, Any]:
+def _evaluate_against_source(experiment: Experiment, hidden: Path | None) -> dict[str, Any]:
     """Evaluate change runs whose starting point lives in another experiment.
 
     The course evaluator pairs ``s2_X_t1`` with ``s1_X_t1`` to measure regressions. We give it a temporary
@@ -50,7 +50,7 @@ def _evaluate_against_source(experiment: Experiment) -> dict[str, Any]:
                 shutil.copytree(finished, runs / spec.run_id)
                 before = runs / f"s1_{spec.architecture}_t{spec.trial}"
                 shutil.copytree(experiment.source_workspace(spec), before)
-        report = dict(evaluate_all(runs, experiment.logs_dir, experiment.tests_dir, None))
+        report = dict(evaluate_all(runs, experiment.logs_dir, experiment.tests_dir, hidden))
     for section in ("summary", "per_run"):
         report[section] = {key: value for key, value in report[section].items() if key.startswith("s2_")}
     return report

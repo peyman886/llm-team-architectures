@@ -1,0 +1,11 @@
+# Bonus 1, fair start: D makes the change on the finished workspaces of C, the same files that C itself
+# started from in the official runs. In contract-net.yaml D continues from its own, unfinished code.
+title: Bonus 1, Contract Net from the code of C
+profile: qwen4-local
+output_dir: experiments/contract-net-from-c
+source_dir: runs
+source_team: s1_C
+seeds: {1: 1405, 2: 1406}
+limits:
+  2: {max_calls: 20, max_total_tokens: 150000}
+run_order: [s2_D_t1, s2_D_t2]

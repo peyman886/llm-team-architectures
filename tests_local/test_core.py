@@ -72,3 +72,11 @@ def test_experiment_files_are_complete(path):
     assert {spec.trial for spec in experiment.run_order} <= set(experiment.seeds)
     assert {spec.scenario for spec in experiment.run_order} <= set(experiment.limits)
     assert experiment.change_spec.is_file() and experiment.tests_dir.is_dir()
+
+
+def test_change_runs_can_start_from_another_team():
+    own = Experiment.load("contract-net")
+    fair = Experiment.load("contract-net-from-c")
+    run = RunSpec.parse("s2_D_t2")
+    assert own.source_workspace(run) == own.runs_dir / "s1_D_t2"
+    assert fair.source_workspace(run) == Experiment.load("main").runs_dir / "s1_C_t2"
