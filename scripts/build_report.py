@@ -52,7 +52,7 @@ def percent(value: float | None) -> str:
 
 
 def number(value: float) -> str:
-    return f"{value:,.0f}"
+    return f"{int(value + 0.5):,}"  # halves go up, as on the website
 
 
 def flag(value: float) -> str:
@@ -76,8 +76,43 @@ def table(head: list[str], rows: list[list[str]], classes: str = "") -> str:
 # --- tables -------------------------------------------------------------------------------------------
 
 
+def summary_table(folder: str) -> str:
+    """Means of the two trials per architecture and scenario, with the build and reliability checks."""
+    strict = runs(folder, "metrics_hidden.json")
+    groups: dict[tuple[int, str], list[Run]] = {}
+    for run in runs(folder).values():
+        groups.setdefault((run["scenario"], run["architecture"]), []).append(run)
+    head = ["میانگین دو تکرار", "BuildValid", "APICompliance", "Reliable@2", "تست عمومی", "با تست پنهان"]
+    head += ["CPR", "Regression", "فراخوانی", "توکن ورودی", "توکن خروجی", "کل توکن"]
+    rows = []
+    for (scenario, _), group in sorted(groups.items()):
+
+        def average(field: str, source: list[Run] = group) -> float | None:
+            values = [run[field] for run in source if isinstance(run.get(field), int | float)]
+            return mean(values) if values else None
+
+        hidden = average("tpr_official", [strict[run["run_id"]] for run in group if run["run_id"] in strict])
+        rows.append(
+            [
+                f"{architecture(group[0])} · s{scenario}",
+                percent(average("build_valid")),
+                percent(average("api_compliance")),
+                flag(min(run["run_success"] for run in group)),
+                percent(average("tpr_official")),
+                percent(hidden),
+                percent(average("cpr")),
+                percent(average("regression_rate")),
+                f"{average('llm_calls'):g}",
+                number(average("prompt_tokens") or 0),
+                number(average("completion_tokens") or 0),
+                number(average("total_tokens") or 0),
+            ]
+        )
+    return table(head, rows, "runs")
+
+
 def base_table(folder: str) -> str:
-    """Scenario 1: every run, then the mean of the two trials of each architecture."""
+    """Scenario 1: one row per run."""
     public, hidden = runs(folder), runs(folder, "metrics_hidden.json")
     head = ["اجرا", "تست عمومی", "با تست پنهان", "Success", "فراخوانی", "توکن ورودی", "توکن خروجی"]
     head += ["کل توکن", "پیام", "خطای یکپارچگی", "Handoff", "زمان (s)"]
@@ -219,6 +254,7 @@ def token_bars(folder: str, scenario: int) -> str:
 # --- building -----------------------------------------------------------------------------------------
 
 BLOCKS: dict[str, Callable[..., str]] = {
+    "summary_table": summary_table,
     "base_table": base_table,
     "change_table": change_table,
     "scatter": scatter,

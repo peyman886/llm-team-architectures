@@ -46,6 +46,7 @@ svg text { font-family: Vazirmatn; font-size: 11px; fill: #5a6270; }
 .case h3 { margin-top: 0; }
 .case p:last-child { margin: 0; }
 pre { direction: ltr; text-align: left; margin: 5px 0; background: #1f262e; color: #e6eaee; border-radius: 5px; padding: 7px 10px; font: 8.4px/1.65 Consolas, "Cascadia Code", monospace; white-space: pre-wrap; }
+.refs { direction: ltr; text-align: left; columns: 3; font-size: 9px; padding-inline-start: 12px; }
 .page { break-before: page; }
 @media print { html { background: none; } main { margin: 0; padding: 0; max-width: none; } }
 @media (max-width: 640px) { main { margin: 0; padding: 20px 16px; } .two, .even { grid-template-columns: 1fr; } main { overflow-x: auto; } }
@@ -67,9 +68,11 @@ pre { direction: ltr; text-align: left; margin: 5px 0; background: #1f262e; colo
 <p>عامل‌ها تست عمومی را می‌بینند و تا سبز شدن ادامه می‌دهند، پس این نمره زود به سقف می‌رسد. برای همین ۲۱ تست پنهان هم نوشتیم که هیچ عاملی ندیده است. نمرهٔ رسمی فقط تست عمومی است و ستون «با تست پنهان» سخت‌گیرتر است.</p>
 
 <h2>۲. نتیجه‌ها</h2>
-<h3>سناریوی ۱: ساخت از صفر</h3>
+<h3>خلاصه: s1 ساخت از صفر، s2 تغییر نیازمندی</h3>
+{{summary_table .}}
+<h3>سناریوی ۱، تک‌تک اجراها</h3>
 {{base_table .}}
-<h3>سناریوی ۲: تغییر نیازمندی</h3>
+<h3>سناریوی ۲، تک‌تک اجراها</h3>
 {{change_table .}}
 <div class="two">
 <figure>{{scatter .}}
@@ -112,11 +115,19 @@ call 9  engineer1  removes the line                              -> QA: 21 passe
 </ul>
 
 <h2>منابع</h2>
-<p>ReAct (<a href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a>)، MetaGPT (<a href="https://arxiv.org/abs/2308.00352">arXiv:2308.00352</a>)، دسته‌بندی شکست MAST (<a href="https://arxiv.org/abs/2503.13657">arXiv:2503.13657</a>)، Contract Net (R. G. Smith, IEEE Transactions on Computers, 1980)، <a href="https://github.com/langchain-ai/langgraph">LangGraph</a>، <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>، وزن‌ها از <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF">unsloth/Qwen4-35B-A3B-GGUF</a>.</p>
+<ul class="refs">
+<li>ReAct: <a href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a></li>
+<li>MetaGPT: <a href="https://arxiv.org/abs/2308.00352">arXiv:2308.00352</a></li>
+<li>MAST, failure taxonomy: <a href="https://arxiv.org/abs/2503.13657">arXiv:2503.13657</a></li>
+<li>Contract Net: R. G. Smith, IEEE Transactions on Computers, 1980</li>
+<li><a href="https://github.com/langchain-ai/langgraph">LangGraph</a>, <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></li>
+<li>Weights: <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF">unsloth/Qwen4-35B-A3B-GGUF</a></li>
+</ul>
 <p>استفاده از ابزار هوش مصنوعی: پیاده‌سازی و نگارش با کمک Claude Code (Anthropic) انجام شد و پژوهش پیشینه با یک پرامپت deep research (فایل‌های <code>research-prompt.md</code> و <code>research-report.md</code> در مخزن).</p>
 
 <section class="page">
 <h2>پیوست الف: همان ده اجرا با Gemini 3.5 Flash-Lite</h2>
+{{summary_table experiments/gemini-flash-lite}}
 {{base_table experiments/gemini-flash-lite}}
 {{change_table experiments/gemini-flash-lite}}
 <div class="case">
