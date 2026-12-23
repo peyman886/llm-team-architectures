@@ -1,16 +1,36 @@
-from __future__ import annotations
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, field
+from enum import Enum
 from typing import Any
 
-def validate_int(val: Any, name: str, min_val: int | None = None, allow_zero: bool = True) -> int:
+
+class Side(str, Enum):
+    BUY = "BUY"
+    SELL = "SELL"
+
+
+class OrderType(str, Enum):
+    LIMIT = "LIMIT"
+
+
+class OrderStatus(str, Enum):
+    OPEN = "OPEN"
+    PARTIALLY_FILLED = "PARTIALLY_FILLED"
+    FILLED = "FILLED"
+    CANCELED = "CANCELED"
+
+
+def validate_strict_int(val: Any, name: str, min_val: int | None = None, allow_zero: bool = True) -> int:
     if not isinstance(val, int) or isinstance(val, bool):
         raise ValueError(f"{name} must be a strict int, got {type(val)}")
     if min_val is not None:
-        if allow_zero and val < min_val:
-            raise ValueError(f"{name} must be >= {min_val}, got {val}")
-        elif not allow_zero and val <= min_val:
-            raise ValueError(f"{name} must be > {min_val}, got {val}")
+        if allow_zero:
+            if val < min_val:
+                raise ValueError(f"{name} must be >= {min_val}")
+        else:
+            if val < min_val:
+                raise ValueError(f"{name} must be >= {min_val}")
     return val
+
 
 @dataclass
 class Account:
@@ -23,10 +43,10 @@ class Account:
     def __post_init__(self):
         if not isinstance(self.user_id, str) or not self.user_id:
             raise ValueError("user_id must be a non-empty string")
-        validate_int(self.cash, "cash", 0)
-        validate_int(self.locked_cash, "locked_cash", 0)
-        validate_int(self.asset, "asset", 0)
-        validate_int(self.locked_asset, "locked_asset", 0)
+        validate_strict_int(self.cash, "cash", 0)
+        validate_strict_int(self.locked_cash, "locked_cash", 0)
+        validate_strict_int(self.asset, "asset", 0)
+        validate_strict_int(self.locked_asset, "locked_asset", 0)
 
     def to_dict(self) -> dict:
         return {
@@ -37,6 +57,7 @@ class Account:
             "locked_asset": self.locked_asset,
         }
 
+
 @dataclass
 class Order:
     order_id: int
@@ -45,9 +66,26 @@ class Order:
     order_type: str
     price: int
     quantity: int
-    filled_qty: int
-    remaining_qty: int
-    status: str
+    filled_qty: int = 0
+    remaining_qty: int = 0
+    status: str = OrderStatus.OPEN.value
+
+    def __post_init__(self):
+        validate_strict_int(self.order_id, "order_id", 1, allow_zero=False)
+        if not isinstance(self.user_id, str) or not self.user_id:
+            raise ValueError("user_id must be a non-empty string")
+        if self.side not in (Side.BUY.value, Side.SELL.value):
+            raise ValueError(f"Invalid side: {self.side}")
+        if self.order_type not in (OrderType.LIMIT.value,):
+            raise ValueError(f"Invalid order_type: {self.order_type}")
+        validate_strict_int(self.price, "price", 0, allow_zero=False)
+        validate_strict_int(self.quantity, "quantity", 0, allow_zero=False)
+        validate_strict_int(self.filled_qty, "filled_qty", 0)
+        validate_strict_int(self.remaining_qty, "remaining_qty", 0)
+        if self.remaining_qty == 0 and self.filled_qty == 0:
+            self.remaining_qty = self.quantity
+        if self.filled_qty + self.remaining_qty != self.quantity:
+            raise ValueError("filled_qty + remaining_qty must equal quantity")
 
     def to_dict(self) -> dict:
         return {
@@ -62,6 +100,7 @@ class Order:
             "status": self.status,
         }
 
+
 @dataclass
 class Trade:
     trade_id: int
@@ -71,6 +110,17 @@ class Trade:
     seller_id: str
     price: int
     quantity: int
+
+    def __post_init__(self):
+        validate_strict_int(self.trade_id, "trade_id", 1, allow_zero=False)
+        validate_strict_int(self.buy_order_id, "buy_order_id", 1, allow_zero=False)
+        validate_strict_int(self.sell_order_id, "sell_order_id", 1, allow_zero=False)
+        if not isinstance(self.buyer_id, str) or not self.buyer_id:
+            raise ValueError("buyer_id must be non-empty string")
+        if not isinstance(self.seller_id, str) or not self.seller_id:
+            raise ValueError("seller_id must be non-empty string")
+        validate_strict_int(self.price, "price", 0, allow_zero=False)
+        validate_strict_int(self.quantity, "quantity", 0, allow_zero=False)
 
     def to_dict(self) -> dict:
         return {

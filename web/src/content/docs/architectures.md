@@ -29,7 +29,7 @@ graph.add_conditional_edges("act", lambda state: END if done else "reason", ["re
 ```source src/teamlab/architectures/base.py#Architecture
 ```
 
-- `name` و `mode` و `owner_map` مشخصات تیم هستند. `ClassVar` یعنی این‌ها مال خود کلاس‌اند، نه تک‌تک شیءها.
+- `name` و `mode` و `owner_map` و `agent_tools` مشخصات تیم هستند. `ClassVar` یعنی این‌ها مال خود کلاس‌اند، نه تک‌تک شیءها.
 - `run` برای همه یکی است. یک سقف ۲۰۰ گامی هم به عنوان تور نجات دارد.
 - `make_agent` عامل را با همان مدل و همان میز کارِ مشترک می‌سازد.
 
@@ -76,10 +76,14 @@ graph.add_conditional_edges("act", lambda state: END if done else "reason", ["re
 
 ### تکهٔ ۱: چه کسی مالک چیست، چه کسی چه می‌بیند
 
-```source src/teamlab/architectures/sop_pipeline.py:43-58
+```source src/teamlab/architectures/sop_pipeline.py:43-59
 ```
 
 `owner_map` به ابزار درس داده می‌شود تا قفل را اجرا کند. `readable` می‌گوید هر عامل چه چیزی را در پیامش می‌بیند. مهندس ۱ کد مهندس ۲ را نمی‌بیند چون به آن نیاز ندارد. مهندس ۲ کد مهندس ۱ را می‌بیند چون آن را `import` می‌کند.
+
+`agent_tools = WRITE_ONLY` یعنی عامل‌های این تیم فقط می‌توانند فایل بنویسند. تست گرفتن یک **مرحله** از رویه است و کد آن را در نوبت QA اجرا می‌کند.
+
+**چرا این را اجباری کردیم؟** اول فقط در پرامپت نوشته بودیم «فقط از `write_file` استفاده کن». مدل‌ها گوش نمی‌کردند: مهندس ۱ قبل از نوشته شدن `exchange.py` تست می‌گرفت، تست با `ImportError` می‌شکست و این به عنوان خطای یکپارچگی پای تیم C نوشته می‌شد. درسش این است: قانونی که فقط در پرامپت باشد، خواهش است. قانون واقعی در کد نوشته می‌شود.
 
 ### تکهٔ ۲: مسیر
 

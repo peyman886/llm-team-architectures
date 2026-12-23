@@ -20,3 +20,9 @@ Progress of the project, stage by stage. Decisions and their reasons are in [DEC
 
 An experiment is repeated only when its conditions were wrong (server error, wrong setting, changed prompt),
 never because a team did badly. After a change of prompts or limits, all runs of the set are repeated.
+
+The orchestrator code is frozen since the second Gemini set (23 December 2026, before the official runs of the
+main set). In that set `s1_A_t2` failed because the model glued the action line to the opening fence three
+times in a row, and our correction message did not name this mistake. A more tolerant parser would have saved
+the run. We did not change it, because changing the harness after seeing a failure would mean choosing the
+results. The failure stays in the data and is analysed in the report.

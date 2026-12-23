@@ -1,63 +1,61 @@
-from typing import Dict, List, Any
+from typing import List, Dict, Any, Optional
 from mini_exchange.models import Account, Order, Trade, Side, OrderType, OrderStatus
 from mini_exchange.orderbook import OrderBook
+
 
 class MiniExchange:
     def __init__(self):
         self.accounts: Dict[str, Account] = {}
         self.orders: Dict[int, Order] = {}
         self.trades: List[Trade] = []
-        self.order_book: OrderBook = OrderBook()
+        self.orderbook: OrderBook = OrderBook()
         self.next_order_id: int = 1
         self.next_trade_id: int = 1
 
-    def _validate_strict_int(self, val: Any) -> bool:
-        return isinstance(val, int) and not isinstance(val, bool)
-
     def create_account(self, user_id: str, cash: int = 0, asset: int = 0) -> dict:
-        # Validation
+        # Validation 1: user_id not non-empty str or duplicate
         if not isinstance(user_id, str) or not user_id:
-            raise ValueError("user_id must be a non-empty string.")
+            raise ValueError("user_id must be a non-empty string")
         if user_id in self.accounts:
-            raise ValueError(f"Account {user_id} already exists.")
-        if not self._validate_strict_int(cash) or cash < 0:
-            raise ValueError("cash must be a strict non-negative int.")
-        if not self._validate_strict_int(asset) or asset < 0:
-            raise ValueError("asset must be a strict non-negative int.")
+            raise ValueError(f"Account already exists for user_id: {user_id}")
 
-        account = Account(user_id=user_id, cash=cash, asset=asset)
+        # Validation 2: cash or asset not strict int or < 0
+        Account.validate_strict_int(cash, "cash")
+        Account.validate_strict_int(asset, "asset")
+        if cash < 0 or asset < 0:
+            raise ValueError("Initial cash and asset must be >= 0")
+
+        account = Account(user_id=user_id, cash=cash, locked_cash=0, asset=asset, locked_asset=0)
         self.accounts[user_id] = account
         return account.to_dict()
 
     def place_order(self, user_id: str, side: str, price: int, quantity: int, order_type: str = "LIMIT") -> dict:
-        # (1) unknown user_id -> ValueError
-        if user_id not in self.accounts:
+        # Validation 1: unknown user_id
+        if not isinstance(user_id, str) or user_id not in self.accounts:
             raise ValueError(f"Unknown user_id: {user_id}")
-        
-        # (2) invalid side or order_type -> ValueError
-        if side not in {Side.BUY, Side.SELL}:
-            raise ValueError(f"Invalid side: {side}")
-        if order_type != OrderType.LIMIT:
-            raise ValueError(f"Invalid order_type: {order_type}")
 
-        # (3) price or quantity not strict int or <= 0 -> ValueError
-        if not self._validate_strict_int(price) or price <= 0:
-            raise ValueError("price must be a strict positive int.")
-        if not self._validate_strict_int(quantity) or quantity <= 0:
-            raise ValueError("quantity must be a strict positive int.")
+        # Validation 2: invalid side or order_type
+        if side not in (Side.BUY, Side.SELL) or order_type != OrderType.LIMIT:
+            raise ValueError("Invalid side or order_type")
+
+        # Validation 3: price or quantity not strict int or <= 0
+        Account.validate_strict_int(price, "price")
+        Account.validate_strict_int(quantity, "quantity")
+        if price <= 0 or quantity <= 0:
+            raise ValueError("Price and quantity must be > 0")
 
         account = self.accounts[user_id]
 
-        # (4) insufficient free balance -> ValueError
+        # Validation 4: insufficient free balance
         if side == Side.BUY:
             required_cash = price * quantity
             if account.cash < required_cash:
-                raise ValueError("Insufficient cash free balance.")
+                raise ValueError("Insufficient free cash")
         else:
             if account.asset < quantity:
-                raise ValueError("Insufficient asset free balance.")
+                raise ValueError("Insufficient free asset")
 
-        # Lock funds
+        # Lock funds before creating/matching order
         if side == Side.BUY:
             required_cash = price * quantity
             account.cash -= required_cash
@@ -66,89 +64,90 @@ class MiniExchange:
             account.asset -= quantity
             account.locked_asset += quantity
 
-        # Create incoming order
         order_id = self.next_order_id
-        incoming = Order(
+        order = Order(
             order_id=order_id,
             user_id=user_id,
             side=side,
             order_type=order_type,
             price=price,
-            quantity=quantity
+            quantity=quantity,
+            filled_qty=0,
+            remaining_qty=quantity,
+            status=OrderStatus.OPEN,
         )
 
-        # Match against order book
-        matched_trades, exec_details = self.order_book.match(incoming)
+        # Match order against the orderbook
+        raw_matches = self.orderbook.match_order(order)
 
-        # Process settlement and update balances
         executed_trades = []
-        for trade_draft, (resting_order, trade_price, exec_qty) in zip(matched_trades, exec_details):
-            # Assign trade_id
+        for inc, resting, trade_price, exec_qty in raw_matches:
             trade_id = self.next_trade_id
             self.next_trade_id += 1
 
+            buy_order = order if inc.side == Side.BUY else resting
+            sell_order = resting if inc.side == Side.BUY else order
+
+            buyer = self.accounts[buy_order.user_id]
+            seller = self.accounts[sell_order.user_id]
+
+            buy_order_id = buy_order.order_id
+            sell_order_id = sell_order.order_id
+
+            # Settlement per match:
+            # Buyer: locked_cash -= buyer_order.price * exec_qty; cash += (buyer_order.price - trade_price) * exec_qty; asset += exec_qty
+            buyer.locked_cash -= buy_order.price * exec_qty
+            buyer.cash += (buy_order.price - trade_price) * exec_qty
+            buyer.asset += exec_qty
+
+            # Seller: locked_asset -= exec_qty; cash += trade_price * exec_qty
+            seller.locked_asset -= exec_qty
+            seller.cash += trade_price * exec_qty
+
             trade = Trade(
                 trade_id=trade_id,
-                buy_order_id=trade_draft.buy_order_id,
-                sell_order_id=trade_draft.sell_order_id,
-                buyer_id=trade_draft.buyer_id,
-                seller_id=trade_draft.seller_id,
+                buy_order_id=buy_order_id,
+                sell_order_id=sell_order_id,
+                buyer_id=buyer.user_id,
+                seller_id=seller.user_id,
                 price=trade_price,
-                quantity=exec_qty
+                quantity=exec_qty,
             )
             self.trades.append(trade)
             executed_trades.append(trade.to_dict())
 
-            buyer_account = self.accounts[trade.buyer_id]
-            seller_account = self.accounts[trade.seller_id]
-
-            # Buyer settlement:
-            # locked_cash -= buyer_order.price * exec_qty; cash += (buyer_order.price - trade_price) * exec_qty; asset += exec_qty
-            buyer_account.locked_cash -= incoming.price * exec_qty
-            buyer_account.cash += (incoming.price - trade_price) * exec_qty
-            buyer_account.asset += exec_qty
-
-            # Seller settlement:
-            # locked_asset -= exec_qty; cash += trade_price * exec_qty
-            seller_account.locked_asset -= exec_qty
-            seller_account.cash += trade_price * exec_qty
-
-        # Finalize incoming order placement or status
         self.next_order_id += 1
-        self.orders[incoming.order_id] = incoming
-
-        if incoming.remaining_qty > 0:
-            self.order_book.add_order(incoming)
+        self.orders[order.order_id] = order
 
         return {
-            "order": incoming.to_dict(),
-            "trades": executed_trades
+            "order": order.to_dict(),
+            "trades": executed_trades,
         }
 
     def cancel_order(self, user_id: str, order_id: int) -> dict:
-        # (1) unknown/invalid user_id or order_id -> ValueError
+        # Validation 1: unknown/invalid user_id or order_id
         if not isinstance(user_id, str) or user_id not in self.accounts:
-            raise ValueError(f"Invalid or unknown user_id: {user_id}")
-        if not self._validate_strict_int(order_id) or order_id not in self.orders:
-            raise ValueError(f"Invalid or unknown order_id: {order_id}")
+            raise ValueError(f"Unknown user_id: {user_id}")
+        Account.validate_strict_int(order_id, "order_id")
+        if order_id not in self.orders:
+            raise ValueError(f"Unknown order_id: {order_id}")
 
         order = self.orders[order_id]
 
-        # (2) order not owned by user_id -> PermissionError
+        # Validation 2: order not owned by user_id
         if order.user_id != user_id:
-            raise PermissionError(f"Order {order_id} is not owned by user {user_id}.")
+            raise PermissionError("Order does not belong to user_id")
 
-        # (3) order status not "OPEN" or "PARTIALLY_FILLED" -> ValueError
-        if order.status not in {OrderStatus.OPEN, OrderStatus.PARTIALLY_FILLED}:
-            raise ValueError(f"Order status {order.status} cannot be canceled.")
+        # Validation 3: order status not OPEN or PARTIALLY_FILLED
+        if order.status not in (OrderStatus.OPEN, OrderStatus.PARTIALLY_FILLED):
+            raise ValueError(f"Cannot cancel order with status {order.status}")
 
-        # Remove from order book
-        self.order_book.remove_order(order_id)
+        removed = self.orderbook.remove_order(order_id)
+        if removed is None:
+            raise ValueError("Order not found in orderbook")
 
-        # Update status
         order.status = OrderStatus.CANCELED
 
-        # Unlock remaining funds
         account = self.accounts[user_id]
         if order.side == Side.BUY:
             unlock_cash = order.price * order.remaining_qty
@@ -163,16 +162,17 @@ class MiniExchange:
 
     def get_account(self, user_id: str) -> dict:
         if not isinstance(user_id, str) or user_id not in self.accounts:
-            raise ValueError(f"Unknown or invalid user_id: {user_id}")
+            raise ValueError(f"Unknown user_id: {user_id}")
         return self.accounts[user_id].to_dict()
 
     def get_order(self, order_id: int) -> dict:
-        if not self._validate_strict_int(order_id) or order_id not in self.orders:
-            raise ValueError(f"Unknown or invalid order_id: {order_id}")
+        Account.validate_strict_int(order_id, "order_id")
+        if order_id not in self.orders:
+            raise ValueError(f"Unknown order_id: {order_id}")
         return self.orders[order_id].to_dict()
 
     def get_orderbook(self) -> dict:
-        return self.order_book.get_orderbook_dict()
+        return self.orderbook.get_orderbook_dict()
 
     def get_trades(self) -> list[dict]:
         return [t.to_dict() for t in self.trades]

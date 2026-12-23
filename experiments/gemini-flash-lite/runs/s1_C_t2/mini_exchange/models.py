@@ -1,11 +1,11 @@
+from typing import Any
+
 class Side:
     BUY = "BUY"
     SELL = "SELL"
 
-
 class OrderType:
     LIMIT = "LIMIT"
-
 
 class OrderStatus:
     OPEN = "OPEN"
@@ -13,26 +13,20 @@ class OrderStatus:
     FILLED = "FILLED"
     CANCELED = "CANCELED"
 
-
-def _validate_strict_int(val, name):
-    if not isinstance(val, int) or isinstance(val, bool):
-        raise ValueError(f"{name} must be a strict int, got {type(val)}")
-
-
 class Account:
-    def __init__(self, user_id: str, cash: int, asset: int):
+    def __init__(self, user_id: str, cash: int = 0, asset: int = 0) -> None:
         if not isinstance(user_id, str) or not user_id:
             raise ValueError("user_id must be a non-empty string")
-        _validate_strict_int(cash, "cash")
-        _validate_strict_int(asset, "asset")
-        if cash < 0 or asset < 0:
-            raise ValueError("cash and asset must be non-negative")
+        if not isinstance(cash, int) or isinstance(cash, bool) or cash < 0:
+            raise ValueError("cash must be a non-negative strict int")
+        if not isinstance(asset, int) or isinstance(asset, bool) or asset < 0:
+            raise ValueError("asset must be a non-negative strict int")
         
-        self.user_id = user_id
-        self.cash = cash
-        self.locked_cash = 0
-        self.asset = asset
-        self.locked_asset = 0
+        self.user_id: str = user_id
+        self.cash: int = cash
+        self.locked_cash: int = 0
+        self.asset: int = asset
+        self.locked_asset: int = 0
 
     def to_dict(self) -> dict:
         return {
@@ -43,30 +37,17 @@ class Account:
             "locked_asset": self.locked_asset
         }
 
-
 class Order:
-    def __init__(self, order_id: int, user_id: str, side: str, order_type: str, price: int, quantity: int):
-        _validate_strict_int(order_id, "order_id")
-        if not isinstance(user_id, str) or not user_id:
-            raise ValueError("user_id must be a non-empty string")
-        if side not in (Side.BUY, Side.SELL):
-            raise ValueError(f"Invalid side: {side}")
-        if order_type not in (OrderType.LIMIT,):
-            raise ValueError(f"Invalid order_type: {order_type}")
-        _validate_strict_int(price, "price")
-        _validate_strict_int(quantity, "quantity")
-        if price <= 0 or quantity <= 0:
-            raise ValueError("price and quantity must be positive")
-
-        self.order_id = order_id
-        self.user_id = user_id
-        self.side = side
-        self.order_type = order_type
-        self.price = price
-        self.quantity = quantity
-        self.filled_qty = 0
-        self.remaining_qty = quantity
-        self.status = OrderStatus.OPEN
+    def __init__(self, order_id: int, user_id: str, side: str, order_type: str, price: int, quantity: int) -> None:
+        self.order_id: int = order_id
+        self.user_id: str = user_id
+        self.side: str = side
+        self.order_type: str = order_type
+        self.price: int = price
+        self.quantity: int = quantity
+        self.filled_qty: int = 0
+        self.remaining_qty: int = quantity
+        self.status: str = OrderStatus.OPEN
 
     def to_dict(self) -> dict:
         return {
@@ -81,26 +62,15 @@ class Order:
             "status": self.status
         }
 
-
 class Trade:
-    def __init__(self, trade_id: int, buy_order_id: int, sell_order_id: int, buyer_id: str, seller_id: str, price: int, quantity: int):
-        _validate_strict_int(trade_id, "trade_id")
-        _validate_strict_int(buy_order_id, "buy_order_id")
-        _validate_strict_int(sell_order_id, "sell_order_id")
-        if not isinstance(buyer_id, str) or not buyer_id:
-            raise ValueError("buyer_id must be a non-empty string")
-        if not isinstance(seller_id, str) or not seller_id:
-            raise ValueError("seller_id must be a non-empty string")
-        _validate_strict_int(price, "price")
-        _validate_strict_int(quantity, "quantity")
-
-        self.trade_id = trade_id
-        self.buy_order_id = buy_order_id
-        self.sell_order_id = sell_order_id
-        self.buyer_id = buyer_id
-        self.seller_id = seller_id
-        self.price = price
-        self.quantity = quantity
+    def __init__(self, trade_id: int, buy_order_id: int, sell_order_id: int, buyer_id: str, seller_id: str, price: int, quantity: int) -> None:
+        self.trade_id: int = trade_id
+        self.buy_order_id: int = buy_order_id
+        self.sell_order_id: int = sell_order_id
+        self.buyer_id: str = buyer_id
+        self.seller_id: str = seller_id
+        self.price: int = price
+        self.quantity: int = quantity
 
     def to_dict(self) -> dict:
         return {

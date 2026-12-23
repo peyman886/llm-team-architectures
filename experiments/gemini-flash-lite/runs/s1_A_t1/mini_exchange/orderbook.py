@@ -1,40 +1,53 @@
-from __future__ import annotations
-from typing import List, Dict, Any, Optional
-from mini_exchange.models import Order
+from typing import Dict, List, Optional
+from mini_exchange.models import Order, Side, OrderStatus
+
 
 class OrderBook:
     def __init__(self):
-        # Bids: list of Order (BUY), sorted by price DESC, then order_id ASC
+        # bids: list of buy orders
+        # asks: list of sell orders
         self.bids: List[Order] = []
-        # Asks: list of Order (SELL), sorted by price ASC, then order_id ASC
         self.asks: List[Order] = []
+        self.orders_map: Dict[int, Order] = {}
 
-    def add_order(self, order: Order) -> None:
-        if order.side == "BUY":
+    def get_order(self, order_id: int) -> Optional[Order]:
+        return self.orders_map.get(order_id)
+
+    def add_order(self, order: Order):
+        self.orders_map[order.order_id] = order
+        if order.side == Side.BUY.value:
             self.bids.append(order)
             self._sort_bids()
-        elif order.side == "SELL":
+        else:
             self.asks.append(order)
             self._sort_asks()
 
     def remove_order(self, order_id: int) -> Optional[Order]:
-        for i, o in enumerate(self.bids):
-            if o.order_id == order_id:
-                return self.bids.pop(i)
-        for i, o in enumerate(self.asks):
-            if o.order_id == order_id:
-                return self.asks.pop(i)
-        return None
+        order = self.orders_map.pop(order_id, None)
+        if order:
+            if order.side == Side.BUY.value:
+                if order in self.bids:
+                    self.bids.remove(order)
+            else:
+                if order in self.asks:
+                    self.asks.remove(order)
+        return order
 
-    def _sort_bids(self) -> None:
+    def _sort_bids(self):
         # Bids: price DESC, order_id ASC
         self.bids.sort(key=lambda o: (-o.price, o.order_id))
 
-    def _sort_asks(self) -> None:
+    def _sort_asks(self):
         # Asks: price ASC, order_id ASC
         self.asks.sort(key=lambda o: (o.price, o.order_id))
 
-    def get_orderbook_dict(self) -> dict:
+    def get_best_bid(self) -> Optional[Order]:
+        return self.bids[0] if self.bids else None
+
+    def get_best_ask(self) -> Optional[Order]:
+        return self.asks[0] if self.asks else None
+
+    def to_dict(self) -> dict:
         bids_list = [
             {
                 "order_id": o.order_id,
@@ -53,4 +66,7 @@ class OrderBook:
             }
             for o in self.asks
         ]
-        return {"bids": bids_list, "asks": asks_list}
+        return {
+            "bids": bids_list,
+            "asks": asks_list,
+        }

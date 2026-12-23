@@ -6,28 +6,15 @@
       "imports": [],
       "exports": {
         "Side": {
-          "fields": {
-            "BUY": "str",
-            "SELL": "str"
-          },
+          "fields": {},
           "methods": {}
         },
         "OrderType": {
-          "fields": {
-            "LIMIT": "str",
-            "IOC": "str",
-            "FOK": "str"
-          },
+          "fields": {},
           "methods": {}
         },
         "OrderStatus": {
-          "fields": {
-            "OPEN": "str",
-            "PARTIALLY_FILLED": "str",
-            "FILLED": "str",
-            "CANCELED": "str",
-            "EXPIRED": "str"
-          },
+          "fields": {},
           "methods": {}
         },
         "Account": {
@@ -39,16 +26,8 @@
             "locked_asset": "int"
           },
           "methods": {
-            "__init__": {
-              "parameters": ["user_id: str", "cash: int", "asset: int"],
-              "return_type": "None",
-              "behaviour": "Initializes account balances and ensures strict int validation."
-            },
-            "to_dict": {
-              "parameters": [],
-              "return_type": "dict",
-              "behaviour": "Returns a dict representation of the account."
-            }
+            "to_dict": "self -> dict",
+            "__init__": "self, user_id: str, cash: int = 0, asset: int = 0 -> None"
           }
         },
         "Order": {
@@ -64,16 +43,8 @@
             "status": "str"
           },
           "methods": {
-            "__init__": {
-              "parameters": ["order_id: int", "user_id: str", "side: str", "order_type: str", "price: int", "quantity: int"],
-              "return_type": "None",
-              "behaviour": "Initializes order fields, setting filled_qty=0, remaining_qty=quantity, status=OPEN."
-            },
-            "to_dict": {
-              "parameters": [],
-              "return_type": "dict",
-              "behaviour": "Returns a dict representation of the order."
-            }
+            "to_dict": "self -> dict",
+            "__init__": "self, order_id: int, user_id: str, side: str, order_type: str, price: int, quantity: int -> None"
           }
         },
         "Trade": {
@@ -87,23 +58,16 @@
             "quantity": "int"
           },
           "methods": {
-            "__init__": {
-              "parameters": ["trade_id: int", "buy_order_id: int", "sell_order_id: int", "buyer_id: str", "seller_id: str", "price: int", "quantity: int"],
-              "return_type": "None",
-              "behaviour": "Initializes trade record."
-            },
-            "to_dict": {
-              "parameters": [],
-              "return_type": "dict",
-              "behaviour": "Returns a dict representation of the trade."
-            }
+            "to_dict": "self -> dict",
+            "__init__": "self, trade_id: int, buy_order_id: int, sell_order_id: int, buyer_id: str, seller_id: str, price: int, quantity: int -> None"
           }
         }
-      }
+      },
+      "data_mutations": "Account and Order fields are mutated by exchange.py and orderbook.py."
     },
     "mini_exchange/orderbook.py": {
       "owner": "engineer1",
-      "imports": ["mini_exchange.models.Order", "mini_exchange.models.Side"],
+      "imports": ["mini_exchange.models"],
       "exports": {
         "OrderBook": {
           "fields": {
@@ -111,51 +75,21 @@
             "asks": "list[Order]"
           },
           "methods": {
-            "__init__": {
-              "parameters": [],
-              "return_type": "None",
-              "behaviour": "Initializes empty bids and asks lists."
-            },
-            "add_order": {
-              "parameters": ["order: Order"],
-              "return_type": "None",
-              "behaviour": "Inserts an order into bids (price DESC, order_id ASC) or asks (price ASC, order_id ASC)."
-            },
-            "remove_order": {
-              "parameters": ["order_id: int"],
-              "return_type": "Order",
-              "behaviour": "Removes and returns the order with the given order_id from the book."
-            },
-            "match": {
-              "parameters": ["incoming_order: Order", "accounts: dict[str, Account]", "trades_list: list[Trade]", "next_trade_id_func: callable"],
-              "return_type": "list[Trade]",
-              "behaviour": "Matches incoming order against resting orders, settles accounts, updates order quantities/status, removes filled resting orders, and records trades."
-            },
-            "get_available_liquidity": {
-              "parameters": ["side: str", "price: int"],
-              "return_type": "int",
-              "behaviour": "Computes total available compatible resting liquidity for FOK check."
-            },
-            "get_orderbook_dict": {
-              "parameters": [],
-              "return_type": "dict",
-              "behaviour": "Returns structured dict of bids and asks for public API."
-            }
-          }
+            "__init__": "self -> None",
+            "add_order": "self, order: Order -> None",
+            "remove_order": "self, order_id: int -> Order | None",
+            "match": "self, incoming: Order, accounts: dict[str, Account], trade_id_generator: callable -> list[Trade]",
+            "get_available_liquidity": "self, side: str, price: int -> int",
+            "get_orderbook_dict": "self -> dict"
+          },
+          "behavior": "Manages bids and asks, implements price-time priority matching, executes settlements on accounts, computes available liquidity for FOK, and generates trades."
         }
-      }
+      },
+      "data_mutations": "Updates order filled_qty, remaining_qty, status, removes filled orders, and updates Account balances during settlement."
     },
     "mini_exchange/exchange.py": {
       "owner": "engineer2",
-      "imports": [
-        "mini_exchange.models.Account",
-        "mini_exchange.models.Order",
-        "mini_exchange.models.Trade",
-        "mini_exchange.models.Side",
-        "mini_exchange.models.OrderType",
-        "mini_exchange.models.OrderStatus",
-        "mini_exchange.orderbook.OrderBook"
-      ],
+      "imports": ["mini_exchange.models", "mini_exchange.orderbook"],
       "exports": {
         "MiniExchange": {
           "fields": {
@@ -167,60 +101,31 @@
             "next_trade_id": "int"
           },
           "methods": {
-            "__init__": {
-              "parameters": [],
-              "return_type": "None",
-              "behaviour": "Initializes exchange state, accounts, orders, trades, and orderbook."
-            },
-            "create_account": {
-              "parameters": ["user_id: str", "cash: int", "asset: int"],
-              "return_type": "dict",
-              "behaviour": "Validates and creates a new account, returning its dict representation."
-            },
-            "place_order": {
-              "parameters": ["user_id: str", "side: str", "price: int", "quantity: int", "order_type: str"],
-              "return_type": "dict",
-              "behaviour": "Validates inputs, locks balance, places/matches LIMIT/IOC/FOK orders, and returns placement result dict."
-            },
-            "cancel_order": {
-              "parameters": ["user_id: str", "order_id: int"],
-              "return_type": "dict",
-              "behaviour": "Cancels an open order, unlocks remaining funds, and returns cancellation result dict."
-            },
-            "get_account": {
-              "parameters": ["user_id: str"],
-              "return_type": "dict",
-              "behaviour": "Returns account dict by user_id."
-            },
-            "get_order": {
-              "parameters": ["order_id: int"],
-              "return_type": "dict",
-              "behaviour": "Returns order dict by order_id."
-            },
-            "get_orderbook": {
-              "parameters": [],
-              "return_type": "dict",
-              "behaviour": "Returns current orderbook dict."
-            },
-            "get_trades": {
-              "parameters": [],
-              "return_type": "list[dict]",
-              "behaviour": "Returns list of all executed trade dicts."
-            }
-          }
+            "__init__": "self -> None",
+            "create_account": "self, user_id: str, cash: int = 0, asset: int = 0 -> dict",
+            "place_order": "self, user_id: str, side: str, price: int, quantity: int, order_type: str = \"LIMIT\" -> dict",
+            "cancel_order": "self, user_id: str, order_id: int -> dict",
+            "get_account": "self, user_id: str -> dict",
+            "get_order": "self, order_id: int -> dict",
+            "get_orderbook": "self -> dict",
+            "get_trades": "self -> list[dict]"
+          },
+          "behavior": "Coordinates account management, validation, locking for LIMIT, IOC, and FOK, order placement, matching, cancellation, and retrieval of state."
         }
-      }
+      },
+      "data_mutations": "Creates accounts, locks/unlocks balances, creates orders and trades, coordinates with OrderBook."
     },
     "mini_exchange/__init__.py": {
       "owner": "engineer2",
-      "imports": ["mini_exchange.exchange.MiniExchange"],
+      "imports": ["mini_exchange.exchange"],
       "exports": {
-        "MiniExchange": "MiniExchange"
-      }
+        "MiniExchange": "class"
+      },
+      "data_mutations": "None"
     }
   },
   "error_mapping": [
-    {"method": "create_account", "order": 1, "condition": "user_id not non-empty str or duplicate or cash/asset not strict int or < 0", "exception": "ValueError"},
+    {"method": "create_account", "order": 1, "condition": "user_id not non-empty str or cash/asset not strict int or < 0 or duplicate user_id", "exception": "ValueError"},
     {"method": "place_order", "order": 1, "condition": "unknown user_id", "exception": "ValueError"},
     {"method": "place_order", "order": 2, "condition": "invalid side or order_type", "exception": "ValueError"},
     {"method": "place_order", "order": 3, "condition": "price or quantity not strict int or <= 0", "exception": "ValueError"},
@@ -232,7 +137,15 @@
     {"method": "get_order", "order": 1, "condition": "unknown/invalid order_id", "exception": "ValueError"}
   ],
   "change_log": [
-    {"version": 1, "module": "all", "description": "Initial design contract for Mini Exchange Phase 1."},
-    {"version": 2, "module": "models.py, orderbook.py, exchange.py", "description": "Added support for IOC and FOK order types, EXPIRED order status, and immediate liquidity checks."}
+    {
+      "version": 1,
+      "module": "all",
+      "description": "Initial design contract for Mini Exchange phase 1."
+    },
+    {
+      "version": 2,
+      "module": "all",
+      "description": "Added support for IOC and FOK order types and EXPIRED order status."
+    }
   ]
 }

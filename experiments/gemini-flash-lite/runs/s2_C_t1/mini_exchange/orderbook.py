@@ -1,5 +1,6 @@
-from typing import List, Tuple, Dict, Any
-from mini_exchange.models import Order, Trade, Side, OrderStatus
+from typing import List, Optional, Tuple
+from mini_exchange.models import Order, Side, OrderStatus, OrderType
+
 
 class OrderBook:
     def __init__(self):
@@ -8,45 +9,72 @@ class OrderBook:
 
     def add_order(self, order: Order) -> None:
         if order.side == Side.BUY:
-            # Bids: price DESC, order_id ASC
-            inserted = False
-            for i, resting in enumerate(self.bids):
-                if order.price > resting.price or (order.price == resting.price and order.order_id < resting.order_id):
-                    self.bids.insert(i, order)
-                    inserted = True
-                    break
-            if not inserted:
-                self.bids.append(order)
+            self.bids.append(order)
+            # Sort bids: price DESC, order_id ASC
+            self.bids.sort(key=lambda o: (-o.price, o.order_id))
         else:
-            # Asks: price ASC, order_id ASC
-            inserted = False
-            for i, resting in enumerate(self.asks):
-                if order.price < resting.price or (order.price == resting.price and order.order_id < resting.order_id):
-                    self.asks.insert(i, order)
-                    inserted = True
-                    break
-            if not inserted:
-                self.asks.append(order)
+            self.asks.append(order)
+            # Sort asks: price ASC, order_id ASC
+            self.asks.sort(key=lambda o: (o.price, o.order_id))
 
-    def remove_order(self, order_id: int) -> Order:
+    def remove_order(self, order_id: int) -> Optional[Order]:
         for i, order in enumerate(self.bids):
             if order.order_id == order_id:
                 return self.bids.pop(i)
         for i, order in enumerate(self.asks):
             if order.order_id == order_id:
                 return self.asks.pop(i)
-        raise ValueError(f"Order {order_id} not found in order book.")
+        return None
 
-    def match(self, incoming: Order) -> Tuple[List[Trade], List[Tuple[Order, int, int]]]:
-        """
-        Matches incoming order against resting orders, returning generated trades
-        and execution details for settlement.
-        Returns: (trades, execution_details)
-        where execution_details is a list of tuples: (resting_order, trade_price, exec_qty)
-        """
-        trades: List[Trade] = []
-        exec_details: List[Tuple[Order, int, int]] = []
+    def get_orderbook_dict(self) -> dict:
+        bids_list = [
+            {
+                "order_id": o.order_id,
+                "user_id": o.user_id,
+                "price": o.price,
+                "remaining_qty": o.remaining_qty,
+            }
+            for o in self.bids
+        ]
+        asks_list = [
+            {
+                "order_id": o.order_id,
+                "user_id": o.user_id,
+                "price": o.price,
+                "remaining_qty": o.remaining_qty,
+            }
+            for o in self.asks
+        ]
+        return {"bids": bids_list, "asks": asks_list}
 
+    def get_available_liquidity(self, side: str, price: int) -> int:
+        """
+        Computes total available compatible resting liquidity for an incoming order of `side` and limit `price`.
+        For a BUY order, checks resting asks where sell.price <= price.
+        For a SELL order, checks resting bids where buy.price >= price.
+        """
+        total = 0
+        if side == Side.BUY:
+            for ask in self.asks:
+                if ask.price <= price:
+                    total += ask.remaining_qty
+                else:
+                    break
+        else:
+            for bid in self.bids:
+                if bid.price >= price:
+                    total += bid.remaining_qty
+                else:
+                    break
+        return total
+
+    def match_order(self, incoming: Order) -> List[Tuple[Order, Order, int, int]]:
+        """
+        Matches incoming order against resting orders in the book.
+        Returns a list of tuples: (incoming, resting, trade_price, exec_qty).
+        Mutates orders in place.
+        """
+        matches = []
         while incoming.remaining_qty > 0:
             if incoming.side == Side.BUY:
                 if not self.asks:
@@ -66,80 +94,34 @@ class OrderBook:
             exec_qty = min(incoming.remaining_qty, best_resting.remaining_qty)
             trade_price = best_resting.price
 
-            buyer_id = incoming.user_id if incoming.side == Side.BUY else best_resting.user_id
-            seller_id = best_resting.user_id if incoming.side == Side.BUY else incoming.user_id
-            buy_order_id = incoming.order_id if incoming.side == Side.BUY else best_resting.order_id
-            sell_order_id = best_resting.order_id if incoming.side == Side.BUY else incoming.order_id
+            matches.append((incoming, best_resting, trade_price, exec_qty))
 
-            trade = Trade(
-                trade_id=0,
-                buy_order_id=buy_order_id,
-                sell_order_id=sell_order_id,
-                buyer_id=buyer_id,
-                seller_id=seller_id,
-                price=trade_price,
-                quantity=exec_qty
-            )
-            trades.append(trade)
-            exec_details.append((best_resting, trade_price, exec_qty))
+            incoming.filled_qty += exec_qty
+            incoming.remaining_qty -= exec_qty
 
-            # Update resting order
             best_resting.filled_qty += exec_qty
-            best_resting.remaining_qty = best_resting.quantity - best_resting.filled_qty
+            best_resting.remaining_qty -= exec_qty
+
             if best_resting.remaining_qty == 0:
                 best_resting.status = OrderStatus.FILLED
                 self.remove_order(best_resting.order_id)
             else:
                 best_resting.status = OrderStatus.PARTIALLY_FILLED
 
-            # Update incoming order
-            incoming.filled_qty += exec_qty
-            incoming.remaining_qty = incoming.quantity - incoming.filled_qty
-            if incoming.remaining_qty == 0:
-                incoming.status = OrderStatus.FILLED
-            else:
-                incoming.status = OrderStatus.PARTIALLY_FILLED
-
-        return trades, exec_details
-
-    def get_available_liquidity(self, side: str, price: int) -> int:
-        total = 0
-        if side == Side.BUY:
-            # Compatible resting asks: sell.price <= buy.price
-            for resting in self.asks:
-                if resting.price <= price:
-                    total += resting.remaining_qty
-                else:
-                    break
+        if incoming.remaining_qty == 0:
+            incoming.status = OrderStatus.FILLED
         else:
-            # Compatible resting bids: buy.price >= sell.price
-            for resting in self.bids:
-                if resting.price >= price:
-                    total += resting.remaining_qty
+            if incoming.order_type == OrderType.LIMIT:
+                if incoming.filled_qty == 0:
+                    incoming.status = OrderStatus.OPEN
                 else:
-                    break
-        return total
+                    incoming.status = OrderStatus.PARTIALLY_FILLED
+                self.add_order(incoming)
+            elif incoming.order_type == OrderType.IOC:
+                incoming.status = OrderStatus.EXPIRED
+            elif incoming.order_type == OrderType.FOK:
+                # FOK shouldn't partially match through normal match_order if check is pre-flighted,
+                # but if used directly, set EXPIRED.
+                incoming.status = OrderStatus.EXPIRED
 
-    def get_orderbook_dict(self) -> Dict[str, Any]:
-        bids_list = [
-            {
-                "order_id": o.order_id,
-                "user_id": o.user_id,
-                "price": o.price,
-                "remaining_qty": o.remaining_qty
-            }
-            for o in self.bids
-        ]
-        asks_list = [
-            {
-                "order_id": o.order_id,
-                "user_id": o.user_id,
-                "price": o.price,
-                "remaining_qty": o.remaining_qty
-            }
-            for o in self.asks
-        ]
-        return {
-            "bids": bids_list,
-            "asks": asks_list
-        }
+        return matches
