@@ -1,107 +1,110 @@
-<div dir="rtl">
+# LLM team architectures on `mini_exchange`
 
-# مقایسهٔ معماری تیم‌های عامل روی `mini_exchange`
+Homework 4, Multi-Agent Systems (IUST). Peyman Naseri, student ID 405922512.
 
-تمرین ۴ سامانه‌های چندعاملی، پیمان ناصری، شمارهٔ دانشجویی 405922512
+Repository: <https://github.com/peyman886/llm-team-architectures>
 
-سه تیم از عامل‌های زبانی یک صرافی کوچک را از صفر می‌سازند و بعد با تغییر نیازمندی روبه‌رو می‌شوند. مدل، ابزار، مشخصات و سقف‌ها برای همه یکی است و فقط روش همکاری فرق دارد:
+Three teams of LLM agents build a small exchange from scratch and then face a change of requirements. Model, tools,
+specification and limits are the same for all of them. Only the way of working together differs:
 
-- **A (Single ReAct):** یک عامل با همهٔ ابزارها، حالت permissive
-- **B (Free-Text Team):** سه نقش PM و Developer و Reviewer با تابلوی پیام آزاد، حالت permissive
-- **C (SOP Pipeline):** چهار نقش Architect و Engineer1 و Engineer2 و QA با قرارداد، مالکیت فایل و تحویل رسمی، حالت guarded
+- **A (Single ReAct):** one agent with all tools, permissive mode
+- **B (Free-Text Team):** PM, Developer and Reviewer on a free-text message board, permissive mode
+- **C (SOP Pipeline):** Architect, Engineer1, Engineer2 and QA with a contract, file ownership and formal handoffs,
+  guarded mode
 
-کد بستهٔ `mini_exchange` در همهٔ پوشه‌های `runs/` فقط خروجی عامل‌های همان اجراست و از راه `BudgetedLLMClient` تولید شده است.
+The code of the package `mini_exchange` in every folder of `runs/` was written only by the agents of that run, through
+`BudgetedLLMClient`.
 
-## کجا چه چیزی هست
+The report, the website and its documentation are in Persian.
 
-| مسیر | محتوا |
+## Results of the ten official runs
+
+Means of two trials with the local model. In scenario 2 the pass rates count the base and the change tests together.
+
+| Team and scenario | Public tests | With our hidden tests | Tokens |
+|---|---|---|---|
+| A, build | 100% | 100% | 13,591 |
+| B, build | 96.8% | 50% | 101,669 |
+| C, build | 100% | 95.9% | 66,074 |
+| B, change | 97.8% | 95.2% | 82,477 |
+| C, change | 100% | 97.4% | 33,894 |
+
+Two trials per cell are observations, not statistical evidence. The analysis is in `report.pdf`.
+
+## Where things are
+
+| Path | Content |
 |---|---|
-| `src/teamlab/` | ارکستریتور و معماری‌ها |
-| `configs/` | مدل‌ها، ترتیب اجرا و سقف‌ها |
-| `tests_local/` | دروازهٔ آفلاین و تست‌های ارکستریتور با مدل ساختگی |
-| `tests_extra/` | تست‌های پنهان ما که عامل‌ها ندیده‌اند |
-| `runs/`, `logs/`, `metrics_summary.json` | ده اجرای رسمی، Traceها و سنجه‌ها |
-| `experiments/` | سری دوم مدل و بخش‌های امتیازی، هر کدام با همان ساختار |
-| `report.pdf`, `report.html` | گزارش تحلیلی |
-| `web/` | سایت نتایج، بازپخش اجراها و مستندات کد |
-| `docs/` | تصمیم‌ها، نقشهٔ راه و پژوهش پیشینه |
-| `starter_kit/` | بستهٔ درس، بدون تغییر |
+| `src/teamlab/` | orchestrator and architectures |
+| `configs/` | models, run order and limits |
+| `tests_local/` | offline gate and tests of the orchestrator with a fake model |
+| `tests_extra/` | our hidden tests, never seen by the agents |
+| `runs/`, `logs/`, `metrics_summary.json` | the ten official runs, their traces and metrics |
+| `experiments/` | second model and bonus parts, each with the same structure |
+| `report.pdf`, `report.html` | analysis report |
+| `web/` | website with results, replay of the runs and documentation of the code |
+| `docs/` | decisions, roadmap and background research |
+| `starter_kit/` | course kit, unchanged |
 
-## تنظیمات آزمایش
+## Settings of the experiment
 
-| | اجراهای رسمی (`runs/`) | سری دوم (`experiments/gemini-flash-lite/`) |
+| | Official runs (`runs/`) | Second set (`experiments/gemini-flash-lite/`) |
 |---|---|---|
-| شناسهٔ مدل | `qwen4-35b-a3b-ud-iq3_s` | `gemini-3.5-flash-lite` |
-| وزن‌ها و نسخه | `unsloth/Qwen4-35B-A3B-GGUF`، فشرده‌سازی `UD-IQ3_S` | مدل میزبانی‌شده |
-| ارائه‌دهنده | لوکال با `llama.cpp b13638` روی RTX 2080 Max-Q 8 GB | سهمیهٔ رایگان Google AI Studio |
-| تاریخ اجرا | 2026-12-23 | 2026-12-23 |
+| Model ID | `qwen4-35b-a3b-ud-iq3_s` | `gemini-3.5-flash-lite` |
+| Weights and version | `unsloth/Qwen4-35B-A3B-GGUF`, quantization `UD-IQ3_S` | hosted model |
+| Provider | local, `llama.cpp b13638` on an RTX 2080 Max-Q 8 GB | free tier of Google AI Studio |
+| Run date | 2026-12-23 | 2026-12-23 |
 | `temperature` | 0.2 | 0.2 |
-| سقف خروجی هر فراخوانی | 8192 توکن | 8192 توکن |
-| سقف ورودی هر فراخوانی | 24000 توکن | 24000 توکن |
-| `seed` | تکرار ۱: 1405، تکرار ۲: 1406 | سرویس قبول نمی‌کند، در Trace برابر `null` |
+| Output cap per call | 8192 tokens | 8192 tokens |
+| Input cap per call | 24000 tokens | 24000 tokens |
+| `seed` | trial 1: 1405, trial 2: 1406 | not accepted by the service, `null` in the trace |
 
-**سقف‌های اختیاری**، یکسان برای همهٔ معماری‌های هر سناریو:
+**Optional caps**, the same for all architectures of a scenario:
 
-- سناریوی ۱: حداکثر 30 فراخوانی و 200,000 توکن
-- سناریوی ۲: حداکثر 20 فراخوانی و 150,000 توکن
+- Scenario 1: at most 30 calls and 200,000 tokens
+- Scenario 2: at most 20 calls and 150,000 tokens
 
-**ترتیب اجرا** در هر دو سری (تکرار دوم برعکس تکرار اول است تا اثر زمان پخش شود):
-
-</div>
+**Run order** in both sets (trial 2 reverses trial 1, to spread effects of time):
 
 ```text
 s1_A_t1  s1_B_t1  s1_C_t1  s1_C_t2  s1_B_t2  s1_A_t2  s2_B_t1  s2_C_t1  s2_C_t2  s2_B_t2
 ```
 
-<div dir="rtl">
+Scenario 2 starts from an independent copy of the final workspace of the same architecture and trial (checkpoint
+`CP_pre_change`).
 
-سناریوی ۲ روی یک کپی مستقل از فضای کار نهایی همان معماری و همان تکرار شروع می‌شود (Checkpoint با نام `CP_pre_change`).
+## Installation
 
-## نصب
-
-پیش‌نیاز: [uv](https://docs.astral.sh/uv/)، و برای سایت Node.js 22 یا بالاتر با `pnpm`.
-
-</div>
+You need [uv](https://docs.astral.sh/uv/), and for the website Node.js 22 or newer with `pnpm`.
 
 ```powershell
 uv sync
 ```
 
-<div dir="rtl">
+It also works without `uv`: create a Python 3.12 environment, then run `pip install -r requirements.txt` and
+`pip install --no-deps -e .`.
 
-بدون `uv` هم می‌شود: Python 3.12 بسازید و `pip install -r requirements.txt` و بعد `pip install --no-deps -e .` را اجرا کنید.
+## Reproduce the metrics
 
-## بازتولید سنجه‌ها
-
-این دستور به مدل نیاز ندارد و دقیقاً همان `metrics_summary.json` را می‌سازد:
-
-</div>
+This needs no model and writes exactly the same `metrics_summary.json`:
 
 ```powershell
 uv run python starter_kit/evaluate.py --runs-dir runs --logs-dir logs --public-tests starter_kit/tests_public --output metrics_summary.json
 ```
 
-<div dir="rtl">
-
-## دروازهٔ آفلاین و تست‌ها
-
-</div>
+## Offline gate and tests
 
 ```powershell
 uv run pytest -n 6
 ```
 
-<div dir="rtl">
+After an installation with `pip`, plain `pytest` without `-n 6` is enough. The recorded output of the gate, taken before
+the first real run, is `logs/offline_gate.txt`.
 
-اگر با `pip` نصب کرده‌اید، همان `pytest` بدون `-n 6` کافی است.
+## Run the experiments again
 
-خروجی ثبت‌شدهٔ دروازه، که قبل از اولین اجرای واقعی گرفته شده، در `logs/offline_gate.txt` است.
-
-## اجرای دوبارهٔ آزمایش
-
-۱. وزن‌ها را بگیرید (حدود 30 GB) و سرور مدل را بالا بیاورید. باینری `llama.cpp b13638` (نسخهٔ CUDA ویندوز) باید در `.local/llama.cpp` باشد.
-
-</div>
+1. Download the weights (about 30 GB) and start the model server. The binaries of `llama.cpp b13638` (Windows, CUDA)
+   must be in `.local/llama.cpp`.
 
 ```powershell
 uv run python scripts/fetch_model.py
@@ -111,11 +114,9 @@ uv run python scripts/fetch_model.py
 powershell -ExecutionPolicy Bypass -File scripts\serve_local.ps1
 ```
 
-<div dir="rtl">
-
-۲. در یک ترمینال دیگر آزمایش را اجرا و ارزیابی کنید. نام آزمایش همان نام فایل در `configs/experiments` است: `main`، `gemini-flash-lite`، `contract-net`، `contract-net-from-c`، `faulty-peer` و `trading-fee`. برنامه روی اجرای تمام‌شده نمی‌نویسد، مگر با `--overwrite`.
-
-</div>
+2. Run and evaluate an experiment in another terminal. Its name is the name of a file in `configs/experiments`: `main`,
+   `gemini-flash-lite`, `contract-net`, `contract-net-from-c`, `faulty-peer` or `trading-fee`. A finished run is not
+   overwritten unless you pass `--overwrite`.
 
 ```powershell
 uv run teamlab run main
@@ -125,13 +126,16 @@ uv run teamlab run main
 uv run teamlab evaluate main
 ```
 
-<div dir="rtl">
+For the second set, copy `.env.example` to `.env` and put a free Google AI Studio key in it. Keys are never written to
+a trace.
 
-برای سری دوم، فایل `.env.example` را با نام `.env` کپی کنید و کلید رایگان Google AI Studio را در آن بگذارید. کلید هیچ‌وقت در Trace نوشته نمی‌شود.
+The effect of the trading fee on the conservation of cash is checked by:
 
-## سایت و مستندات
+```powershell
+uv run python scripts/check_fee_conservation.py
+```
 
-</div>
+## Website and documentation
 
 ```powershell
 pnpm --dir web install
@@ -141,12 +145,10 @@ pnpm --dir web install
 pnpm --dir web dev
 ```
 
-<div dir="rtl">
+Then open `http://localhost:3003`. The documentation section explains the whole code from zero.
 
-بعد `http://localhost:3003` را باز کنید. بخش «مستندات» همهٔ کد را از صفر توضیح می‌دهد.
+## Use of AI tools
 
-## استفاده از ابزار هوش مصنوعی
-
-پیاده‌سازی و نگارش با کمک Claude Code (Anthropic) انجام شد و پژوهش پیشینه با یک پرامپت deep research (فایل‌های `docs/research/research-prompt.md` و `docs/research/research-report.md`). جزئیات در `ai_chats.md` است.
-
-</div>
+The implementation and the writing were done with the help of Claude Code (Anthropic). The background research used one
+deep research prompt (`docs/research/research-prompt.md` and `docs/research/research-report.md`). Details are in
+`ai_chats.md`.
