@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 772" role="img" aria-label="کارگاه: هر کلاس یک وسیله" font-family="Vazirmatn, sans-serif">
+<rect x="10" y="10" width="1140" height="752" rx="18" fill="var(--warn-bg)"/>
+<g transform="translate(1100,58) scale(0.8)" fill="var(--surface)" stroke="var(--slot-4)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<rect x="-30" y="-34" width="60" height="74" rx="6"/><rect x="-14" y="-42" width="28" height="14" rx="4"/>
+<path d="M-18,-10 l5,5 l8,-10 M2,-10 h17" fill="none"/>
+<path d="M-18,6 l5,5 l8,-10 M2,6 h17" fill="none"/>
+<path d="M-18,22 l5,5 l8,-10 M2,22 h17" fill="none"/>
+</g>
+<text x="1060.0" y="52.0" font-size="19" text-anchor="end" fill="var(--ink)" font-weight="700">ExperimentRunner</text>
+<text x="1060.0" y="79.0" font-size="16" text-anchor="start" fill="var(--ink)" direction="rtl">سرپرست: کارگاه را باز می‌کند، وسیله‌ها را می‌چیند و آخر کار می‌بندد</text>
+<rect x="40" y="116" width="300" height="162" rx="14" fill="var(--surface)" stroke="var(--arch-b)" stroke-width="1.8"/>
+<g transform="translate(190,168)" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-16,-22 v-10 q0,-6 6,-6 h20 q6,0 6,6 v10" fill="none"/>
+<rect x="-54" y="-22" width="108" height="60" rx="8"/><path d="M-54,4 h40 M14,4 h40" fill="none"/>
+<rect x="-14" y="-5" width="28" height="18" rx="4" fill="var(--surface)"/>
+</g>
+<text x="190.0" y="234.0" font-size="17.5" text-anchor="middle" fill="var(--ink)" font-weight="700">TeamContext</text>
+<text x="190.0" y="259.0" font-size="15" text-anchor="middle" fill="var(--muted)" direction="rtl">جعبهٔ شروع: برای همهٔ تیم‌ها یکی</text>
+<rect x="430" y="116" width="300" height="162" rx="14" fill="var(--surface)" stroke="var(--arch-b)" stroke-width="1.8"/>
+<g transform="translate(580,168)" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="-76" y="-38" width="152" height="70" rx="6"/><path d="M-50,32 l-8,12 M50,32 l8,12" fill="none"/>
+<circle cx="-50" cy="-3" r="13" fill="var(--surface)"/>
+<circle cx="0" cy="-3" r="13" fill="var(--surface)"/>
+<circle cx="50" cy="-3" r="13" fill="var(--surface)"/>
+<path d="M-32,-3 h12 m-5,-5 l5,5 l-5,5 M18,-3 h12 m-5,-5 l5,5 l-5,5" fill="none"/>
+</g>
+<text x="580.0" y="234.0" font-size="17.5" text-anchor="middle" fill="var(--ink)" font-weight="700">Architecture</text>
+<text x="580.0" y="259.0" font-size="15" text-anchor="middle" fill="var(--muted)" direction="rtl">تابلوی نوبت: حالا نوبت کیست؟</text>
+<rect x="820" y="116" width="300" height="162" rx="14" fill="var(--surface)" stroke="var(--arch-c)" stroke-width="1.8"/>
+<g transform="translate(970,168)" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="-62" y="-28" width="84" height="56" rx="6"/><path d="M-60,-24 l40,30 l40,-30" fill="none"/>
+<path d="M36,-28 h34 v56 l-6,-5 l-5,5 l-6,-5 l-6,5 l-5,-5 l-6,5 z" fill="var(--surface)"/><path d="M42,-4 l7,7 l13,-15" fill="none"/>
+</g>
+<text x="970.0" y="234.0" font-size="17.5" text-anchor="middle" fill="var(--ink)" font-weight="700">HandoffDesk</text>
+<text x="970.0" y="259.0" font-size="15" text-anchor="middle" fill="var(--muted)" direction="rtl">دبیرخانه: تحویل و رسید</text>
+<rect x="40" y="344" width="300" height="162" rx="14" fill="var(--surface)" stroke="var(--arch-d)" stroke-width="1.8"/>
+<g transform="translate(190,396)" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-22,-38 q-14,4 -14,20 q0,30 28,48 q20,14 34,2 l-10,-20 l-14,5 q-12,-8 -16,-24 l10,-9 z"/><path d="M14,-26 q16,4 20,20 M10,-10 q8,2 10,10" fill="none"/>
+</g>
+<text x="190.0" y="462.0" font-size="17.5" text-anchor="middle" fill="var(--ink)" font-weight="700">LLMGateway</text>
+<text x="190.0" y="487.0" font-size="15" text-anchor="middle" fill="var(--muted)" direction="rtl">تلفن به مدل: اشغال بود؟ دوباره بگیر</text>
+<rect x="430" y="344" width="300" height="162" rx="14" fill="var(--surface)" stroke="var(--arch-c)" stroke-width="1.8"/>
+<g transform="translate(580,396)" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-34,42 q0,-36 34,-36 q34,0 34,36 z"/><circle cx="0" cy="-16" r="18"/>
+<path d="M30,-34 h56 q6,0 6,6 v18 q0,6 -6,6 h-42 l-12,10 v-10 q-8,0 -8,-6 v-18 q0,-6 6,-6 z" fill="var(--surface)"/>
+<path d="M36,-24 h42 M36,-14 h28" fill="none"/>
+</g>
+<text x="580.0" y="462.0" font-size="17.5" text-anchor="middle" fill="var(--ink)" font-weight="700">Agent</text>
+<text x="580.0" y="487.0" font-size="15" text-anchor="middle" fill="var(--muted)" direction="rtl">کارگر: فکر می‌کند و دستور می‌دهد</text>
+<rect x="820" y="344" width="300" height="162" rx="14" fill="var(--surface)" stroke="var(--arch-c)" stroke-width="1.8"/>
+<g transform="translate(970,396)" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-92,8 h184 l-10,14 h-164 z"/><path d="M-70,22 v22 M70,22 v22" fill="none"/>
+<path d="M-72,-34 h20 l8,8 v30 h-28 z" fill="var(--surface)"/><path d="M-66,-14 h14 M-66,-5 h14" fill="none"/>
+<path d="M-34,-34 h20 l8,8 v30 h-28 z" fill="var(--surface)"/><path d="M-28,-14 h14 M-28,-5 h14" fill="none"/>
+<path d="M4,-34 h20 l8,8 v30 h-28 z" fill="var(--surface)"/><path d="M10,-14 h14 M10,-5 h14" fill="none"/>
+<path d="M52,-18 v-7 q0,-9 9,-9 q9,0 9,9 v7" fill="none"/><rect x="46" y="-18" width="30" height="22" rx="4"/>
+</g>
+<text x="970.0" y="462.0" font-size="17.5" text-anchor="middle" fill="var(--ink)" font-weight="700">Workbench</text>
+<text x="970.0" y="487.0" font-size="15" text-anchor="middle" fill="var(--muted)" direction="rtl">میز کار: فایل‌ها، تست و قفل</text>
+<rect x="40" y="572" width="300" height="162" rx="14" fill="var(--surface)" stroke="var(--arch-c)" stroke-width="1.8"/>
+<g transform="translate(190,624)" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-32,-40 h46 l18,18 v62 h-64 z"/><path d="M14,-40 v18 h18" fill="none"/>
+<path d="M-20,-12 h40" fill="none"/>
+<path d="M-20,2 h40" fill="none"/>
+<path d="M-20,16 h26" fill="none"/>
+</g>
+<text x="190.0" y="690.0" font-size="17.5" text-anchor="middle" fill="var(--ink)" font-weight="700">briefing()</text>
+<text x="190.0" y="715.0" font-size="15" text-anchor="middle" fill="var(--muted)" direction="rtl">برگهٔ کار: چه می‌بینی و چه باید بکنی</text>
+<rect x="430" y="572" width="300" height="162" rx="14" fill="var(--surface)" stroke="var(--arch-c)" stroke-width="1.8"/>
+<g transform="translate(580,624)" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-52,-36 q22,2 34,-6 q12,8 34,6 q4,52 -34,76 q-38,-24 -34,-76 z" transform="translate(-8,0)"/>
+<path d="M-34,-8 h16 M-34,4 h16 M-34,16 h16" transform="translate(0,0)" fill="none"/>
+<path d="M44,-22 a24,24 0 1 1 -14,42 M44,-22 l12,-4 M44,-22 l7,10" fill="none"/>
+</g>
+<text x="580.0" y="690.0" font-size="17.5" text-anchor="middle" fill="var(--ink)" font-weight="700">LoopGuard</text>
+<text x="580.0" y="715.0" font-size="15" text-anchor="middle" fill="var(--muted)" direction="rtl">نگهبان: سه تکرار بی‌اثر، پایان</text>
+<rect x="820" y="572" width="300" height="162" rx="14" fill="var(--surface)" stroke="var(--control)" stroke-width="1.8"/>
+<g transform="translate(970,624)" fill="var(--raised)" stroke="var(--muted)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0,-26 q-26,-12 -62,-6 v60 q36,-6 62,6 q26,-12 62,-6 v-60 q-36,-6 -62,6 z"/><path d="M0,-26 v60" fill="none"/>
+<path d="M-50,-12 q22,-4 38,2 M12,-10 q16,-6 38,-2" fill="none"/>
+<path d="M-50,0 q22,-4 38,2 M12,2 q16,-6 38,-2" fill="none"/>
+<path d="M-50,12 q22,-4 38,2 M12,14 q16,-6 38,-2" fill="none"/>
+</g>
+<text x="970.0" y="690.0" font-size="17.5" text-anchor="middle" fill="var(--ink)" font-weight="700">TraceLogger</text>
+<text x="970.0" y="715.0" font-size="15" text-anchor="middle" fill="var(--muted)" direction="rtl">دفتر رویداد: هر اتفاق، یک خط</text>
+<path d="M340.0,197.0 L421.0,197.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="430.0,197.0 420.9,192.9 420.9,201.1" fill="var(--arch-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="385.0" y="190.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">می‌دهد به</text>
+<path d="M730.0,197.0 L811.0,197.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="820.0,197.0 810.9,192.9 810.9,201.1" fill="var(--arch-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="775.0" y="190.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">سند آماده</text>
+<path d="M580.0,278.0 L580.0,335.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="580.0,344.0 584.1,334.9 575.9,334.9" fill="var(--arch-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="624.0" y="315.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">نوبت توست</text>
+<path d="M421.0,424.0 L349.0,424.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8"/>
+<polygon points="340.0,424.0 349.1,428.1 349.1,419.9" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<polygon points="430.0,424.0 420.9,419.9 420.9,428.1" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="385.0" y="417.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">متن</text>
+<path d="M739.0,424.0 L811.0,424.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="820.0,424.0 810.9,419.9 810.9,428.1" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<polygon points="730.0,424.0 739.1,428.1 739.1,419.9" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="775.0" y="417.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">دستور</text>
+<path d="M340.0,652.0 L375.0,652.0 Q385.0,652.0 385.0,642.0 L385.0,549.0 Q385.0,539.0 395.0,539.0 L500.0,539.0 Q510.0,539.0 510.0,529.0 L510.0,515.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="510.0,506.0 505.9,515.1 514.1,515.1" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="454.5" y="532.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">بخوان</text>
+<path d="M880.0,506.0 L880.0,529.0 Q880.0,539.0 870.0,539.0 L700.0,539.0 Q690.0,539.0 690.0,549.0 L690.0,563.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="690.0,572.0 694.1,562.9 685.9,562.9" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="785.0" y="532.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">هر گام</text>
+<path d="M1000.0,506.0 L1000.0,563.0" fill="none" stroke="var(--muted)" stroke-width="1.8"/>
+<polygon points="1000.0,572.0 1004.1,562.9 995.9,562.9" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.6"/>
+<text x="1024.0" y="543.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">ثبت</text>
+</svg>

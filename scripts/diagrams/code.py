@@ -1,62 +1,55 @@
-"""Figures about the code. The dependency matrix is computed from the real imports."""
+"""Figures about the code. Layers and dependencies come from the module catalogue and the real imports."""
 
 from __future__ import annotations
 
-import ast
-from pathlib import Path
+import math
+import textwrap
 
-from diagrams.canvas import Canvas
-
-PACKAGE = Path(__file__).resolve().parents[2] / "src" / "teamlab"
+from diagrams.canvas import TONES, Canvas
+from diagrams.modules import LAYERS, MODULES, imports
 
 
 def layers() -> Canvas:
-    c = Canvas(1100, 676)
-    rows = [
-        ("a", "ورودی", ["cli.py"], "دستور run و evaluate"),
-        (
-            "warn",
-            "آزمایش",
-            ["experiments/plan.py", "experiments/runner.py", "evaluation/report_data.py"],
-            "چه چیزی، با چه ترتیبی، با چه سقفی",
-        ),
-        (
-            "b",
-            "معماری‌ها",
-            ["single_agent", "free_text_team", "sop_pipeline", "contract_net", "faulty_peer"],
-            "چه کسی، چه وقت، با چه کسی حرف می‌زند",
-        ),
-        (
-            "c",
-            "هسته",
-            ["agent", "actions", "workbench", "handoff", "guards", "prompts"],
-            "یک عامل چطور یک گام برمی‌دارد",
-        ),
-        ("d", "مدل زبانی", ["llm/gateway.py", "llm/profiles.py"], "یک در به هر مدل، لوکال یا API"),
-        (
-            "grey",
-            "ابزار درس",
-            ["toolkit.py", "evaluate.py", "tests_public"],
-            "بدون هیچ تغییری، فقط از راه harness.py",
-        ),
-    ]
-    for i, (tone, title, modules, note) in enumerate(rows):
-        y = 14 + i * 104
-        c.band(10, y, 1080, 90, tone)
-        c.text(1070, y + 40, title, size=18, bold=True, anchor="end")
-        c.text(1070, y + 66, note, size=14.5, muted=True, anchor="end")
-        room = 760
-        gap = 10
-        width = min(230, (room - gap * (len(modules) - 1)) / len(modules))
-        for j, module in enumerate(modules):
-            size = 14.5 if width > 130 else 13
-            c.box(26 + j * (width + gap), y + 20, width, 50, module, tone="plain", size=size)
+    """The building: one floor per layer, one card per module with its job."""
+    imports()  # fails when an import points upwards, so the caption below is always true
+    left, right, per_row = 70, 1110, 4
+    width, height, gap = 196, 60, 8
+    floors = [[module for module in MODULES if module.layer == layer.id] for layer in LAYERS]
+    rows = [math.ceil(len(cards) / per_row) for cards in floors]
+    c = Canvas(1120, 20 + sum(rows) * (height + gap) + len(LAYERS) * 26 + 130)
+    y = 10
+    for layer, cards, count in zip(LAYERS, floors, rows, strict=True):
+        floor = count * (height + gap) + 16
+        c.band(left, y, right - left, floor, layer.tone)
+        question = textwrap.wrap(layer.question, 24)
+        top = y + floor / 2 + 2 - 11 * len(question)
+        c.text(right - 16, top, layer.title, size=19, bold=True, anchor="end")
+        for k, line in enumerate(question):
+            c.text(right - 16, top + 25 + 22 * k, line, size=15, muted=True, anchor="end")
+        for j, module in enumerate(cards):
+            row, column = divmod(j, per_row)
+            x = right - 214 - width - column * (width + gap)  # right to left, like the text
+            title = "__init__" if module.name == "architectures" else module.name.split(".")[-1]
+            top = y + 12 + row * (height + gap)
+            c.box(x, top, width, height, title, module.role, tone="plain", size=16)
+        y += floor + 10
+    c.band(left, y, right - left, 58, "grey")
+    c.raw(
+        f'<rect x="{left}" y="{y}" width="{right - left}" height="58" rx="14" fill="none" '
+        'stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4"/>'
+    )
+    c.text(right - 16, y + 36, "زمین: ابزار درس، دست‌نخورده", size=17, bold=True, anchor="end")
+    c.text(left + 16, y + 36, "starter_kit: toolkit.py, evaluate.py, tests_public", size=15.5, anchor="start")
+    c.arrow((40, 12), (40, y + 56), tone="c")
+    c.raw(
+        f'<text transform="translate(27,{(y + 56) / 2}) rotate(-90)" font-size="17" text-anchor="middle" '
+        'font-weight="700" fill="var(--ink)" direction="rtl">استفاده فقط رو به پایین</text>'
+    )
     c.text(
-        550,
-        656,
-        "هر لایه فقط لایه‌های پایین‌تر از خودش را می‌شناسد؛ هیچ فلشی رو به بالا نیست",
-        size=16,
-        bold=True,
+        (left + right) / 2,
+        y + 92,
+        "هر طبقه فقط از طبقه‌های پایین‌تر و هم‌طبقه‌های خودش استفاده می‌کند.",
+        size=16.5,
     )
     return c
 
@@ -87,77 +80,34 @@ def surroundings() -> Canvas:
 
 def dependencies() -> Canvas:
     """Row uses column. A mark above the diagonal would mean that a lower layer knows an upper one."""
-    order = [
-        "harness",
-        "core.errors",
-        "core.actions",
-        "core.guards",
-        "core.workbench",
-        "core.prompts",
-        "core.handoff",
-        "llm.gateway",
-        "llm.profiles",
-        "core.agent",
-        "architectures.artifacts",
-        "architectures.base",
-        "architectures.single_agent",
-        "architectures.free_text_team",
-        "architectures.sop_pipeline",
-        "architectures.contract_net",
-        "architectures.faulty_peer",
-        "architectures",
-        "experiments.plan",
-        "experiments.runner",
-        "evaluation.report_data",
-        "cli",
-    ]
-    tones = {
-        "harness": "grey",
-        "core": "c",
-        "llm": "d",
-        "architectures": "b",
-        "experiments": "warn",
-        "evaluation": "warn",
-        "cli": "a",
-    }
-    used = {name: _imports(name) for name in order}
-    unknown = {target for targets in used.values() for target in targets} - set(order)
-    missing = {n for n in _modules() if n not in order}
-    if unknown or missing:
-        raise ValueError(f"update the module order in code.dependencies: {unknown | missing}")
-    cell, left, top = 28, 230, 128
+    used = imports()
+    order = [module.name for module in MODULES]
+    tone_of = {layer.id: layer.tone for layer in LAYERS}
+    tones = {module.name: tone_of[module.layer] for module in MODULES}
+    cell, left, top = 28, 232, 128
     size = len(order) * cell
     c = Canvas(left + size + 30, top + size + 62)
     for i, name in enumerate(order):
-        tone = tones[name.split(".")[0]]
         y, x = top + i * cell, left + i * cell
-        c.band(10, y + 1, left - 14 + size, cell - 2, tone if i % 2 == 0 else "plain", radius=4)
-        c.text(left - 14, y + 18, name.replace("architectures", "arch"), size=14.5, anchor="end")
+        c.band(10, y + 1, left - 14 + size, cell - 2, tones[name], radius=4)
+        c.text(
+            left - 14,
+            y + 18,
+            f"{name}.__init__" if name == "architectures" else name,
+            size=14.5,
+            anchor="end",
+        )
         c.raw(
-            f'<text transform="translate({x + 18},{top - 8}) rotate(-60)" font-size="12.5" fill="var(--muted)">{name.split(".")[-1]}</text>'
+            f'<text transform="translate({x + 18},{top - 8}) rotate(-60)" font-size="12.5" '
+            f'fill="var(--muted)">{name.split(".")[-1]}</text>'
         )
         c.raw(
             f'<rect x="{x + 2}" y="{y + 2}" width="{cell - 4}" height="{cell - 4}" rx="4" fill="var(--control)"/>'
         )
-    for i, name in enumerate(order):
         for target in used[name]:
-            j = order.index(target)
-            color = (
-                "var(--bad)"
-                if j > i
-                else {
-                    "grey": "var(--arch-neutral)",
-                    "c": "var(--arch-c)",
-                    "d": "var(--arch-d)",
-                    "b": "var(--arch-b)",
-                    "warn": "var(--slot-4)",
-                }[tones[target.split(".")[0]]]
-            )
-            c.raw(
-                f'<circle cx="{left + j * cell + cell / 2}" cy="{top + i * cell + cell / 2}" r="7.5" fill="{color}"/>'
-            )
-    if any(order.index(t) > i for i, n in enumerate(order) for t in used[n]):
-        raise ValueError("an import points from a lower layer to an upper one")
+            center = left + order.index(target) * cell + cell / 2
+            color = "var(--arch-neutral)" if tones[target] == "grey" else TONES[tones[target]][1]
+            c.raw(f'<circle cx="{center}" cy="{y + cell / 2}" r="7.5" fill="{color}"/>')
     c.text(
         (left + size) / 2,
         top + size + 32,
@@ -165,26 +115,6 @@ def dependencies() -> Canvas:
         size=16,
     )
     return c
-
-
-def _modules() -> set[str]:
-    names = set()
-    for path in PACKAGE.rglob("*.py"):
-        parts = path.relative_to(PACKAGE).with_suffix("").parts
-        if parts[-1] == "__init__":
-            if "import" in path.read_text(encoding="utf-8"):
-                names.add(".".join(parts[:-1]))
-        else:
-            names.add(".".join(parts))
-    return names
-
-
-def _imports(name: str) -> set[str]:
-    path = PACKAGE / Path(*name.split("."))
-    file = path / "__init__.py" if path.is_dir() else path.with_suffix(".py")
-    tree = ast.parse(file.read_text(encoding="utf-8"))
-    found = {node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom) and node.module}
-    return {m.removeprefix("teamlab.") for m in found if m.startswith("teamlab.")} - {name}
 
 
 def classes() -> Canvas:

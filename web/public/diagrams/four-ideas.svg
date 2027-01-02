@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 830" role="img" aria-label="شیءگرایی در چهار شکل" font-family="Vazirmatn, sans-serif">
+<rect x="590" y="10" width="560" height="400" rx="18" fill="var(--warn-bg)"/>
+<text x="1130.0" y="46.0" font-size="19" text-anchor="start" fill="var(--ink)" font-weight="700" direction="rtl">1. کلاس و شیء</text>
+<text x="1130.0" y="74.0" font-size="15" text-anchor="start" fill="var(--muted)" direction="rtl">یک نقشه، چند شیء؛ هر شیء حافظهٔ خودش را دارد</text>
+<rect x="10" y="10" width="560" height="400" rx="18" fill="var(--note-b)"/>
+<text x="550.0" y="46.0" font-size="19" text-anchor="start" fill="var(--ink)" font-weight="700" direction="rtl">2. ارث‌بری</text>
+<text x="550.0" y="74.0" font-size="15" text-anchor="start" fill="var(--muted)" direction="rtl">مادر ترتیب کار را می‌نویسد، فرزند جای خالی را پر می‌کند</text>
+<rect x="590" y="420" width="560" height="400" rx="18" fill="var(--note-c)"/>
+<text x="1130.0" y="456.0" font-size="19" text-anchor="start" fill="var(--ink)" font-weight="700" direction="rtl">3. چندریختی</text>
+<text x="1130.0" y="484.0" font-size="15" text-anchor="start" fill="var(--muted)" direction="rtl">یک صدا زدن، چند رفتار</text>
+<rect x="10" y="420" width="560" height="400" rx="18" fill="var(--note-d)"/>
+<text x="550.0" y="456.0" font-size="19" text-anchor="start" fill="var(--ink)" font-weight="700" direction="rtl">4. توافق (⁦Protocol⁩)</text>
+<text x="550.0" y="484.0" font-size="15" text-anchor="start" fill="var(--muted)" direction="rtl">مهم نیست چه هستی؛ مهم این است که چه بلدی</text>
+<rect x="740" y="102" width="260" height="100" rx="10" fill="var(--surface)" stroke="var(--control)" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="870.0" y="134.2" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">class Agent</text>
+<text x="870.0" y="161.0" font-size="14.5" text-anchor="middle" fill="var(--muted)">role, memory</text>
+<text x="870.0" y="182.8" font-size="14.5" text-anchor="middle" fill="var(--muted)">step(), decide(), act()</text>
+<rect x="610" y="292" width="166" height="88" rx="10" fill="var(--warn-bg)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<text x="693.0" y="319.4" font-size="16" text-anchor="middle" fill="var(--ink)" font-weight="700">architect</text>
+<text x="693.0" y="344.5" font-size="13.5" text-anchor="middle" fill="var(--muted)" direction="rtl">نقش خودش را دارد</text>
+<text x="693.0" y="364.7" font-size="13.5" text-anchor="middle" fill="var(--muted)" direction="rtl">حافظه ندارد</text>
+<path d="M870.0,202.0 L870.0,236.0 Q870.0,246.0 860.0,246.0 L703.0,246.0 Q693.0,246.0 693.0,256.0 L693.0,283.0" fill="none" stroke="var(--slot-4)" stroke-width="1.8"/>
+<polygon points="693.0,292.0 697.1,282.9 688.9,282.9" fill="var(--slot-4)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<rect x="787" y="292" width="166" height="88" rx="10" fill="var(--warn-bg)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<text x="870.0" y="319.4" font-size="16" text-anchor="middle" fill="var(--ink)" font-weight="700">engineer1</text>
+<text x="870.0" y="344.5" font-size="13.5" text-anchor="middle" fill="var(--muted)" direction="rtl">نقش خودش را دارد</text>
+<text x="870.0" y="364.7" font-size="13.5" text-anchor="middle" fill="var(--muted)" direction="rtl">یک گام آخر</text>
+<path d="M870.0,202.0 L870.0,246.0 Q870.0,246.0 870.0,246.0 L870.0,246.0 Q870.0,246.0 870.0,246.0 L870.0,283.0" fill="none" stroke="var(--slot-4)" stroke-width="1.8"/>
+<polygon points="870.0,292.0 874.1,282.9 865.9,282.9" fill="var(--slot-4)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<rect x="964" y="292" width="166" height="88" rx="10" fill="var(--warn-bg)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<text x="1047.0" y="319.4" font-size="16" text-anchor="middle" fill="var(--ink)" font-weight="700">qa</text>
+<text x="1047.0" y="344.5" font-size="13.5" text-anchor="middle" fill="var(--muted)" direction="rtl">نقش خودش را دارد</text>
+<text x="1047.0" y="364.7" font-size="13.5" text-anchor="middle" fill="var(--muted)" direction="rtl">حافظه ندارد</text>
+<path d="M870.0,202.0 L870.0,236.0 Q870.0,246.0 880.0,246.0 L1037.0,246.0 Q1047.0,246.0 1047.0,256.0 L1047.0,283.0" fill="none" stroke="var(--slot-4)" stroke-width="1.8"/>
+<polygon points="1047.0,292.0 1051.1,282.9 1042.9,282.9" fill="var(--slot-4)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<text x="884.0" y="232.0" font-size="14.5" text-anchor="end" fill="var(--muted)" direction="rtl">ساختن سه شیء از یک کلاس</text>
+<rect x="140" y="98" width="300" height="158" rx="12" fill="var(--surface)" stroke="var(--arch-b)" stroke-width="1.8"/>
+<text x="290.0" y="122.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" font-style="italic">Architecture</text>
+<rect x="156" y="132" width="268" height="32" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="290.0" y="151.3" font-size="14.5" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">⁦run()⁩: شروع</text>
+<rect x="156" y="171" width="268" height="34" rx="10" fill="var(--surface)" stroke="var(--control)" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="290.0" y="191.3" font-size="14.5" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">⁦build_graph()⁩: جای خالی</text>
+<rect x="156" y="212" width="268" height="32" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="290.0" y="231.3" font-size="14.5" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">⁦run()⁩: پایان</text>
+<rect x="30" y="316" width="166" height="72" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="113.0" y="346.1" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="700">SingleAgent</text>
+<text x="113.0" y="369.3" font-size="12.5" text-anchor="middle" fill="var(--muted)" direction="rtl">⁦build_graph()⁩: یک حلقه</text>
+<path d="M113.0,316.0 L113.0,296.0 Q113.0,286.0 123.0,286.0 L280.0,286.0 Q290.0,286.0 290.0,276.0 L290.0,265.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="290.0,256.0 283.8,267.4 296.2,267.4" fill="var(--surface)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<rect x="207" y="316" width="166" height="72" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="290.0" y="346.1" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="700">FreeTextTeam</text>
+<text x="290.0" y="369.3" font-size="12.5" text-anchor="middle" fill="var(--muted)" direction="rtl">⁦build_graph()⁩: تابلوی پیام</text>
+<path d="M290.0,316.0 L290.0,286.0 Q290.0,286.0 290.0,286.0 L290.0,286.0 Q290.0,286.0 290.0,286.0 L290.0,265.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="290.0,256.0 283.8,267.4 296.2,267.4" fill="var(--surface)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<rect x="384" y="316" width="166" height="72" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="467.0" y="346.1" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="700">SopPipeline</text>
+<text x="467.0" y="369.3" font-size="12.5" text-anchor="middle" fill="var(--muted)" direction="rtl">⁦build_graph()⁩: خط تولید</text>
+<path d="M467.0,316.0 L467.0,296.0 Q467.0,286.0 457.0,286.0 L300.0,286.0 Q290.0,286.0 290.0,276.0 L290.0,265.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="290.0,256.0 283.8,267.4 296.2,267.4" fill="var(--surface)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<rect x="700" y="516" width="340" height="66" rx="10" fill="var(--surface)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="870.0" y="542.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">team_class(context).run()</text>
+<text x="870.0" y="568.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">همین یک خط برای همهٔ تیم‌ها</text>
+<rect x="610" y="670" width="166" height="74" rx="10" fill="var(--note-a)" stroke="var(--arch-a)" stroke-width="1.6"/>
+<text x="693.0" y="700.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">A</text>
+<text x="693.0" y="726.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">یک نفر کار می‌کند</text>
+<path d="M870.0,582.0 L870.0,616.0 Q870.0,626.0 860.0,626.0 L703.0,626.0 Q693.0,626.0 693.0,636.0 L693.0,661.0" fill="none" stroke="var(--arch-a)" stroke-width="1.8"/>
+<polygon points="693.0,670.0 697.1,660.9 688.9,660.9" fill="var(--arch-a)" stroke="var(--arch-a)" stroke-width="1.6"/>
+<rect x="787" y="670" width="166" height="74" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="870.0" y="700.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">B</text>
+<text x="870.0" y="726.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">سه نفر حرف می‌زنند</text>
+<path d="M870.0,582.0 L870.0,626.0 Q870.0,626.0 870.0,626.0 L870.0,626.0 Q870.0,626.0 870.0,626.0 L870.0,661.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="870.0,670.0 874.1,660.9 865.9,660.9" fill="var(--arch-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<rect x="964" y="670" width="166" height="74" rx="10" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="1047.0" y="700.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">C</text>
+<text x="1047.0" y="726.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">خط تولید راه می‌افتد</text>
+<path d="M870.0,582.0 L870.0,616.0 Q870.0,626.0 880.0,626.0 L1037.0,626.0 Q1047.0,626.0 1047.0,636.0 L1047.0,661.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="1047.0,670.0 1051.1,660.9 1042.9,660.9" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="870.0" y="784.0" font-size="15" text-anchor="middle" fill="var(--muted)" direction="rtl">تیم تازه اضافه شود، این خط عوض نمی‌شود</text>
+<rect x="30" y="516" width="150" height="62" rx="10" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="105.0" y="540.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">Agent</text>
+<text x="105.0" y="566.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">متن می‌خواهد</text>
+<rect x="215" y="516" width="150" height="62" rx="10" fill="var(--surface)" stroke="var(--control)" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="290.0" y="540.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" font-style="italic">ChatModel</text>
+<text x="290.0" y="566.9" font-size="14.5" text-anchor="middle" fill="var(--muted)">chat()</text>
+<rect x="400" y="516" width="150" height="62" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="475.0" y="540.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">LLMGateway</text>
+<text x="475.0" y="566.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">⁦chat()⁩ دارد</text>
+<path d="M180.0,547.0 L206.0,547.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="215.0,547.0 205.9,542.9 205.9,551.1" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<path d="M400.0,547.0 L374.0,547.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8" stroke-dasharray="6 4"/>
+<polygon points="365.0,547.0 376.4,553.2 376.4,540.8" fill="var(--surface)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<rect x="190" y="652" width="200" height="52" rx="10" fill="var(--surface)" stroke="var(--control)" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="290.0" y="681.9" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700" font-style="italic">client</text>
+<path d="M475.0,578.0 L475.0,668.0 Q475.0,678.0 465.0,678.0 L399.0,678.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8"/>
+<polygon points="390.0,678.0 399.1,682.1 399.1,673.9" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="466.0" y="620.0" font-size="14.5" text-anchor="start" fill="var(--muted)" direction="rtl">کلاینت را از بیرون می‌گیرد</text>
+<rect x="30" y="742" width="166" height="62" rx="10" fill="var(--raised)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="113.0" y="766.8" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700">MockLLMClient</text>
+<text x="113.0" y="791.0" font-size="13.0" text-anchor="middle" fill="var(--muted)" direction="rtl">در تست</text>
+<rect x="207" y="742" width="166" height="62" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="290.0" y="766.8" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700">Qwen4</text>
+<text x="290.0" y="791.0" font-size="13.0" text-anchor="middle" fill="var(--muted)" direction="rtl">روی لپ‌تاپ</text>
+<rect x="384" y="742" width="166" height="62" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="467.0" y="766.8" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700">Gemini</text>
+<text x="467.0" y="791.0" font-size="13.0" text-anchor="middle" fill="var(--muted)" direction="rtl">روی اینترنت</text>
+<path d="M113.0,742.0 L113.0,732.5 Q113.0,723.0 122.5,723.0 L285.0,723.0 Q290.0,723.0 290.0,718.0 L290.0,713.0" fill="none" stroke="var(--muted)" stroke-width="1.8"/>
+<polygon points="290.0,704.0 285.9,713.1 294.1,713.1" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.6"/>
+<path d="M290.0,742.0 L290.0,723.0 Q290.0,723.0 290.0,723.0 L290.0,723.0 Q290.0,723.0 290.0,723.0 L290.0,713.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8"/>
+<polygon points="290.0,704.0 285.9,713.1 294.1,713.1" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<path d="M467.0,742.0 L467.0,732.5 Q467.0,723.0 457.5,723.0 L295.0,723.0 Q290.0,723.0 290.0,718.0 L290.0,713.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8"/>
+<polygon points="290.0,704.0 285.9,713.1 294.1,713.1" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+</svg>

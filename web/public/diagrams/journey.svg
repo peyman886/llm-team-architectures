@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 608" role="img" aria-label="سفر یک گام بین لایه‌ها" font-family="Vazirmatn, sans-serif">
+<line x1="78" x2="78" y1="60" y2="592" stroke="var(--control)" stroke-width="1.6" stroke-dasharray="3 6"/>
+<rect x="14" y="14" width="128" height="46" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="78.0" y="40.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700">SopPipeline</text>
+<line x1="220" x2="220" y1="60" y2="592" stroke="var(--control)" stroke-width="1.6" stroke-dasharray="3 6"/>
+<rect x="156" y="14" width="128" height="46" rx="10" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="220.0" y="40.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700">Agent</text>
+<line x1="362" x2="362" y1="60" y2="592" stroke="var(--control)" stroke-width="1.6" stroke-dasharray="3 6"/>
+<rect x="298" y="14" width="128" height="46" rx="10" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="362.0" y="40.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700">prompts</text>
+<line x1="504" x2="504" y1="60" y2="592" stroke="var(--control)" stroke-width="1.6" stroke-dasharray="3 6"/>
+<rect x="440" y="14" width="128" height="46" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="504.0" y="40.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700">LLMGateway</text>
+<line x1="646" x2="646" y1="60" y2="592" stroke="var(--control)" stroke-width="1.6" stroke-dasharray="3 6"/>
+<rect x="582" y="14" width="128" height="46" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="646.0" y="40.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">مدل</text>
+<line x1="788" x2="788" y1="60" y2="592" stroke="var(--control)" stroke-width="1.6" stroke-dasharray="3 6"/>
+<rect x="724" y="14" width="128" height="46" rx="10" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="788.0" y="40.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700">actions</text>
+<line x1="930" x2="930" y1="60" y2="592" stroke="var(--control)" stroke-width="1.6" stroke-dasharray="3 6"/>
+<rect x="866" y="14" width="128" height="46" rx="10" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="930.0" y="40.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700">Workbench</text>
+<line x1="1072" x2="1072" y1="60" y2="592" stroke="var(--control)" stroke-width="1.6" stroke-dasharray="3 6"/>
+<rect x="1008" y="14" width="128" height="46" rx="10" fill="var(--raised)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="1072.0" y="40.6" font-size="15.5" text-anchor="middle" fill="var(--ink)" font-weight="700" direction="rtl">ابزار درس</text>
+<path d="M78.0,110.0 L211.0,110.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="220.0,110.0 210.9,105.9 210.9,114.1" fill="var(--arch-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<rect x="75" y="86" width="147" height="20" fill="var(--surface)"/>
+<text x="149.0" y="102.0" font-size="14.5" text-anchor="middle" fill="var(--ink)" direction="rtl">1. ⁦step⁩: باگ را رفع کن</text>
+<path d="M220.0,154.0 L353.0,154.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="362.0,154.0 352.9,149.9 352.9,158.1" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<rect x="238" y="130" width="105" height="20" fill="var(--surface)"/>
+<text x="291.0" y="146.0" font-size="14.5" text-anchor="middle" fill="var(--ink)" direction="rtl">2. پیام را بساز</text>
+<path d="M220.0,198.0 L495.0,198.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8"/>
+<polygon points="504.0,198.0 494.9,193.9 494.9,202.1" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<rect x="336" y="174" width="53" height="20" fill="var(--surface)"/>
+<text x="362.0" y="190.0" font-size="14.5" text-anchor="middle" fill="var(--ink)">3. chat</text>
+<path d="M504.0,242.0 L637.0,242.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8"/>
+<polygon points="646.0,242.0 636.9,237.9 636.9,246.1" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<rect x="507" y="218" width="136" height="20" fill="var(--surface)"/>
+<text x="575.0" y="234.0" font-size="14.5" text-anchor="middle" fill="var(--ink)" direction="rtl">4. ورودی: 8,259 توکن</text>
+<path d="M646.0,286.0 L229.0,286.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8" stroke-dasharray="6 4"/>
+<polygon points="220.0,286.0 229.1,290.1 229.1,281.9" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<rect x="356" y="262" width="154" height="20" fill="var(--surface)"/>
+<text x="433.0" y="278.0" font-size="14.5" text-anchor="middle" fill="var(--ink)" direction="rtl">5. متن جواب: 1,113 توکن</text>
+<path d="M220.0,330.0 L779.0,330.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="788.0,330.0 778.9,325.9 778.9,334.1" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<rect x="411" y="306" width="186" height="20" fill="var(--surface)"/>
+<text x="504.0" y="322.0" font-size="14.5" text-anchor="middle" fill="var(--ink)" direction="rtl">6. ⁦parse_reply⁩: متن را بفهم</text>
+<path d="M788.0,374.0 L229.0,374.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8" stroke-dasharray="6 4"/>
+<polygon points="220.0,374.0 229.1,378.1 229.1,369.9" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<rect x="383" y="350" width="241" height="20" fill="var(--surface)"/>
+<text x="504.0" y="366.0" font-size="14.5" text-anchor="middle" fill="var(--ink)" direction="rtl">7. دو دستور: ⁦write_file⁩ و ⁦run_tests⁩</text>
+<path d="M220.0,418.0 L921.0,418.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="930.0,418.0 920.9,413.9 920.9,422.1" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<rect x="481" y="394" width="188" height="20" fill="var(--surface)"/>
+<text x="575.0" y="410.0" font-size="14.5" text-anchor="middle" fill="var(--ink)" direction="rtl">8. ⁦execute⁩: هر دو را اجرا کن</text>
+<path d="M930.0,462.0 L1063.0,462.0" fill="none" stroke="var(--muted)" stroke-width="1.8"/>
+<polygon points="1072.0,462.0 1062.9,457.9 1062.9,466.1" fill="var(--muted)" stroke="var(--muted)" stroke-width="1.6"/>
+<rect x="954" y="438" width="94" height="20" fill="var(--surface)"/>
+<text x="1001.0" y="454.0" font-size="14.5" text-anchor="middle" fill="var(--ink)" direction="rtl">9. نوشتن فایل</text>
+<path d="M930.0,506.0 L229.0,506.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8" stroke-dasharray="6 4"/>
+<polygon points="220.0,506.0 229.1,510.1 229.1,501.9" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<rect x="388" y="482" width="373" height="20" fill="var(--surface)"/>
+<text x="575.0" y="498.0" font-size="14.5" text-anchor="middle" fill="var(--ink)" direction="rtl">10. فایل ذخیره شد؛ ⁦run_tests⁩ رد شد، چون کار این نقش نیست</text>
+<path d="M220.0,550.0 L87.0,550.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8" stroke-dasharray="6 4"/>
+<polygon points="78.0,550.0 87.1,554.1 87.1,545.9" fill="var(--arch-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<rect x="86" y="526" width="127" height="20" fill="var(--surface)"/>
+<text x="149.0" y="542.0" font-size="14.5" text-anchor="middle" fill="var(--ink)" direction="rtl">11. ⁦Step⁩: نتیجه‌ها</text>
+</svg>

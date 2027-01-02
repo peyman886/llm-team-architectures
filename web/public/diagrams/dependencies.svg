@@ -1,161 +1,162 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 876 806" role="img" aria-label="وابستگی ماژول‌ها" font-family="Vazirmatn, sans-serif">
-<rect x="10" y="129" width="832" height="26" rx="4" fill="var(--raised)"/>
-<text x="216.0" y="146.0" font-size="14.5" text-anchor="end" fill="var(--ink)">harness</text>
-<text transform="translate(248,120) rotate(-60)" font-size="12.5" fill="var(--muted)">harness</text>
-<rect x="232" y="130" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="157" width="832" height="26" rx="4" fill="var(--surface)"/>
-<text x="216.0" y="174.0" font-size="14.5" text-anchor="end" fill="var(--ink)">core.errors</text>
-<text transform="translate(276,120) rotate(-60)" font-size="12.5" fill="var(--muted)">errors</text>
-<rect x="260" y="158" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="185" width="832" height="26" rx="4" fill="var(--note-c)"/>
-<text x="216.0" y="202.0" font-size="14.5" text-anchor="end" fill="var(--ink)">core.actions</text>
-<text transform="translate(304,120) rotate(-60)" font-size="12.5" fill="var(--muted)">actions</text>
-<rect x="288" y="186" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="213" width="832" height="26" rx="4" fill="var(--surface)"/>
-<text x="216.0" y="230.0" font-size="14.5" text-anchor="end" fill="var(--ink)">core.guards</text>
-<text transform="translate(332,120) rotate(-60)" font-size="12.5" fill="var(--muted)">guards</text>
-<rect x="316" y="214" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="241" width="832" height="26" rx="4" fill="var(--note-c)"/>
-<text x="216.0" y="258.0" font-size="14.5" text-anchor="end" fill="var(--ink)">core.workbench</text>
-<text transform="translate(360,120) rotate(-60)" font-size="12.5" fill="var(--muted)">workbench</text>
-<rect x="344" y="242" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="269" width="832" height="26" rx="4" fill="var(--surface)"/>
-<text x="216.0" y="286.0" font-size="14.5" text-anchor="end" fill="var(--ink)">core.prompts</text>
-<text transform="translate(388,120) rotate(-60)" font-size="12.5" fill="var(--muted)">prompts</text>
-<rect x="372" y="270" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="297" width="832" height="26" rx="4" fill="var(--note-c)"/>
-<text x="216.0" y="314.0" font-size="14.5" text-anchor="end" fill="var(--ink)">core.handoff</text>
-<text transform="translate(416,120) rotate(-60)" font-size="12.5" fill="var(--muted)">handoff</text>
-<rect x="400" y="298" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="325" width="832" height="26" rx="4" fill="var(--surface)"/>
-<text x="216.0" y="342.0" font-size="14.5" text-anchor="end" fill="var(--ink)">llm.gateway</text>
-<text transform="translate(444,120) rotate(-60)" font-size="12.5" fill="var(--muted)">gateway</text>
-<rect x="428" y="326" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="353" width="832" height="26" rx="4" fill="var(--note-d)"/>
-<text x="216.0" y="370.0" font-size="14.5" text-anchor="end" fill="var(--ink)">llm.profiles</text>
-<text transform="translate(472,120) rotate(-60)" font-size="12.5" fill="var(--muted)">profiles</text>
-<rect x="456" y="354" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="381" width="832" height="26" rx="4" fill="var(--surface)"/>
-<text x="216.0" y="398.0" font-size="14.5" text-anchor="end" fill="var(--ink)">core.agent</text>
-<text transform="translate(500,120) rotate(-60)" font-size="12.5" fill="var(--muted)">agent</text>
-<rect x="484" y="382" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="409" width="832" height="26" rx="4" fill="var(--note-b)"/>
-<text x="216.0" y="426.0" font-size="14.5" text-anchor="end" fill="var(--ink)">arch.artifacts</text>
-<text transform="translate(528,120) rotate(-60)" font-size="12.5" fill="var(--muted)">artifacts</text>
-<rect x="512" y="410" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="437" width="832" height="26" rx="4" fill="var(--surface)"/>
-<text x="216.0" y="454.0" font-size="14.5" text-anchor="end" fill="var(--ink)">arch.base</text>
-<text transform="translate(556,120) rotate(-60)" font-size="12.5" fill="var(--muted)">base</text>
-<rect x="540" y="438" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="465" width="832" height="26" rx="4" fill="var(--note-b)"/>
-<text x="216.0" y="482.0" font-size="14.5" text-anchor="end" fill="var(--ink)">arch.single_agent</text>
-<text transform="translate(584,120) rotate(-60)" font-size="12.5" fill="var(--muted)">single_agent</text>
-<rect x="568" y="466" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="493" width="832" height="26" rx="4" fill="var(--surface)"/>
-<text x="216.0" y="510.0" font-size="14.5" text-anchor="end" fill="var(--ink)">arch.free_text_team</text>
-<text transform="translate(612,120) rotate(-60)" font-size="12.5" fill="var(--muted)">free_text_team</text>
-<rect x="596" y="494" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="521" width="832" height="26" rx="4" fill="var(--note-b)"/>
-<text x="216.0" y="538.0" font-size="14.5" text-anchor="end" fill="var(--ink)">arch.sop_pipeline</text>
-<text transform="translate(640,120) rotate(-60)" font-size="12.5" fill="var(--muted)">sop_pipeline</text>
-<rect x="624" y="522" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="549" width="832" height="26" rx="4" fill="var(--surface)"/>
-<text x="216.0" y="566.0" font-size="14.5" text-anchor="end" fill="var(--ink)">arch.contract_net</text>
-<text transform="translate(668,120) rotate(-60)" font-size="12.5" fill="var(--muted)">contract_net</text>
-<rect x="652" y="550" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="577" width="832" height="26" rx="4" fill="var(--note-b)"/>
-<text x="216.0" y="594.0" font-size="14.5" text-anchor="end" fill="var(--ink)">arch.faulty_peer</text>
-<text transform="translate(696,120) rotate(-60)" font-size="12.5" fill="var(--muted)">faulty_peer</text>
-<rect x="680" y="578" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="605" width="832" height="26" rx="4" fill="var(--surface)"/>
-<text x="216.0" y="622.0" font-size="14.5" text-anchor="end" fill="var(--ink)">arch</text>
-<text transform="translate(724,120) rotate(-60)" font-size="12.5" fill="var(--muted)">architectures</text>
-<rect x="708" y="606" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="633" width="832" height="26" rx="4" fill="var(--warn-bg)"/>
-<text x="216.0" y="650.0" font-size="14.5" text-anchor="end" fill="var(--ink)">experiments.plan</text>
-<text transform="translate(752,120) rotate(-60)" font-size="12.5" fill="var(--muted)">plan</text>
-<rect x="736" y="634" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="661" width="832" height="26" rx="4" fill="var(--surface)"/>
-<text x="216.0" y="678.0" font-size="14.5" text-anchor="end" fill="var(--ink)">experiments.runner</text>
-<text transform="translate(780,120) rotate(-60)" font-size="12.5" fill="var(--muted)">runner</text>
-<rect x="764" y="662" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="689" width="832" height="26" rx="4" fill="var(--warn-bg)"/>
-<text x="216.0" y="706.0" font-size="14.5" text-anchor="end" fill="var(--ink)">evaluation.report_data</text>
-<text transform="translate(808,120) rotate(-60)" font-size="12.5" fill="var(--muted)">report_data</text>
-<rect x="792" y="690" width="24" height="24" rx="4" fill="var(--control)"/>
-<rect x="10" y="717" width="832" height="26" rx="4" fill="var(--surface)"/>
-<text x="216.0" y="734.0" font-size="14.5" text-anchor="end" fill="var(--ink)">cli</text>
-<text transform="translate(836,120) rotate(-60)" font-size="12.5" fill="var(--muted)">cli</text>
-<rect x="820" y="718" width="24" height="24" rx="4" fill="var(--control)"/>
-<circle cx="272.0" cy="198.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="272.0" cy="226.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="300.0" cy="226.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="244.0" cy="254.0" r="7.5" fill="var(--arch-neutral)"/>
-<circle cx="328.0" cy="254.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="300.0" cy="254.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="356.0" cy="282.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="244.0" cy="310.0" r="7.5" fill="var(--arch-neutral)"/>
-<circle cx="356.0" cy="310.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="244.0" cy="338.0" r="7.5" fill="var(--arch-neutral)"/>
-<circle cx="272.0" cy="338.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="244.0" cy="366.0" r="7.5" fill="var(--arch-neutral)"/>
-<circle cx="244.0" cy="394.0" r="7.5" fill="var(--arch-neutral)"/>
-<circle cx="272.0" cy="394.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="356.0" cy="394.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="440.0" cy="394.0" r="7.5" fill="var(--arch-d)"/>
-<circle cx="384.0" cy="394.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="300.0" cy="394.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="300.0" cy="422.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="272.0" cy="422.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="356.0" cy="422.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="244.0" cy="450.0" r="7.5" fill="var(--arch-neutral)"/>
-<circle cx="272.0" cy="450.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="356.0" cy="450.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="440.0" cy="450.0" r="7.5" fill="var(--arch-d)"/>
-<circle cx="384.0" cy="450.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="496.0" cy="450.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="384.0" cy="478.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="300.0" cy="478.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="272.0" cy="478.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="552.0" cy="478.0" r="7.5" fill="var(--arch-b)"/>
-<circle cx="384.0" cy="506.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="552.0" cy="506.0" r="7.5" fill="var(--arch-b)"/>
-<circle cx="272.0" cy="534.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="412.0" cy="534.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="356.0" cy="534.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="524.0" cy="534.0" r="7.5" fill="var(--arch-b)"/>
-<circle cx="552.0" cy="534.0" r="7.5" fill="var(--arch-b)"/>
-<circle cx="384.0" cy="534.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="300.0" cy="534.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="272.0" cy="562.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="412.0" cy="562.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="356.0" cy="562.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="552.0" cy="562.0" r="7.5" fill="var(--arch-b)"/>
-<circle cx="384.0" cy="562.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="300.0" cy="562.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="636.0" cy="590.0" r="7.5" fill="var(--arch-b)"/>
-<circle cx="524.0" cy="590.0" r="7.5" fill="var(--arch-b)"/>
-<circle cx="356.0" cy="590.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="552.0" cy="590.0" r="7.5" fill="var(--arch-b)"/>
-<circle cx="664.0" cy="618.0" r="7.5" fill="var(--arch-b)"/>
-<circle cx="636.0" cy="618.0" r="7.5" fill="var(--arch-b)"/>
-<circle cx="580.0" cy="618.0" r="7.5" fill="var(--arch-b)"/>
-<circle cx="552.0" cy="618.0" r="7.5" fill="var(--arch-b)"/>
-<circle cx="608.0" cy="618.0" r="7.5" fill="var(--arch-b)"/>
-<circle cx="692.0" cy="618.0" r="7.5" fill="var(--arch-b)"/>
-<circle cx="244.0" cy="646.0" r="7.5" fill="var(--arch-neutral)"/>
-<circle cx="244.0" cy="674.0" r="7.5" fill="var(--arch-neutral)"/>
-<circle cx="272.0" cy="674.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="720.0" cy="674.0" r="7.5" fill="var(--arch-b)"/>
-<circle cx="468.0" cy="674.0" r="7.5" fill="var(--arch-d)"/>
-<circle cx="356.0" cy="674.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="748.0" cy="674.0" r="7.5" fill="var(--slot-4)"/>
-<circle cx="328.0" cy="674.0" r="7.5" fill="var(--arch-c)"/>
-<circle cx="440.0" cy="674.0" r="7.5" fill="var(--arch-d)"/>
-<circle cx="244.0" cy="702.0" r="7.5" fill="var(--arch-neutral)"/>
-<circle cx="748.0" cy="702.0" r="7.5" fill="var(--slot-4)"/>
-<circle cx="804.0" cy="730.0" r="7.5" fill="var(--slot-4)"/>
-<circle cx="776.0" cy="730.0" r="7.5" fill="var(--slot-4)"/>
-<circle cx="748.0" cy="730.0" r="7.5" fill="var(--slot-4)"/>
-<text x="423.0" y="776.0" font-size="16" text-anchor="middle" fill="var(--ink)" direction="rtl">هر سطر از ستون‌هایی که دایره دارند استفاده می‌کند. همهٔ دایره‌ها زیر قطرند، پس هیچ چرخه‌ای نیست.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 878 806" role="img" aria-label="وابستگی ماژول‌ها" font-family="Vazirmatn, sans-serif">
+<rect x="10" y="129" width="834" height="26" rx="4" fill="var(--raised)"/>
+<text x="218.0" y="146.0" font-size="14.5" text-anchor="end" fill="var(--ink)">harness</text>
+<text transform="translate(250,120) rotate(-60)" font-size="12.5" fill="var(--muted)">harness</text>
+<rect x="234" y="130" width="24" height="24" rx="4" fill="var(--control)"/>
+<rect x="10" y="157" width="834" height="26" rx="4" fill="var(--raised)"/>
+<text x="218.0" y="174.0" font-size="14.5" text-anchor="end" fill="var(--ink)">core.errors</text>
+<text transform="translate(278,120) rotate(-60)" font-size="12.5" fill="var(--muted)">errors</text>
+<rect x="262" y="158" width="24" height="24" rx="4" fill="var(--control)"/>
+<rect x="10" y="185" width="834" height="26" rx="4" fill="var(--note-d)"/>
+<text x="218.0" y="202.0" font-size="14.5" text-anchor="end" fill="var(--ink)">llm.gateway</text>
+<text transform="translate(306,120) rotate(-60)" font-size="12.5" fill="var(--muted)">gateway</text>
+<rect x="290" y="186" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="246.0" cy="198.0" r="7.5" fill="var(--arch-neutral)"/>
+<circle cx="274.0" cy="198.0" r="7.5" fill="var(--arch-neutral)"/>
+<rect x="10" y="213" width="834" height="26" rx="4" fill="var(--note-d)"/>
+<text x="218.0" y="230.0" font-size="14.5" text-anchor="end" fill="var(--ink)">llm.profiles</text>
+<text transform="translate(334,120) rotate(-60)" font-size="12.5" fill="var(--muted)">profiles</text>
+<rect x="318" y="214" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="246.0" cy="226.0" r="7.5" fill="var(--arch-neutral)"/>
+<rect x="10" y="241" width="834" height="26" rx="4" fill="var(--note-c)"/>
+<text x="218.0" y="258.0" font-size="14.5" text-anchor="end" fill="var(--ink)">core.actions</text>
+<text transform="translate(362,120) rotate(-60)" font-size="12.5" fill="var(--muted)">actions</text>
+<rect x="346" y="242" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="274.0" cy="254.0" r="7.5" fill="var(--arch-neutral)"/>
+<rect x="10" y="269" width="834" height="26" rx="4" fill="var(--note-c)"/>
+<text x="218.0" y="286.0" font-size="14.5" text-anchor="end" fill="var(--ink)">core.guards</text>
+<text transform="translate(390,120) rotate(-60)" font-size="12.5" fill="var(--muted)">guards</text>
+<rect x="374" y="270" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="274.0" cy="282.0" r="7.5" fill="var(--arch-neutral)"/>
+<circle cx="358.0" cy="282.0" r="7.5" fill="var(--arch-c)"/>
+<rect x="10" y="297" width="834" height="26" rx="4" fill="var(--note-c)"/>
+<text x="218.0" y="314.0" font-size="14.5" text-anchor="end" fill="var(--ink)">core.workbench</text>
+<text transform="translate(418,120) rotate(-60)" font-size="12.5" fill="var(--muted)">workbench</text>
+<rect x="402" y="298" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="246.0" cy="310.0" r="7.5" fill="var(--arch-neutral)"/>
+<circle cx="358.0" cy="310.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="386.0" cy="310.0" r="7.5" fill="var(--arch-c)"/>
+<rect x="10" y="325" width="834" height="26" rx="4" fill="var(--note-c)"/>
+<text x="218.0" y="342.0" font-size="14.5" text-anchor="end" fill="var(--ink)">core.prompts</text>
+<text transform="translate(446,120) rotate(-60)" font-size="12.5" fill="var(--muted)">prompts</text>
+<rect x="430" y="326" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="414.0" cy="338.0" r="7.5" fill="var(--arch-c)"/>
+<rect x="10" y="353" width="834" height="26" rx="4" fill="var(--note-c)"/>
+<text x="218.0" y="370.0" font-size="14.5" text-anchor="end" fill="var(--ink)">core.handoff</text>
+<text transform="translate(474,120) rotate(-60)" font-size="12.5" fill="var(--muted)">handoff</text>
+<rect x="458" y="354" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="246.0" cy="366.0" r="7.5" fill="var(--arch-neutral)"/>
+<circle cx="414.0" cy="366.0" r="7.5" fill="var(--arch-c)"/>
+<rect x="10" y="381" width="834" height="26" rx="4" fill="var(--note-c)"/>
+<text x="218.0" y="398.0" font-size="14.5" text-anchor="end" fill="var(--ink)">core.agent</text>
+<text transform="translate(502,120) rotate(-60)" font-size="12.5" fill="var(--muted)">agent</text>
+<rect x="486" y="382" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="246.0" cy="394.0" r="7.5" fill="var(--arch-neutral)"/>
+<circle cx="274.0" cy="394.0" r="7.5" fill="var(--arch-neutral)"/>
+<circle cx="302.0" cy="394.0" r="7.5" fill="var(--arch-d)"/>
+<circle cx="358.0" cy="394.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="414.0" cy="394.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="442.0" cy="394.0" r="7.5" fill="var(--arch-c)"/>
+<rect x="10" y="409" width="834" height="26" rx="4" fill="var(--note-b)"/>
+<text x="218.0" y="426.0" font-size="14.5" text-anchor="end" fill="var(--ink)">architectures.base</text>
+<text transform="translate(530,120) rotate(-60)" font-size="12.5" fill="var(--muted)">base</text>
+<rect x="514" y="410" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="246.0" cy="422.0" r="7.5" fill="var(--arch-neutral)"/>
+<circle cx="274.0" cy="422.0" r="7.5" fill="var(--arch-neutral)"/>
+<circle cx="302.0" cy="422.0" r="7.5" fill="var(--arch-d)"/>
+<circle cx="358.0" cy="422.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="414.0" cy="422.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="442.0" cy="422.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="498.0" cy="422.0" r="7.5" fill="var(--arch-c)"/>
+<rect x="10" y="437" width="834" height="26" rx="4" fill="var(--note-b)"/>
+<text x="218.0" y="454.0" font-size="14.5" text-anchor="end" fill="var(--ink)">architectures.artifacts</text>
+<text transform="translate(558,120) rotate(-60)" font-size="12.5" fill="var(--muted)">artifacts</text>
+<rect x="542" y="438" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="274.0" cy="450.0" r="7.5" fill="var(--arch-neutral)"/>
+<circle cx="358.0" cy="450.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="414.0" cy="450.0" r="7.5" fill="var(--arch-c)"/>
+<rect x="10" y="465" width="834" height="26" rx="4" fill="var(--note-b)"/>
+<text x="218.0" y="482.0" font-size="14.5" text-anchor="end" fill="var(--ink)">architectures.single_agent</text>
+<text transform="translate(586,120) rotate(-60)" font-size="12.5" fill="var(--muted)">single_agent</text>
+<rect x="570" y="466" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="274.0" cy="478.0" r="7.5" fill="var(--arch-neutral)"/>
+<circle cx="358.0" cy="478.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="442.0" cy="478.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="526.0" cy="478.0" r="7.5" fill="var(--arch-b)"/>
+<rect x="10" y="493" width="834" height="26" rx="4" fill="var(--note-b)"/>
+<text x="218.0" y="510.0" font-size="14.5" text-anchor="end" fill="var(--ink)">architectures.free_text_team</text>
+<text transform="translate(614,120) rotate(-60)" font-size="12.5" fill="var(--muted)">free_text_team</text>
+<rect x="598" y="494" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="442.0" cy="506.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="526.0" cy="506.0" r="7.5" fill="var(--arch-b)"/>
+<rect x="10" y="521" width="834" height="26" rx="4" fill="var(--note-b)"/>
+<text x="218.0" y="538.0" font-size="14.5" text-anchor="end" fill="var(--ink)">architectures.sop_pipeline</text>
+<text transform="translate(642,120) rotate(-60)" font-size="12.5" fill="var(--muted)">sop_pipeline</text>
+<rect x="626" y="522" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="274.0" cy="534.0" r="7.5" fill="var(--arch-neutral)"/>
+<circle cx="358.0" cy="534.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="414.0" cy="534.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="442.0" cy="534.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="470.0" cy="534.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="526.0" cy="534.0" r="7.5" fill="var(--arch-b)"/>
+<circle cx="554.0" cy="534.0" r="7.5" fill="var(--arch-b)"/>
+<rect x="10" y="549" width="834" height="26" rx="4" fill="var(--note-b)"/>
+<text x="218.0" y="566.0" font-size="14.5" text-anchor="end" fill="var(--ink)">architectures.contract_net</text>
+<text transform="translate(670,120) rotate(-60)" font-size="12.5" fill="var(--muted)">contract_net</text>
+<rect x="654" y="550" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="274.0" cy="562.0" r="7.5" fill="var(--arch-neutral)"/>
+<circle cx="358.0" cy="562.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="414.0" cy="562.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="442.0" cy="562.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="470.0" cy="562.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="526.0" cy="562.0" r="7.5" fill="var(--arch-b)"/>
+<rect x="10" y="577" width="834" height="26" rx="4" fill="var(--note-b)"/>
+<text x="218.0" y="594.0" font-size="14.5" text-anchor="end" fill="var(--ink)">architectures.faulty_peer</text>
+<text transform="translate(698,120) rotate(-60)" font-size="12.5" fill="var(--muted)">faulty_peer</text>
+<rect x="682" y="578" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="414.0" cy="590.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="526.0" cy="590.0" r="7.5" fill="var(--arch-b)"/>
+<circle cx="554.0" cy="590.0" r="7.5" fill="var(--arch-b)"/>
+<circle cx="638.0" cy="590.0" r="7.5" fill="var(--arch-b)"/>
+<rect x="10" y="605" width="834" height="26" rx="4" fill="var(--note-b)"/>
+<text x="218.0" y="622.0" font-size="14.5" text-anchor="end" fill="var(--ink)">architectures.__init__</text>
+<text transform="translate(726,120) rotate(-60)" font-size="12.5" fill="var(--muted)">architectures</text>
+<rect x="710" y="606" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="526.0" cy="618.0" r="7.5" fill="var(--arch-b)"/>
+<circle cx="582.0" cy="618.0" r="7.5" fill="var(--arch-b)"/>
+<circle cx="610.0" cy="618.0" r="7.5" fill="var(--arch-b)"/>
+<circle cx="638.0" cy="618.0" r="7.5" fill="var(--arch-b)"/>
+<circle cx="666.0" cy="618.0" r="7.5" fill="var(--arch-b)"/>
+<circle cx="694.0" cy="618.0" r="7.5" fill="var(--arch-b)"/>
+<rect x="10" y="633" width="834" height="26" rx="4" fill="var(--warn-bg)"/>
+<text x="218.0" y="650.0" font-size="14.5" text-anchor="end" fill="var(--ink)">experiments.plan</text>
+<text transform="translate(754,120) rotate(-60)" font-size="12.5" fill="var(--muted)">plan</text>
+<rect x="738" y="634" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="246.0" cy="646.0" r="7.5" fill="var(--arch-neutral)"/>
+<rect x="10" y="661" width="834" height="26" rx="4" fill="var(--warn-bg)"/>
+<text x="218.0" y="678.0" font-size="14.5" text-anchor="end" fill="var(--ink)">experiments.runner</text>
+<text transform="translate(782,120) rotate(-60)" font-size="12.5" fill="var(--muted)">runner</text>
+<rect x="766" y="662" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="246.0" cy="674.0" r="7.5" fill="var(--arch-neutral)"/>
+<circle cx="274.0" cy="674.0" r="7.5" fill="var(--arch-neutral)"/>
+<circle cx="302.0" cy="674.0" r="7.5" fill="var(--arch-d)"/>
+<circle cx="330.0" cy="674.0" r="7.5" fill="var(--arch-d)"/>
+<circle cx="386.0" cy="674.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="414.0" cy="674.0" r="7.5" fill="var(--arch-c)"/>
+<circle cx="722.0" cy="674.0" r="7.5" fill="var(--arch-b)"/>
+<circle cx="750.0" cy="674.0" r="7.5" fill="var(--slot-4)"/>
+<rect x="10" y="689" width="834" height="26" rx="4" fill="var(--warn-bg)"/>
+<text x="218.0" y="706.0" font-size="14.5" text-anchor="end" fill="var(--ink)">evaluation.report_data</text>
+<text transform="translate(810,120) rotate(-60)" font-size="12.5" fill="var(--muted)">report_data</text>
+<rect x="794" y="690" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="246.0" cy="702.0" r="7.5" fill="var(--arch-neutral)"/>
+<circle cx="750.0" cy="702.0" r="7.5" fill="var(--slot-4)"/>
+<rect x="10" y="717" width="834" height="26" rx="4" fill="var(--note-a)"/>
+<text x="218.0" y="734.0" font-size="14.5" text-anchor="end" fill="var(--ink)">cli</text>
+<text transform="translate(838,120) rotate(-60)" font-size="12.5" fill="var(--muted)">cli</text>
+<rect x="822" y="718" width="24" height="24" rx="4" fill="var(--control)"/>
+<circle cx="750.0" cy="730.0" r="7.5" fill="var(--slot-4)"/>
+<circle cx="778.0" cy="730.0" r="7.5" fill="var(--slot-4)"/>
+<circle cx="806.0" cy="730.0" r="7.5" fill="var(--slot-4)"/>
+<text x="424.0" y="776.0" font-size="16" text-anchor="middle" fill="var(--ink)" direction="rtl">هر سطر از ستون‌هایی که دایره دارند استفاده می‌کند. همهٔ دایره‌ها زیر قطرند، پس هیچ چرخه‌ای نیست.</text>
 </svg>

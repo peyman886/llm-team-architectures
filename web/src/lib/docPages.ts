@@ -7,6 +7,7 @@ export const DOC_PAGES: DocPage[] = [
   { slug: "assignment", title: "تمرین چه می‌خواهد", group: "از بالا به پایین" },
   { slug: "teams", title: "سه تیم، سه روش همکاری", group: "از بالا به پایین" },
   { slug: "architecture", title: "معماری کد در چند شکل", group: "از بالا به پایین" },
+  { slug: "code-map", title: "نقشهٔ فایل به فایل", group: "از بالا به پایین" },
   { slug: "results", title: "نتایج و معنای آن‌ها", group: "از بالا به پایین" },
   { slug: "python", title: "پایتونی که لازم داریم", group: "از پایین به بالا" },
   { slug: "core-actions", title: "هستهٔ ۱: زبان مشترک و میز کار", group: "از پایین به بالا" },
@@ -16,6 +17,8 @@ export const DOC_PAGES: DocPage[] = [
   { slug: "bonus", title: "کد بخش‌های امتیازی", group: "از پایین به بالا" },
   { slug: "experiments", title: "اجرای آزمایش و ارزیابی", group: "از پایین به بالا" },
   { slug: "tests", title: "تست‌ها و Offline Gate", group: "از پایین به بالا" },
-  { slug: "infrastructure", title: "زیرساخت: مدل، سرور و وب", group: "آمادگی ارائه" },
+  { slug: "walkthrough", title: "یک اجرای واقعی، قدم به قدم", group: "از پایین به بالا" },
+  { slug: "around", title: "کنار هسته: گزارش، شکل‌ها و سایت", group: "آمادگی ارائه" },
+  { slug: "infrastructure", title: "زیرساخت: مدل، سرور و ابزارها", group: "آمادگی ارائه" },
   { slug: "oral-exam", title: "پرسش‌های احتمالی ارائه", group: "آمادگی ارائه" },
 ];

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" role="img" aria-label="ساخته شدن قطعه‌های یک اجرا" font-family="Vazirmatn, sans-serif">
+<rect x="10" y="10" width="1140" height="540" rx="18" fill="var(--warn-bg)"/>
+<text x="1130.0" y="44.0" font-size="18" text-anchor="start" fill="var(--ink)" font-weight="700" direction="rtl">⁦ExperimentRunner.run⁩: تنها جایی که قطعه‌ها به هم وصل می‌شوند</text>
+<rect x="30" y="80" width="210" height="66" rx="10" fill="var(--surface)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="135.0" y="106.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">Experiment</text>
+<text x="135.0" y="132.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">از فایل ⁦YAML⁩ آزمایش</text>
+<rect x="30" y="200" width="210" height="66" rx="10" fill="var(--surface)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="135.0" y="226.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">ModelProfile</text>
+<text x="135.0" y="252.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">از فایل ⁦YAML⁩ مدل</text>
+<rect x="30" y="320" width="210" height="66" rx="10" fill="var(--raised)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="135.0" y="346.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">TraceLogger</text>
+<text x="135.0" y="372.9" font-size="14.5" text-anchor="middle" fill="var(--muted)">logs/s1_C_t1.jsonl</text>
+<rect x="30" y="440" width="210" height="66" rx="10" fill="var(--raised)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="135.0" y="466.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">WorkspaceTools</text>
+<text x="135.0" y="492.9" font-size="14.5" text-anchor="middle" fill="var(--muted)">runs/s1_C_t1</text>
+<rect x="315" y="200" width="215" height="66" rx="10" fill="var(--raised)" stroke="var(--control)" stroke-width="1.6"/>
+<text x="422.5" y="226.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">BudgetedLLMClient</text>
+<text x="422.5" y="252.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">سقف و شمارش توکن</text>
+<rect x="315" y="440" width="215" height="66" rx="10" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="422.5" y="466.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">Workbench</text>
+<text x="422.5" y="492.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">با یک ⁦LoopGuard⁩</text>
+<rect x="605" y="200" width="190" height="66" rx="10" fill="var(--note-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="700.0" y="226.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">LLMGateway</text>
+<text x="700.0" y="252.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">تلاش دوباره</text>
+<rect x="605" y="320" width="190" height="66" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="700.0" y="346.6" font-size="16" text-anchor="middle" fill="var(--ink)" font-weight="700">TeamContext</text>
+<text x="700.0" y="371.6" font-size="13.5" text-anchor="middle" fill="var(--muted)" direction="rtl">با متن مشخصات تمرین</text>
+<rect x="870" y="320" width="250" height="66" rx="10" fill="var(--note-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="995.0" y="346.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">SopPipeline</text>
+<text x="995.0" y="372.9" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">از روی حرف ⁦C⁩ در نام اجرا</text>
+<rect x="870" y="440" width="250" height="66" rx="10" fill="var(--note-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="995.0" y="466.0" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="700">Agent × 4</text>
+<text x="995.0" y="492.9" font-size="14.5" text-anchor="middle" fill="var(--muted)">architect, engineer1, ...</text>
+<path d="M135.0,146.0 L135.0,191.0" fill="none" stroke="var(--slot-4)" stroke-width="1.8"/>
+<polygon points="135.0,200.0 139.1,190.9 130.9,190.9" fill="var(--slot-4)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<text x="99.0" y="177.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">نام مدل</text>
+<path d="M240.0,233.0 L306.0,233.0" fill="none" stroke="var(--slot-4)" stroke-width="1.8"/>
+<polygon points="315.0,233.0 305.9,228.9 305.9,237.1" fill="var(--slot-4)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<text x="277.5" y="226.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">می‌سازد</text>
+<path d="M530.0,233.0 L596.0,233.0" fill="none" stroke="var(--arch-d)" stroke-width="1.8"/>
+<polygon points="605.0,233.0 595.9,228.9 595.9,237.1" fill="var(--arch-d)" stroke="var(--arch-d)" stroke-width="1.6"/>
+<text x="567.5" y="226.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">داخلِ</text>
+<path d="M240.0,473.0 L306.0,473.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="315.0,473.0 305.9,468.9 305.9,477.1" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="277.5" y="466.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">داخلِ</text>
+<path d="M700.0,266.0 L700.0,311.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="700.0,320.0 704.1,310.9 695.9,310.9" fill="var(--arch-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<path d="M240.0,353.0 L596.0,353.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="605.0,353.0 595.9,348.9 595.9,357.1" fill="var(--arch-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="524.7" y="346.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">دفتر رویداد</text>
+<path d="M530.0,473.0 L690.0,473.0 Q700.0,473.0 700.0,463.0 L700.0,395.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="700.0,386.0 695.9,395.1 704.1,395.1" fill="var(--arch-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<path d="M795.0,353.0 L861.0,353.0" fill="none" stroke="var(--arch-b)" stroke-width="1.8"/>
+<polygon points="870.0,353.0 860.9,348.9 860.9,357.1" fill="var(--arch-b)" stroke="var(--arch-b)" stroke-width="1.6"/>
+<text x="832.5" y="346.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">می‌گیرد</text>
+<path d="M995.0,386.0 L995.0,431.0" fill="none" stroke="var(--arch-c)" stroke-width="1.8"/>
+<polygon points="995.0,440.0 999.1,430.9 990.9,430.9" fill="var(--arch-c)" stroke="var(--arch-c)" stroke-width="1.6"/>
+<text x="1053.0" y="417.0" font-size="14.5" text-anchor="middle" fill="var(--muted)">make_agent()</text>
+<path d="M240.0,113.0 L412.0,113.0 Q422.0,113.0 422.0,123.0 L422.0,191.0" fill="none" stroke="var(--slot-4)" stroke-width="1.8"/>
+<polygon points="422.0,200.0 426.1,190.9 417.9,190.9" fill="var(--slot-4)" stroke="var(--slot-4)" stroke-width="1.6"/>
+<text x="320.7" y="106.0" font-size="14.5" text-anchor="middle" fill="var(--muted)" direction="rtl">سقف‌ها و ⁦seed⁩</text>
+</svg>

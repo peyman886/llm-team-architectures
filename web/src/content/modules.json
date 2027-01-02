@@ -1,0 +1,375 @@
+{
+ "layers": [
+  {
+   "id": "entry",
+   "tone": "a",
+   "title": "ورودی",
+   "question": "چه دستوری رسید؟"
+  },
+  {
+   "id": "experiments",
+   "tone": "warn",
+   "title": "آزمایش",
+   "question": "کدام اجرا، با چه مدلی و چه سقفی؟"
+  },
+  {
+   "id": "architectures",
+   "tone": "b",
+   "title": "معماری‌ها",
+   "question": "نوبت کیست و چه چیزی می‌بیند؟"
+  },
+  {
+   "id": "core",
+   "tone": "c",
+   "title": "هسته",
+   "question": "یک عامل چطور یک گام برمی‌دارد؟"
+  },
+  {
+   "id": "llm",
+   "tone": "d",
+   "title": "مدل زبانی",
+   "question": "جواب را چطور از مدل بگیریم؟"
+  },
+  {
+   "id": "base",
+   "tone": "grey",
+   "title": "پایه",
+   "question": "همه به چه چیزی تکیه می‌کنند؟"
+  }
+ ],
+ "modules": [
+  {
+   "name": "harness",
+   "layer": "base",
+   "role": "تنها در به ابزار درس",
+   "does": "آدرس پوشهٔ درس را می‌داند و ابزارهای آن را به بقیهٔ کد می‌رساند. هیچ فایل دیگری مستقیم سراغ آن پوشه نمی‌رود.",
+   "symbols": "TraceLogger, WorkspaceTools, BudgetedLLMClient, evaluate_all",
+   "page": "architecture",
+   "file": "src/teamlab/harness.py",
+   "lines": 44,
+   "uses": []
+  },
+  {
+   "name": "core.errors",
+   "layer": "base",
+   "role": "دو پیام مشترک",
+   "does": "دو استثنا دارد: «قالب جواب غلط است» و «اجرا همین‌جا تمام شود». چون همهٔ لایه‌ها لازمش دارند، در پایه می‌نشیند.",
+   "symbols": "ProtocolError, StopRun",
+   "page": "python",
+   "file": "src/teamlab/core/errors.py",
+   "lines": 16,
+   "uses": []
+  },
+  {
+   "name": "llm.gateway",
+   "layer": "llm",
+   "role": "صبر، تلاش دوباره",
+   "does": "بین عامل و کلاینت درس می‌ایستد: خطای موقت را با صبر حل می‌کند و سقف پرشده را به توقف تمیز تبدیل می‌کند.",
+   "symbols": "ChatModel, LLMGateway",
+   "page": "llm",
+   "file": "src/teamlab/llm/gateway.py",
+   "lines": 49,
+   "uses": [
+    "harness",
+    "core.errors"
+   ]
+  },
+  {
+   "name": "llm.profiles",
+   "layer": "llm",
+   "role": "تنظیمات مدل و کلید",
+   "does": "فایل تنظیمات یک مدل را می‌خواند و از روی آن کلاینت درس را می‌سازد. کلید فقط از این‌جا رد می‌شود.",
+   "symbols": "ModelProfile, load_env_file",
+   "page": "llm",
+   "file": "src/teamlab/llm/profiles.py",
+   "lines": 76,
+   "uses": [
+    "harness"
+   ]
+  },
+  {
+   "name": "core.actions",
+   "layer": "core",
+   "role": "متن را به دستور تبدیل می‌کند",
+   "does": "زبان مشترک ما با مدل: متن جواب را می‌خواند و فهرست دستورها را بیرون می‌کشد.",
+   "symbols": "WriteFile, RunTests, Reply, parse_reply",
+   "page": "core-actions",
+   "file": "src/teamlab/core/actions.py",
+   "lines": 169,
+   "uses": [
+    "core.errors"
+   ]
+  },
+  {
+   "name": "core.guards",
+   "layer": "core",
+   "role": "نگهبان کار تکراری",
+   "does": "اگر سه گام پشت سر هم یکسان و بی‌اثر باشد، اجرا را تمیز متوقف می‌کند.",
+   "symbols": "LoopGuard",
+   "page": "core-actions",
+   "file": "src/teamlab/core/guards.py",
+   "lines": 39,
+   "uses": [
+    "core.errors",
+    "core.actions"
+   ]
+  },
+  {
+   "name": "core.workbench",
+   "layer": "core",
+   "role": "میز کار: فایل، تست، پایان",
+   "does": "دستورها را با ابزار درس اجرا می‌کند، نقش و قفل را رعایت می‌کند و می‌داند کار کِی تمام است.",
+   "symbols": "Workbench, FileView, TestOutcome",
+   "page": "core-actions",
+   "file": "src/teamlab/core/workbench.py",
+   "lines": 155,
+   "uses": [
+    "harness",
+    "core.actions",
+    "core.guards"
+   ]
+  },
+  {
+   "name": "core.prompts",
+   "layer": "core",
+   "role": "ساختن پیام مدل",
+   "does": "متن نقش‌ها را از پوشهٔ prompts می‌خواند و بخش‌های یک پیام را کنار هم می‌گذارد.",
+   "symbols": "system_prompt, briefing, render_files",
+   "page": "core-agent",
+   "file": "src/teamlab/core/prompts.py",
+   "lines": 33,
+   "uses": [
+    "core.workbench"
+   ]
+  },
+  {
+   "name": "core.handoff",
+   "layer": "core",
+   "role": "تحویل و رسید",
+   "does": "هر سند را با شمارهٔ نسخه تحویل می‌دهد و وقتی گیرنده شروع به کار کرد، رسید ثبت می‌کند.",
+   "symbols": "HandoffDesk, Handoff",
+   "page": "core-agent",
+   "file": "src/teamlab/core/handoff.py",
+   "lines": 47,
+   "uses": [
+    "harness",
+    "core.workbench"
+   ]
+  },
+  {
+   "name": "core.agent",
+   "layer": "core",
+   "role": "عامل: تصمیم و عمل",
+   "does": "از مدل می‌پرسد، جواب را بررسی می‌کند، دستورها را به میز کار می‌دهد و نتیجه را به خاطر می‌سپارد.",
+   "symbols": "Agent, Step",
+   "page": "core-agent",
+   "file": "src/teamlab/core/agent.py",
+   "lines": 98,
+   "uses": [
+    "harness",
+    "core.errors",
+    "llm.gateway",
+    "core.actions",
+    "core.workbench",
+    "core.prompts"
+   ]
+  },
+  {
+   "name": "architectures.base",
+   "layer": "architectures",
+   "role": "قالب همهٔ تیم‌ها",
+   "does": "کلاس مادر تیم‌ها و بستهٔ شرایط برابر. اجرا و ساختن عامل فقط یک بار و در همین فایل نوشته شده است.",
+   "symbols": "Architecture, TeamContext",
+   "page": "architectures",
+   "file": "src/teamlab/architectures/base.py",
+   "lines": 87,
+   "uses": [
+    "harness",
+    "core.errors",
+    "llm.gateway",
+    "core.actions",
+    "core.workbench",
+    "core.prompts",
+    "core.agent"
+   ]
+  },
+  {
+   "name": "architectures.artifacts",
+   "layer": "architectures",
+   "role": "شکل سندهای C",
+   "does": "می‌گوید قرارداد و گزارش تست چه چیزهایی باید داشته باشند و سند ناقص را رد می‌کند.",
+   "symbols": "check_contract, check_diagnosis, merge_report",
+   "page": "architectures",
+   "file": "src/teamlab/architectures/artifacts.py",
+   "lines": 74,
+   "uses": [
+    "core.errors",
+    "core.actions",
+    "core.workbench"
+   ]
+  },
+  {
+   "name": "architectures.single_agent",
+   "layer": "architectures",
+   "role": "A: یک نفر",
+   "does": "یک عامل که فکر می‌کند، انجام می‌دهد و نتیجه را می‌بیند تا تست‌ها سبز شوند.",
+   "symbols": "SingleAgent",
+   "page": "architectures",
+   "file": "src/teamlab/architectures/single_agent.py",
+   "lines": 61,
+   "uses": [
+    "core.errors",
+    "core.actions",
+    "core.prompts",
+    "architectures.base"
+   ]
+  },
+  {
+   "name": "architectures.free_text_team",
+   "layer": "architectures",
+   "role": "B: تابلوی پیام",
+   "does": "سه نقش که روی یک تابلوی مشترک پیام آزاد می‌نویسند و با @ نوبت را به هم می‌دهند.",
+   "symbols": "FreeTextTeam",
+   "page": "architectures",
+   "file": "src/teamlab/architectures/free_text_team.py",
+   "lines": 93,
+   "uses": [
+    "core.prompts",
+    "architectures.base"
+   ]
+  },
+  {
+   "name": "architectures.sop_pipeline",
+   "layer": "architectures",
+   "role": "C: خط تولید",
+   "does": "معمار، دو مهندس و بازرس که با سند رسمی، قفل فایل و تحویل کار می‌کنند.",
+   "symbols": "SopPipeline",
+   "page": "architectures",
+   "file": "src/teamlab/architectures/sop_pipeline.py",
+   "lines": 193,
+   "uses": [
+    "core.errors",
+    "core.actions",
+    "core.workbench",
+    "core.prompts",
+    "core.handoff",
+    "architectures.base",
+    "architectures.artifacts"
+   ]
+  },
+  {
+   "name": "architectures.contract_net",
+   "layer": "architectures",
+   "role": "D: مناقصه",
+   "does": "مدیر کار را اعلام می‌کند، کارگرها پیشنهاد می‌دهند و برنده قفل فایل‌ها را می‌گیرد.",
+   "symbols": "ContractNet, Task",
+   "page": "bonus",
+   "file": "src/teamlab/architectures/contract_net.py",
+   "lines": 243,
+   "uses": [
+    "core.errors",
+    "core.actions",
+    "core.workbench",
+    "core.prompts",
+    "core.handoff",
+    "architectures.base"
+   ]
+  },
+  {
+   "name": "architectures.faulty_peer",
+   "layer": "architectures",
+   "role": "C با همکار معیوب",
+   "does": "همان خط تولید با یک مهندس دروغگو: یک نسخه باور می‌کند و یک نسخه بررسی می‌کند.",
+   "symbols": "TrustingFaultyTeam, GuardedFaultyTeam",
+   "page": "bonus",
+   "file": "src/teamlab/architectures/faulty_peer.py",
+   "lines": 94,
+   "uses": [
+    "core.workbench",
+    "architectures.base",
+    "architectures.artifacts",
+    "architectures.sop_pipeline"
+   ]
+  },
+  {
+   "name": "architectures",
+   "layer": "architectures",
+   "role": "فهرست تیم‌ها",
+   "does": "فایل __init__.py این پوشه: یک دیکشنری که حرف داخل نام اجرا را به کلاس تیم وصل می‌کند.",
+   "symbols": "ARCHITECTURES",
+   "page": "experiments",
+   "file": "src/teamlab/architectures/__init__.py",
+   "lines": 17,
+   "uses": [
+    "architectures.base",
+    "architectures.single_agent",
+    "architectures.free_text_team",
+    "architectures.sop_pipeline",
+    "architectures.contract_net",
+    "architectures.faulty_peer"
+   ]
+  },
+  {
+   "name": "experiments.plan",
+   "layer": "experiments",
+   "role": "فایل YAML به شیء",
+   "does": "فایل آزمایش و نام هر اجرا را به شیءهای ساده و تغییرناپذیر تبدیل می‌کند.",
+   "symbols": "Experiment, RunSpec, Limits",
+   "page": "experiments",
+   "file": "src/teamlab/experiments/plan.py",
+   "lines": 92,
+   "uses": [
+    "harness"
+   ]
+  },
+  {
+   "name": "experiments.runner",
+   "layer": "experiments",
+   "role": "یک اجرا، از اول تا آخر",
+   "does": "پوشه و دفتر رویداد را آماده می‌کند، تیم را می‌سازد، اجرا می‌کند و پایان را ثبت می‌کند.",
+   "symbols": "ExperimentRunner, fingerprint",
+   "page": "experiments",
+   "file": "src/teamlab/experiments/runner.py",
+   "lines": 127,
+   "uses": [
+    "harness",
+    "core.errors",
+    "llm.gateway",
+    "llm.profiles",
+    "core.guards",
+    "core.workbench",
+    "architectures",
+    "experiments.plan"
+   ]
+  },
+  {
+   "name": "evaluation.report_data",
+   "layer": "experiments",
+   "role": "صدا زدن ارزیاب درس",
+   "does": "ارزیاب دست‌نخوردهٔ درس را روی یک آزمایش اجرا می‌کند و فایل سنجه‌ها را می‌نویسد.",
+   "symbols": "evaluate_experiment",
+   "page": "experiments",
+   "file": "src/teamlab/evaluation/report_data.py",
+   "lines": 61,
+   "uses": [
+    "harness",
+    "experiments.plan"
+   ]
+  },
+  {
+   "name": "cli",
+   "layer": "entry",
+   "role": "خواندن دستور کاربر",
+   "does": "دستورهای run و evaluate را می‌خواند و کار را به لایهٔ آزمایش می‌سپارد.",
+   "symbols": "main",
+   "page": "experiments",
+   "file": "src/teamlab/cli.py",
+   "lines": 49,
+   "uses": [
+    "experiments.plan",
+    "experiments.runner",
+    "evaluation.report_data"
+   ]
+  }
+ ]
+}
